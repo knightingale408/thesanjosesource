@@ -1,0 +1,55 @@
+# Re-downloads every cited Legistar PDF and flags a City reprint: a changed
+# SHA-256, page count, cited page number, or page text. Read-only: it never
+# edits files or publishes anything. A download the City blocks is a warning.
+#
+# Run by hand with mode "snapshot" to fetch new citations; the job uploads
+# data/snapshots/ and data/sources.csv as an artifact to commit in a PR.
+name: Check citation snapshots
+
+on:
+  pull_request:
+    paths:
+      - "content/**"
+      - "data/sources.csv"
+      - "data/snapshots/**"
+      - "snapshot_citations.py"
+      - ".github/workflows/citation-snapshots.yml"
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = compare to stored snapshots; snapshot = fetch new citations"
+        type: choice
+        options: [check, snapshot]
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  citations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install PDF text extractor
+        run: python3 -m pip install --quiet "pypdf>=5,<8"
+      - name: Snapshots are consistent with data/sources.csv
+        run: python3 build.py --check-citations --offline
+      - name: Fetch new citations
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'snapshot'
+        run: python3 build.py --snapshot-citations
+      - name: Upload new snapshots
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'snapshot'
+        uses: actions/upload-artifact@v4
+        with:
+          name: citation-snapshots
+          path: |
+            data/snapshots/
+            data/sources.csv
+      - name: Cited PDFs match their snapshots
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'check'
+        run: python3 build.py --check-citations

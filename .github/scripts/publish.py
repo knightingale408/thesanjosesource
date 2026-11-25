@@ -12,7 +12,7 @@ LIVE_BASE = "https://thesanjosesource.com/"
 API = "https://here.now/api/v1"
 CLIENT = "github-actions/thesanjosesource"
 # Repo-only files that are never part of the website.
-EXCLUDE_EXACT = {"README.md", "AGENTS.md", "build.py", "check_links.py", ".nojekyll", ".gitattributes", ".gitignore", "CNAME",
+EXCLUDE_EXACT = {"README.md", "AGENTS.md", "build.py", "check_links.py", "snapshot_citations.py", ".nojekyll", ".gitattributes", ".gitignore", "CNAME",
                  "METHODOLOGY.md", "DATA_DICTIONARY.md", "CONTRIBUTING.md", "CORRECTIONS.md", ".cursorrules",
                  "promised-vs-actual.csv"}
 EXCLUDE_PREFIX = (".github/", "content/", "tools/", "research/", "data/", "schemas/", "scripts/", "tests/")

@@ -55,8 +55,12 @@ review; corrections add a new row.
 | `source_document_url` | Live URL. |
 | `archived_document_url` | Immutable copy (warning while empty). |
 | `retrieved_at` | When we got it. |
-| `document_sha256` | Hash of the exact file used (warning while empty). |
+| `document_sha256` | Hash of the exact file used (warning while empty). For a direct Legistar file, `python3 build.py --snapshot-citations` fills an empty value from `data/snapshots/manifest.json` and never overwrites one. A mismatch with the snapshot fails the citation check. |
 | `source_type` | `council_packet`, `council_report`, `committee_report`, `budget_document`, `cip_report`, `memorandum`, `minutes`, `public_notice`, `news_release`, `other`. |
+
+## data/snapshots/ — cited PDF snapshots
+
+`manifest.json` has one record per cited Legistar file (`View.ashx` or a `legistar.granicus.com` PDF), keyed by URL: `sha256`, `bytes`, `page_count`, `page_sha256` (SHA-256 of each page's extracted text), `fetched_at`, `cited_in` (content files) and `source_ids`. `text/<id>.txt` holds the extracted text, pages split by a form feed, so a later check can show what changed. Repo-only; `data/` is not published.
 
 ## Review statuses
 

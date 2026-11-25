@@ -28,6 +28,7 @@ This repo is the master copy of the website. Pages are static HTML, CSS and JS. 
 | `assets/` | Logo, icons, hero and link-preview images |
 | `sitemap.xml`, `robots.txt`, `favicon.ico` | Site plumbing |
 | `content/`, `build.py` | Brief source and the script that builds the brief pages, homepage list, feed and sitemap |
+| `snapshot_citations.py`, `data/snapshots/` | Snapshots and SHA-256 hashes of every cited Legistar PDF, and the check that flags a City reprint (repo-only; see `tools/README.md`) |
 | `.nojekyll` | Kept so a static host serves the files as they are |
 
 The live site is https://thesanjosesource.com. This repo is not published through GitHub Pages.

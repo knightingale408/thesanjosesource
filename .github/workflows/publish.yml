@@ -13,13 +13,15 @@ on:
     branches: [main]
     # Workflow-only and repo-only files. A change to publish.yml itself still
     # triggers a run, so a change to publish behavior gets one validation
-    # republish. check_links.py is excluded from the site upload.
+    # republish. check_links.py and snapshot_citations.py are excluded from the site upload.
     paths-ignore:
       - "README.md"
       - "AGENTS.md"
       - "tools/**"
       - "research/**"
       - "check_links.py"
+      - "snapshot_citations.py"
+      - ".github/workflows/citation-snapshots.yml"
       - ".github/workflows/agenda-pull.yml"
       - ".github/workflows/link-check.yml"
       - ".github/workflows/build-check.yml"

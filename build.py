@@ -4,6 +4,10 @@ Compile markdown briefs in content/ into static HTML pages and refresh site inde
 
 Usage:
   python build.py
+  python build.py --snapshot-citations [--refresh]
+  python build.py --check-citations [--offline] [--strict]
+
+The last two hash and re-check every cited Legistar PDF (see snapshot_citations.py).
 
 Each source file must be named brief-N.md (e.g. content/brief-1.md). Front matter
 at the top of the file (YAML-like, between --- lines) supplies metadata; the body
@@ -967,7 +971,19 @@ def write_feed(briefs: list[Brief]) -> None:
     print(f"Wrote {out.relative_to(ROOT)}")
 
 
+def run_citation_snapshots(argv: list[str]) -> int:
+    """`build.py --snapshot-citations [--refresh]` / `--check-citations [--offline] [--strict]`."""
+    import snapshot_citations
+
+    command, rest = argv[0], argv[1:]
+    if command == "--snapshot-citations":
+        return snapshot_citations.main(["snapshot", *rest])
+    return snapshot_citations.main(["check", *rest])
+
+
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in ("--snapshot-citations", "--check-citations"):
+        return run_citation_snapshots(sys.argv[1:])
     try:
         briefs = discover_briefs()
     except ValueError as exc:

@@ -28,6 +28,19 @@ It is the pre-publish check, and the only one that rejects a Legistar link missi
 
 Lychee, in `.github/workflows/link-check.yml`, is the scheduled and pull-request check of every HTML page. It fetches links. It does not apply the GUID rule. Use both: Lychee for "does this URL open," `check_links.py` for "is this the Legistar website link."
 
+## Cited-PDF snapshots and reprint checks
+
+`snapshot_citations.py` (also `build.py --snapshot-citations` and `--check-citations`) records a SHA-256, page count and page text for every Legistar PDF cited in `content/*.md` or `data/sources.csv`. Legistar record pages (`LegislationDetail.aspx`) are not files and are skipped.
+
+```
+python3 build.py --snapshot-citations            # fetch new citations, then commit data/snapshots/ and data/sources.csv
+python3 build.py --snapshot-citations --refresh  # accept a reprint: overwrite stored snapshots
+python3 build.py --check-citations               # re-fetch and compare; exit 1 on a reprint
+python3 build.py --check-citations --offline     # manifest and sources.csv consistency only
+```
+
+A check reports changed bytes (hash), a changed page count, cited pages whose text moved to a new page number, and a line diff for pages whose text changed. A reprint that changes a cited page needs an entry in "Corrections and updates" per `AGENTS.md`. A download the City blocks (403, timeout) is a warning and leaves the snapshot alone; `--strict` makes missing snapshots errors. Text needs `pypdf` (`pip install pypdf`) or `pdftotext`; without either, only the hash and a rough page count are kept. `.github/workflows/citation-snapshots.yml` runs the checks on pull requests and Monday mornings; run it by hand with mode `snapshot` to get new snapshots as a downloadable artifact.
+
 ## Things to know
 
 - **Legistar's data-feed IDs are not website IDs.** Links built straight from the
