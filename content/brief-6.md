@@ -8,7 +8,7 @@ eyebrow: Before the Dec. 8 vote
 dek: Staff estimate about $295 million for the Airport through 2042 and propose extending the current agreement rather than seeking new bids now.
 ---
 
-**How to weigh in:** The Council meets **Tuesday, Dec. 8, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 5.1 (airport advertising), 8.1 and 10.2 (data center rules, heard together) and 3.3 and 3.4 (annual audit). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 7**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf), p. 4). As of Nov. 28, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) showed eComment as "Not available."
+**How to weigh in:** The Council meets **Tuesday, Dec. 8, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 5.1 (airport advertising), 8.1 and 10.2 (data center rules, heard together) and 3.3 and 3.4 (annual audit). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 7**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf), p. 4). As of Nov. 29, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) showed eComment as "Not available."
 
 ## What matters this week
 

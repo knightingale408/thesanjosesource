@@ -41,3 +41,16 @@ Checked by Claude (claude.ai chat with Jay, Nov. 28, ~10:30 PM PT) against the C
 Not used (kept out on purpose): ACFR unassigned fund balance, debt report (3.5), Successor Agency (9.1), weed abatement (2.7). No new totals, percentages or delays were computed; every figure is as the City states it.
 
 Open for Sunday's packet: re-check the Dec. 8 agenda after nothing changes on Mon./Tue.; the Dec. 2 Rules meeting is after the Monday publish, so the brief tells readers it can add items.
+
+## Sunday re-check (Nov. 29, 2026, ~3:45 PM PT, Claude scheduled task: Sun packet)
+
+| Check | Result |
+|---|---|
+| Dec. 8 agenda last published (Web API event 8127, `EventAgendaLastPublishedUTC`) | 2026-11-25 23:28 UTC, status Final. No republish since Saturday's draft. |
+| Items 3.3, 3.4, 5.1, 8.1, 10.2 still on the agenda; any added, pulled or deferred | All five still listed; latest item change 2026-11-25 23:28 UTC. Nothing added, pulled or deferred. |
+| New supplemental memos (matter attachments 16544, 16545, 16547, 16548, 16550) | None. Newest attachment 2026-11-25 23:03 UTC (10.2 Attachment E). |
+| eComment on the Dec. 8 meeting page (ID 1427105) | Still "Not available." Brief now says "As of Nov. 29". |
+| Rules Committee, Wed. Dec. 2, 2 p.m. (meeting page ID 1427149) | Confirmed: Joint Rules and Open Government Committee / Committee of the Whole, 12/2/2026 2:00 PM, agenda Final. |
+| Last week's results | The last meeting previewed (Dec. 1) has not been held; nothing to report yet. Wednesday's results task covers it. |
+
+Change made: "As of Nov. 28" → "As of Nov. 29" on the eComment line. Nothing else changed.
