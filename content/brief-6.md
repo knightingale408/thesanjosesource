@@ -8,7 +8,7 @@ eyebrow: Before the Dec. 8 vote
 dek: Staff estimate about $295 million for the Airport through 2042 and propose extending the current agreement rather than seeking new bids now.
 ---
 
-**How to weigh in:** The Council meets **Tuesday, Dec. 8, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 5.1 (airport advertising), 8.1 and 10.2 (data center rules, heard together) and 3.3 and 3.4 (annual audit). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 7**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf), p. 4). As of Nov. 29, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) showed eComment as "Not available."
+**How to weigh in:** The Council meets **Tuesday, Dec. 8, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 5.1 (airport advertising), 8.1 and 10.2 (data center rules, heard together) and 3.3, 3.4 and 9.1 (annual audit, heard together). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 7**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf), p. 4). As of Nov. 29, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) showed eComment as "Not available."
 
 ## What matters this week
 
@@ -42,7 +42,7 @@ Our [Nov. 20 brief](https://thesanjosesource.com/brief/4/) covered these rules f
 
 - **The fee figure:** The Energy Reliability Fee would be $50,101 per megawatt. The Planning Commission staff report said "initially at $50,000" (memo p. 2; [staff report](https://www.sanjoseca.gov/home/showpublisheddocument/136043/639301702514330000), p. 10).
 - **Eight votes:** Staff recommend an urgency ordinance so the rules take effect immediately. It "requires eight (8) affirmative votes." Otherwise the policy would take effect Feb. 14, 2027 (pp. 1, 9).
-- **Who decides permits:** Staff recommend that the Planning Director make the first decision on permits, with appeals to the Council. On Nov. 18, the Planning Commission voted 9-0-2 to recommend that the Commission, not the Director, make that first decision (pp. 1, 21).
+- **Who decides permits:** Staff recommend that the Planning Director make the first decision on permits, with appeals to the Council. On Nov. 18, the Planning Commission voted 9-0-2 to recommend that the Commission, not the Director, make that first decision (pp. 1, 20–21).
 - **District share:** Staff recommend reserving 35 percent of each project's fee revenue for the host Council district, for up to three years. The Council will discuss whether that share should be higher. Staff do not recommend dedicating General Fund or construction-tax revenue to the district (pp. 3, 11, 13–15).
 
 ### The annual audit finds one material weakness (3.3, 3.4)
@@ -53,7 +53,7 @@ The auditor's separate report identifies one material weakness ([memo](https://l
 
 ## Coming up
 
-The Dec. 1 meeting comes first: the email deadline for its items, including the HOME-ARP rental assistance plan, is **5 p.m. today, Monday, Nov. 30**. See our [Nov. 23 brief](https://thesanjosesource.com/brief/5/).
+The Dec. 1 meeting comes first: the email deadline for its items, including the HOME-ARP rental assistance plan, is **5 p.m. Monday, Nov. 30**. See our [Nov. 23 brief](https://thesanjosesource.com/brief/5/).
 
 The Council's Rules Committee meets Wednesday, Dec. 2, and can add items to the Dec. 8 agenda ([meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427149&GUID=6B6749C6-B90C-49DE-A068-0BEAA16A5471)).
 
