@@ -57,10 +57,6 @@ The Dec. 1 meeting comes first: the email deadline for its items, including the 
 
 The Council's Rules Committee meets Wednesday, Dec. 2, and can add items to the Dec. 8 agenda ([meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427149&GUID=6B6749C6-B90C-49DE-A068-0BEAA16A5471)).
 
-## J Gonzales's take
-
-[JAY TO WRITE: 60–100 words, labeled opinion. One tradeoff, one accountability question.]
-
 ## What happens next
 
 - Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items.
