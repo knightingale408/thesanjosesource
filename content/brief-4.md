@@ -1,5 +1,5 @@
 ---
-title: San José data center rules would charge $50,000 per megawatt
+title: San José data center rules would charge $50,101 per megawatt
 description: With no Council meeting Nov. 24, a look at the fees and revenue in San José's proposed data center standards, which go to the Council Dec. 8, plus the Dec. 1 agenda and how members voted Nov. 17.
 date: 2026-11-20
 series: Weekly brief
@@ -7,22 +7,24 @@ homepage_blurb: The proposed data center rules carry two new fees and a staff re
 coverage_label: Before the Dec. 8 vote · Nov 20, 2026
 eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
-meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026
+meta_line: By J Gonzales · Nov. 20, 2026 · Corrected and updated Dec. 1, 2026
 date_modified: 2026-11-27
 ---
 
-**Correction, December 1, 2026:** we removed the line telling readers to use eComment for the Dec. 1 meeting. Legistar's meeting page and calendar showed eComment as "Not available." Emailed comments still go to city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30, with the item number in the subject line. The original wording is under Corrections and updates at the end of this page.
+**Update, December 1, 2026:** the Nov. 30 email deadline for the Dec. 1 meeting has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m. The Dec. 8 Council memo sets the Energy Reliability Fee at $50,101 per megawatt. The Planning Commission voted 9-0-2 on Nov. 18. The original wording is under Corrections and updates.
+
+**Correction, December 1, 2026:** we removed the line telling readers to use eComment for the Dec. 1 meeting. Legistar's meeting page and calendar showed eComment as "Not available." The email deadline was 5 p.m. Monday, Nov. 30. That deadline has passed. The original wording is under Corrections and updates at the end of this page.
 
 **Correction, November 25, 2026:** we corrected four Dec. 1 agenda page cites: item 6.1 is p. 20, not p. 18; item 2.20 is p. 13, not p. 12; item 7.1 is p. 21, not p. 19; and the take's page range is pp. 11–13, not pp. 11–12. The original wording is under Corrections and updates at the end of this page.
 
 **Update, November 20, 2026:** we added J Gonzales's take, which is opinion. No facts, figures or sources in the news sections changed.
 
-**How to weigh in:** There is no Council meeting Tuesday, Nov. 24. The next one is **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). The data center rules come up **Tuesday, Dec. 8**.
+**How to weigh in:** There is no Council meeting Tuesday, Nov. 24. The Council meets **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). The email deadline was **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). That deadline has passed. The data center rules come up **Tuesday, Dec. 8**.
 
 ## What matters this week
 
 - **Deciding (Dec. 8):** Whether to adopt citywide standards for data centers and research facilities that draw 20 megawatts or more, plus "related fee actions" ([Planning Commission staff report](https://www.sanjoseca.gov/home/showpublisheddocument/136043/639301702514330000), pp. 1, 16).
-- **Cost to developers:** A new Energy Reliability Fee, "initially at $50,000 per megawatt," and the City's Commercial Linkage Fee for affordable housing, at $5.20 per square foot (p. 10).
+- **Cost to developers:** The Planning Commission staff report described a new Energy Reliability Fee, "initially at $50,000 per megawatt," and the City's Commercial Linkage Fee for affordable housing, at $5.20 per square foot (p. 10). The Dec. 8 Council memo sets the Energy Reliability Fee at $50,101 per megawatt ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), p. 2).
 - **For residents:** Staff write that "data centers are expected to generate $3.5 to $7 million annually" in utility user tax and property tax revenue, without saying whether that is per project or for all data centers combined (p. 5). The rules ban open-loop cooling that uses drinking water and require 100 percent renewable electricity (pp. 8–9).
 
 ## Two new charges, and who gets the money
@@ -41,7 +43,7 @@ The staff report, dated Nov. 6, sets a Dec. 8 first vote, a Dec. 15 second vote,
 
 On Nov. 17, the Council approved a [proposal from the Mayor and four councilmembers](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8319338&GUID=36D6A965-5868-43B5-913F-38A06F3E770E) to pause approvals for "data centers or large energy use projects" and bring back an "urgency ordinance" on Dec. 8 so the rules take effect "immediately upon adoption" ([memo](https://legistar.granicus.com/sanjose/attachments/606a2feb-7963-48e4-af7d-ded74f42e041.pdf), p. 1; [draft minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427102&GUID=37A5F823-E6C9-4107-A62A-D0C631E299B3&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF), item 8.1). If the Council adopts the urgency ordinance Dec. 8, the rules take effect immediately and the February date would no longer apply.
 
-The Planning Commission reviewed the rules Nov. 18 ([agenda](https://www.sanjoseca.gov/home/showpublisheddocument/136115/639301740849900000), item 5.a). As of Nov. 20, the City has not posted the commission's recommendation; we will add it when it does.
+The Planning Commission reviewed the rules Nov. 18 ([agenda](https://www.sanjoseca.gov/home/showpublisheddocument/136115/639301740849900000), item 5.a). The Dec. 8 Council memo says the Commission voted 9-0-2 (absent: Commissioners Bickford and Nguyen) to recommend approval, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/).
 
 ## Also from City Hall
 
@@ -73,7 +75,7 @@ From the [Dec. 1 agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/
 
 ## What happens next
 
-- Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items.
+- Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items. That deadline has passed.
 - Tue., Dec. 1, 1:30 p.m.: Council meeting.
 - Tue., Dec. 8: data center standards, fees and the urgency ordinance.
 - Tue., Dec. 15: tentative second vote on the data center ordinances.
@@ -91,6 +93,12 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 1, 2026: update
+
+- **Headline.** Was: "San José data center rules would charge $50,000 per megawatt." The Dec. 8 Council memo sets the Energy Reliability Fee at $50,101 per megawatt (p. 2). The Planning Commission staff report's words, "initially at $50,000 per megawatt," stay in the body as the then-source.
+- **Planning Commission.** Was: "As of Nov. 20, the City has not posted the commission's recommendation; we will add it when it does." The Dec. 8 Council memo reports the Nov. 18 vote as 9-0-2 (absent: Commissioners Bickford and Nguyen), with the change that the Commission, not the Planning Director, would make the first decision on permits (pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/).
+- **Nov. 30 deadline.** Was, in the how-to note and in What happens next: "Email city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30" and "Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items." That deadline has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m.
 
 ### December 1, 2026: correction
 

@@ -365,7 +365,7 @@ def render_item(record: dict, *, depth: int, head_extras: str) -> str:
         label = name if name.lower().endswith("pdf") else f"{name} (PDF)"
         links.append(f"<li>{external(url, label)}</li>")
     if record.get("minutes_pdf"):
-        links.append(f"<li>{external(str(record['minutes_pdf']), 'Minutes PDF')}</li>")
+        links.append(f"<li>{external(str(record['minutes_pdf']), 'Minutes')}</li>")
     link_block = ""
     if links:
         link_block = (
@@ -419,7 +419,7 @@ def render_meeting(record: dict, items: dict[str, dict], *, depth: int, head_ext
     if record.get("agenda_pdf"):
         links.append(f"<li>{external(str(record['agenda_pdf']), 'Agenda PDF')}</li>")
     if record.get("minutes_pdf"):
-        links.append(f"<li>{external(str(record['minutes_pdf']), 'Minutes PDF')}</li>")
+        links.append(f"<li>{external(str(record['minutes_pdf']), 'Minutes')}</li>")
     link_html = ""
     if links:
         link_html = "<ul>\n            " + "\n            ".join(links) + "\n          </ul>"
@@ -461,7 +461,7 @@ def render_meeting(record: dict, items: dict[str, dict], *, depth: int, head_ext
         "        </div>"
     )
     state = esc(record.get("state") or "")
-    body = f"""{amended_html(record)}
+    body = f"""{amended_html(record)}{update_html(record)}
         <section class="brief-block reveal" data-reveal aria-labelledby="meeting-links-title">
           <h2 id="meeting-links-title" class="brief-block__title">Official links</h2>
           <p><strong>State.</strong> {state}</p>
