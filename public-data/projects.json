@@ -500,9 +500,50 @@
       "measure_or_fund": "Measure T (November 2018 GO bond)",
       "fund": "measure-t",
       "accepted_position": {
-        "budget": null,
+        "budget": {
+          "usd": 16500000.0,
+          "label": "$16.5 million (increased by $1.0 million, from $15.5 million)",
+          "source_id": "sj-26-1076",
+          "source": {
+            "source_id": "sj-26-1076",
+            "document_title": "2025-26 Annual Report (Legistar file 26-1076)",
+            "meeting_date": "2026-10-20",
+            "agenda_item": "",
+            "page_start": "19",
+            "page_end": "178",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
+            "archived_document_url": "",
+            "retrieved_at": "2026-10-12",
+            "document_sha256": "",
+            "source_type": "council_report"
+          },
+          "source_pages": "Annual Report memo p. 26; Section IV p. 178",
+          "as_of": "2026-10-20",
+          "review_status": "accepted"
+        },
         "completion": null,
-        "status": null
+        "status": {
+          "lifecycle_stage": "design",
+          "status_code": "scope_changed",
+          "change_reason": "Site conditions and mitigation requirements unknown when the project was scoped; the additional scope is currently estimated to cost $4.5 million, with $1.0 million allocated now and the remaining funds to be included in the 2027-2028 Proposed Capital Budget or the construction award memorandum.",
+          "source_id": "sj-26-1076",
+          "source": {
+            "source_id": "sj-26-1076",
+            "document_title": "2025-26 Annual Report (Legistar file 26-1076)",
+            "meeting_date": "2026-10-20",
+            "agenda_item": "",
+            "page_start": "19",
+            "page_end": "178",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
+            "archived_document_url": "",
+            "retrieved_at": "2026-10-12",
+            "document_sha256": "",
+            "source_type": "council_report"
+          },
+          "source_pages": "Annual Report memo p. 26; Section IV p. 178",
+          "as_of": "2026-10-20",
+          "review_status": "accepted"
+        }
       },
       "budget_delta": {
         "delta": null,
@@ -537,12 +578,81 @@
         "review_status": "pending_review"
       },
       "position": {
-        "budget": null,
+        "budget": {
+          "usd": 16500000.0,
+          "label": "$16.5 million (increased by $1.0 million, from $15.5 million)",
+          "source_id": "sj-26-1076",
+          "source": {
+            "source_id": "sj-26-1076",
+            "document_title": "2025-26 Annual Report (Legistar file 26-1076)",
+            "meeting_date": "2026-10-20",
+            "agenda_item": "",
+            "page_start": "19",
+            "page_end": "178",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
+            "archived_document_url": "",
+            "retrieved_at": "2026-10-12",
+            "document_sha256": "",
+            "source_type": "council_report"
+          },
+          "source_pages": "Annual Report memo p. 26; Section IV p. 178",
+          "as_of": "2026-10-20",
+          "review_status": "accepted"
+        },
         "completion": null,
-        "status": null
+        "status": {
+          "lifecycle_stage": "design",
+          "status_code": "scope_changed",
+          "change_reason": "Site conditions and mitigation requirements unknown when the project was scoped; the additional scope is currently estimated to cost $4.5 million, with $1.0 million allocated now and the remaining funds to be included in the 2027-2028 Proposed Capital Budget or the construction award memorandum.",
+          "source_id": "sj-26-1076",
+          "source": {
+            "source_id": "sj-26-1076",
+            "document_title": "2025-26 Annual Report (Legistar file 26-1076)",
+            "meeting_date": "2026-10-20",
+            "agenda_item": "",
+            "page_start": "19",
+            "page_end": "178",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
+            "archived_document_url": "",
+            "retrieved_at": "2026-10-12",
+            "document_sha256": "",
+            "source_type": "council_report"
+          },
+          "source_pages": "Annual Report memo p. 26; Section IV p. 178",
+          "as_of": "2026-10-20",
+          "review_status": "accepted"
+        }
       },
-      "history": [],
-      "publication": "awaiting_source_check"
+      "history": [
+        {
+          "update_id": "up-2026-10-20-fs36-budget-checked",
+          "reported_at": "2026-10-20",
+          "budget_usd": 16500000.0,
+          "budget_label": "$16.5 million (increased by $1.0 million, from $15.5 million)",
+          "completion": null,
+          "completion_label": null,
+          "lifecycle_stage": "design",
+          "status_code": "scope_changed",
+          "change_reason": "Site conditions and mitigation requirements unknown when the project was scoped; the additional scope is currently estimated to cost $4.5 million, with $1.0 million allocated now and the remaining funds to be included in the 2027-2028 Proposed Capital Budget or the construction award memorandum.",
+          "source_id": "sj-26-1076",
+          "source": {
+            "source_id": "sj-26-1076",
+            "document_title": "2025-26 Annual Report (Legistar file 26-1076)",
+            "meeting_date": "2026-10-20",
+            "agenda_item": "",
+            "page_start": "19",
+            "page_end": "178",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
+            "archived_document_url": "",
+            "retrieved_at": "2026-10-12",
+            "document_sha256": "",
+            "source_type": "council_report"
+          },
+          "source_pages": "Annual Report memo p. 26; Section IV p. 178",
+          "review_status": "accepted"
+        }
+      ],
+      "publication": "source_checked"
     },
     {
       "project_id": "coyote-creek-phase-2",
@@ -554,25 +664,66 @@
       "fund": null,
       "accepted_position": {
         "budget": null,
-        "completion": null,
-        "status": null
+        "completion": {
+          "date": "2028-12",
+          "label": "Anticipated construction completion date – End of 2028 (Valley Water Board awarded the Phase 2 construction contract July 24, 2026)",
+          "source_id": "sj-26-1099",
+          "source": {
+            "source_id": "sj-26-1099",
+            "document_title": "Coyote Creek Flood Protection Project Phase 2 update (Legistar file 26-1099)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282817&GUID=A5263E6F-E3A0-47BF-B74E-DCAAFB0BDB2B",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "46e20da42ef73f41b18943b7d44790fe7d4009f378052ef7bdc5f42d9ad8b661",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 9",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        },
+        "status": {
+          "lifecycle_stage": "construction",
+          "status_code": "on_track",
+          "change_reason": null,
+          "source_id": "sj-26-1099",
+          "source": {
+            "source_id": "sj-26-1099",
+            "document_title": "Coyote Creek Flood Protection Project Phase 2 update (Legistar file 26-1099)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282817&GUID=A5263E6F-E3A0-47BF-B74E-DCAAFB0BDB2B",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "46e20da42ef73f41b18943b7d44790fe7d4009f378052ef7bdc5f42d9ad8b661",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 9",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        }
       },
       "budget_delta": {
         "delta": null,
         "percent": null,
-        "reason": "baseline record is not accepted; delta not published"
+        "reason": "baseline or current budget not reported"
       },
       "schedule_delta": {
-        "months": null,
+        "months": 0,
         "day_precision": false,
-        "reason": "baseline record is not accepted; delta not published"
+        "reason": "month-precision inputs; treat as an estimate"
       },
       "review_status": "pending_review",
       "baseline": {
         "budget_usd": null,
         "budget_label": null,
-        "completion": null,
-        "completion_label": null,
+        "completion": "2028-12",
+        "completion_label": "End of 2028 (anticipated construction completion)",
         "source_id": "sj-26-1099",
         "source": {
           "source_id": "sj-26-1099",
@@ -587,15 +738,84 @@
           "document_sha256": "46e20da42ef73f41b18943b7d44790fe7d4009f378052ef7bdc5f42d9ad8b661",
           "source_type": "council_report"
         },
-        "review_status": "pending_review"
+        "review_status": "accepted"
       },
       "position": {
         "budget": null,
-        "completion": null,
-        "status": null
+        "completion": {
+          "date": "2028-12",
+          "label": "Anticipated construction completion date – End of 2028 (Valley Water Board awarded the Phase 2 construction contract July 24, 2026)",
+          "source_id": "sj-26-1099",
+          "source": {
+            "source_id": "sj-26-1099",
+            "document_title": "Coyote Creek Flood Protection Project Phase 2 update (Legistar file 26-1099)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282817&GUID=A5263E6F-E3A0-47BF-B74E-DCAAFB0BDB2B",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "46e20da42ef73f41b18943b7d44790fe7d4009f378052ef7bdc5f42d9ad8b661",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 9",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        },
+        "status": {
+          "lifecycle_stage": "construction",
+          "status_code": "on_track",
+          "change_reason": null,
+          "source_id": "sj-26-1099",
+          "source": {
+            "source_id": "sj-26-1099",
+            "document_title": "Coyote Creek Flood Protection Project Phase 2 update (Legistar file 26-1099)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282817&GUID=A5263E6F-E3A0-47BF-B74E-DCAAFB0BDB2B",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "46e20da42ef73f41b18943b7d44790fe7d4009f378052ef7bdc5f42d9ad8b661",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 9",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        }
       },
-      "history": [],
-      "publication": "awaiting_source_check"
+      "history": [
+        {
+          "update_id": "up-2026-10-13-coyote-checked",
+          "reported_at": "2026-10-13",
+          "budget_usd": null,
+          "budget_label": null,
+          "completion": "2028-12",
+          "completion_label": "Anticipated construction completion date – End of 2028 (Valley Water Board awarded the Phase 2 construction contract July 24, 2026)",
+          "lifecycle_stage": "construction",
+          "status_code": "on_track",
+          "change_reason": null,
+          "source_id": "sj-26-1099",
+          "source": {
+            "source_id": "sj-26-1099",
+            "document_title": "Coyote Creek Flood Protection Project Phase 2 update (Legistar file 26-1099)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282817&GUID=A5263E6F-E3A0-47BF-B74E-DCAAFB0BDB2B",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "46e20da42ef73f41b18943b7d44790fe7d4009f378052ef7bdc5f42d9ad8b661",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 9",
+          "review_status": "accepted"
+        }
+      ],
+      "publication": "source_checked"
     },
     {
       "project_id": "pure-water-silicon-valley",
@@ -607,25 +827,66 @@
       "fund": null,
       "accepted_position": {
         "budget": null,
-        "completion": null,
-        "status": null
+        "completion": {
+          "date": "2035",
+          "label": "Full Scale Facility Project (2028-2035); capable of producing up to 24,000 acre feet per year by 2035",
+          "source_id": "sj-26-1100",
+          "source": {
+            "source_id": "sj-26-1100",
+            "document_title": "Pure Water Silicon Valley Potable Reuse Project update (Legistar file 26-1100)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282818&GUID=39E02FAF-DA51-4987-8469-DF1A106DC4DB",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "9bc44abc62f25b0d22ca668f298c15ea1e467aedbf0b96b59bd19f27962689fd",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 3",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        },
+        "status": {
+          "lifecycle_stage": "planning",
+          "status_code": "on_track",
+          "change_reason": null,
+          "source_id": "sj-26-1100",
+          "source": {
+            "source_id": "sj-26-1100",
+            "document_title": "Pure Water Silicon Valley Potable Reuse Project update (Legistar file 26-1100)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282818&GUID=39E02FAF-DA51-4987-8469-DF1A106DC4DB",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "9bc44abc62f25b0d22ca668f298c15ea1e467aedbf0b96b59bd19f27962689fd",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 3",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        }
       },
       "budget_delta": {
         "delta": null,
         "percent": null,
-        "reason": "baseline record is not accepted; delta not published"
+        "reason": "baseline or current budget not reported"
       },
       "schedule_delta": {
         "months": null,
         "day_precision": false,
-        "reason": "baseline record is not accepted; delta not published"
+        "reason": "one side is year-only or not reported; delta not computed"
       },
       "review_status": "pending_review",
       "baseline": {
         "budget_usd": null,
         "budget_label": null,
-        "completion": null,
-        "completion_label": null,
+        "completion": "2035",
+        "completion_label": "2035 (Full Scale Facility Project, 2028-2035)",
         "source_id": "sj-26-1100",
         "source": {
           "source_id": "sj-26-1100",
@@ -640,15 +901,84 @@
           "document_sha256": "9bc44abc62f25b0d22ca668f298c15ea1e467aedbf0b96b59bd19f27962689fd",
           "source_type": "council_report"
         },
-        "review_status": "pending_review"
+        "review_status": "accepted"
       },
       "position": {
         "budget": null,
-        "completion": null,
-        "status": null
+        "completion": {
+          "date": "2035",
+          "label": "Full Scale Facility Project (2028-2035); capable of producing up to 24,000 acre feet per year by 2035",
+          "source_id": "sj-26-1100",
+          "source": {
+            "source_id": "sj-26-1100",
+            "document_title": "Pure Water Silicon Valley Potable Reuse Project update (Legistar file 26-1100)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282818&GUID=39E02FAF-DA51-4987-8469-DF1A106DC4DB",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "9bc44abc62f25b0d22ca668f298c15ea1e467aedbf0b96b59bd19f27962689fd",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 3",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        },
+        "status": {
+          "lifecycle_stage": "planning",
+          "status_code": "on_track",
+          "change_reason": null,
+          "source_id": "sj-26-1100",
+          "source": {
+            "source_id": "sj-26-1100",
+            "document_title": "Pure Water Silicon Valley Potable Reuse Project update (Legistar file 26-1100)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282818&GUID=39E02FAF-DA51-4987-8469-DF1A106DC4DB",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "9bc44abc62f25b0d22ca668f298c15ea1e467aedbf0b96b59bd19f27962689fd",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 3",
+          "as_of": "2026-10-13",
+          "review_status": "accepted"
+        }
       },
-      "history": [],
-      "publication": "awaiting_source_check"
+      "history": [
+        {
+          "update_id": "up-2026-10-13-pure-water-checked",
+          "reported_at": "2026-10-13",
+          "budget_usd": null,
+          "budget_label": null,
+          "completion": "2035",
+          "completion_label": "Full Scale Facility Project (2028-2035); capable of producing up to 24,000 acre feet per year by 2035",
+          "lifecycle_stage": "planning",
+          "status_code": "on_track",
+          "change_reason": null,
+          "source_id": "sj-26-1100",
+          "source": {
+            "source_id": "sj-26-1100",
+            "document_title": "Pure Water Silicon Valley Potable Reuse Project update (Legistar file 26-1100)",
+            "meeting_date": "2026-10-13",
+            "agenda_item": "",
+            "page_start": "",
+            "page_end": "",
+            "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8282818&GUID=39E02FAF-DA51-4987-8469-DF1A106DC4DB",
+            "archived_document_url": "",
+            "retrieved_at": "2026-11-20",
+            "document_sha256": "9bc44abc62f25b0d22ca668f298c15ea1e467aedbf0b96b59bd19f27962689fd",
+            "source_type": "council_report"
+          },
+          "source_pages": "Presentation p. 3",
+          "review_status": "accepted"
+        }
+      ],
+      "publication": "source_checked"
     }
   ]
 }
