@@ -46,6 +46,30 @@ Matter histories count only when they include an action-name field. A later run 
 
 Vote rows for this client come back from `/eventitems/{id}/votes`. The matter votes route is not used.
 
+## Memo quotes
+
+After a pull, copy the recommendation and the fiscal or cost section out of each staff memorandum. This does not rewrite them. It needs `pypdf`.
+
+```bash
+python3 -m pip install pypdf
+python3 scripts/extract_memos.py
+python3 build.py
+```
+
+The item file keeps both slices. The page shows the recommendation as a quote. It shows the fiscal quote only when that quote contains a number or a fee. Otherwise it says the memo does not state a resident effect.
+
+## Update pick list
+
+Score the item pages and write an unnumbered Update that copies each picked recommendation's first sentence. It does not rewrite them, and it does not take the next brief number.
+
+```bash
+python3 scripts/select_brief.py
+python3 scripts/select_brief.py --write content/update-2026-11-17.md
+python3 build.py
+```
+
+An item is in the running if the title, section, or recommendation matches ordinance, fee, rate, tax, budget, contract, housing entitlement, or utility, or if the recommendation or fiscal quote contains a dollar amount. The slate is the top eight. The first line of the Update is how many items are still outcome not posted, and the as-of time.
+
 ## Lint
 
 ```bash
