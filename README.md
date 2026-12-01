@@ -40,9 +40,9 @@ stay out of the published site.
 One data file **is** public, on purpose: the tracker page loads
 `public-data/projects.json` (built from `data/`, accepted records only).
 Anything committed to it goes live with the next publish. The older
-`promised-vs-actual.csv` is kept in the repo for history but is no longer
-published (Nov. 20, 2026): it showed values the tracker holds back until they
-pass the source check.
+`promised-vs-actual.csv` stopped publishing Nov. 20, 2026 (it showed values the
+tracker holds back until they pass the source check) and was removed from the
+repo Dec. 6, 2026; its history stays in git.
 
 | Path | What it is |
 |---|---|

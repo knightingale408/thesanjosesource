@@ -21,9 +21,9 @@ jobs:
         run: |
           set -eu
           python3 build.py
-          if ! git diff --exit-code -- brief/ index.html feed.xml sitemap.xml; then
-            echo "::error::Generated files do not match this commit. Run python3 build.py and commit brief/, index.html, feed.xml and sitemap.xml in this pull request."
-            git diff --stat -- brief/ index.html feed.xml sitemap.xml
+          if ! git diff --exit-code -- brief/ items/ meetings/ index.html feed.xml sitemap.xml; then
+            echo "::error::Generated files do not match this commit. Run python3 build.py and commit brief/, items/, meetings/, index.html, feed.xml and sitemap.xml in this pull request."
+            git diff --stat -- brief/ items/ meetings/ index.html feed.xml sitemap.xml
             exit 1
           fi
       - name: Legistar links use the website ID and GUID

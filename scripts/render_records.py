@@ -303,7 +303,7 @@ def memo_html(record: dict) -> str:
 
 def generated_line() -> str:
     return (
-        '<p class="brief__meta reveal" data-reveal">'
+        '<p class="brief__meta reveal" data-reveal>'
         "This page is generated from the public Legistar record."
         "</p>"
     )
