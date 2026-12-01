@@ -26,7 +26,7 @@ State words come from fields only: Agenda only, Outcome not posted, or Recorded.
 
 A neutrality lint runs on the generated `items/` and `meetings/` pages (`python3 scripts/lint_record_pages.py`). Approved, denied, continued, referred, adopted, and amended are allowed only when the page state is Recorded. The hard bans are in that script.
 
-Step 5 stores the recommendation and the fiscal or cost section on the item file as quotes. `python3 scripts/extract_memos.py` does that. The page shows the quotes and does not paraphrase them. Step 6 is the brief: `python3 scripts/select_brief.py` scores item pages and the brief copies each picked recommendation's first sentence, with a link to that page. It adds one line for how many items are still outcome not posted, and the as-of time. Do not write a second version of those sentences, and do not write a separate version for X. Step 7, the minutes re-run, is still later. Do not add a model or a rewriter until Jay asks. Do not add file-number links into existing briefs.
+Step 5 stores the recommendation and the fiscal or cost section on the item file as quotes. `python3 scripts/extract_memos.py` does that. The page shows the quotes and does not paraphrase them. Step 6 is the pick list: `python3 scripts/select_brief.py` scores item pages and copies each picked recommendation's first sentence, with a link to that page. It adds one line for how many items are still outcome not posted, and the as-of time. An off-schedule pick list is an unnumbered Update (`content/update-<YYYY-MM-DD>.md`, published at `/update/<YYYY-MM-DD>/`). It does not take the next brief number. Do not write a second version of those sentences, and do not write a separate version for X. Step 7, the minutes re-run, is still later. Do not add a model or a rewriter until Jay asks. Do not add file-number links into existing briefs.
 
 Full spec, in Jay's words: `docs/RECORD-SITE.md`. How to run a pull: `scripts/README.md`.
 
@@ -119,7 +119,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 - PRs only. Agents never merge or publish unless Jay approves it in writing for that session; record that approval in the PR description.
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
-- Public byline is "J Gonzales". Canonical address is https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
+- Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
 - Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
 - Feature freeze through Jan 3, 2027: fixes and content only, no new features.
 - Stacked PRs: state merge order in the PR description.

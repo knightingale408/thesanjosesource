@@ -7,7 +7,7 @@ quote contains a dollar amount. The brief uses the recommendation's first
 sentence, copied, not rewritten.
 
     python3 scripts/select_brief.py
-    python3 scripts/select_brief.py --write content/brief-6.md
+    python3 scripts/select_brief.py --write content/update-2026-11-17.md
 """
 
 from __future__ import annotations
@@ -198,9 +198,9 @@ def render_brief(records: list[dict], *, meeting: str, published: str) -> str:
         f"title: {title}",
         "description: A pick list of City Council files from the public record. The sentences are the staff recommendation's first sentence. Outcomes are not posted.",
         f"date: {published}",
-        "series: Weekly brief",
+        "series: Update",
         f"homepage_blurb: {count_line}",
-        f"eyebrow: {short_when}, outcome not posted",
+        f"eyebrow: Update · {short_when}",
         f"dek: {count_line}",
         "---",
         "",

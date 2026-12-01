@@ -82,6 +82,10 @@
     <loc>https://thesanjosesource.com/tracker/</loc>
   </url>
   <url>
+    <loc>https://thesanjosesource.com/update/2026-11-17/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://thesanjosesource.com/brief/1/</loc>
     <lastmod>2026-11-09</lastmod>
   </url>
@@ -100,9 +104,5 @@
   <url>
     <loc>https://thesanjosesource.com/brief/5/</loc>
     <lastmod>2026-11-27</lastmod>
-  </url>
-  <url>
-    <loc>https://thesanjosesource.com/brief/6/</loc>
-    <lastmod>2026-11-26</lastmod>
   </url>
 </urlset>
