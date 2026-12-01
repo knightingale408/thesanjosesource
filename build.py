@@ -951,6 +951,10 @@ def discover_handwritten_page_urls() -> list[str]:
             continue
         if rel.startswith("brief/"):
             continue
+        # Draft pages marked noindex stay off the public sitemap.
+        html_text = path.read_text(encoding="utf-8")
+        if re.search(r'name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', html_text, re.I):
+            continue
         if rel == "index.html":
             found.append(f"{SITE_BASE}/")
         else:
