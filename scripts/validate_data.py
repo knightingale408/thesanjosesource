@@ -16,6 +16,7 @@ Errors fail the run (non-zero exit). Warnings do not.
 Usage: python3 scripts/validate_data.py [repo_root]
 """
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -239,7 +240,34 @@ def check_votes(report, repo):
             check_legistar_links(report, where, row, ("minutes_url",))
 
 
-def check_sources(report, sources):
+ARCHIVE_URL_PREFIX = "https://github.com/knightingale408/thesanjosesource/blob/main/"
+
+
+def check_archive_copy(report, repo, where, s):
+    """An archived copy kept in this repo must be the exact file that was hashed.
+
+    The archive URL points at data/archive/ on main. The file must exist and
+    its SHA-256 must equal document_sha256, so the hash and the copy can't
+    drift apart.
+    """
+    url = (s.get("archived_document_url") or "").strip()
+    if not url.startswith(ARCHIVE_URL_PREFIX):
+        return
+    rel = url[len(ARCHIVE_URL_PREFIX):]
+    path = Path(repo) / rel
+    if not path.is_file():
+        report.error(where, f"archived copy '{rel}' is not in the repo")
+        return
+    want = (s.get("document_sha256") or "").strip().lower()
+    if not want:
+        report.error(where, f"archived copy '{rel}' has no document_sha256 to match")
+        return
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if got != want:
+        report.error(where, f"archived copy '{rel}' hashes to {got}, not document_sha256 {want}")
+
+
+def check_sources(report, sources, repo=None):
     for s in sources:
         where = f"source '{s['source_id']}'"
         check_legistar_links(report, where, s, ("source_document_url", "archived_document_url"))
@@ -247,6 +275,8 @@ def check_sources(report, sources):
             report.warn(where, "no document_sha256 yet; changes to the source file are not detectable")
         if not (s.get("archived_document_url") or "").strip():
             report.warn(where, "no archived copy yet; evidence depends on the live URL")
+        elif repo is not None:
+            check_archive_copy(report, repo, where, s)
         # A file cannot be retrieved before the meeting it is filed for.
         # Year- or month-precision dates are not compared.
         retrieved = (s.get("retrieved_at") or "").strip()
@@ -317,7 +347,7 @@ def validate_repo(repo):
 
     check_editorial(report, projects, updates, sources)
     check_plausibility(report, projects, updates)
-    check_sources(report, sources)
+    check_sources(report, sources, repo)
     check_votes(report, repo)
     loaded = {
         "projects": projects,

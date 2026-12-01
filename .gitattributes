@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.md text eol=lf
 *.csv text eol=lf
+*.pdf binary
