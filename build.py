@@ -45,6 +45,7 @@ ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
 SITE_BASE = "https://thesanjosesource.com"
 BRIEF_FILENAME = re.compile(r"^brief-(\d+)\.md$", re.IGNORECASE)
+UPDATE_FILENAME = re.compile(r"^update-(\d{4}-\d{2}-\d{2})\.md$", re.IGNORECASE)
 SUBSTACK_EMBED_SRC = "https://thesanjosesource.substack.com/embed"
 
 MARKER_COVERAGE_START = "<!-- build:coverage-start -->"
@@ -121,10 +122,23 @@ class Brief:
     author: str = "J Gonzales"
     meta_line: str = ""
     body_format: str = "markdown"
+    kind: str = "brief"
+    slug: str = ""
+
+    def public_path(self) -> str:
+        if self.kind == "update":
+            return f"/update/{self.slug}/"
+        return f"/brief/{self.number}/"
+
+    def read_label(self) -> str:
+        return "Read the update" if self.kind == "update" else "Read the brief"
+
+    def card_key(self) -> str:
+        return self.slug if self.kind == "update" else str(self.number)
 
     @property
     def canonical_url(self) -> str:
-        return f"{SITE_BASE}/brief/{self.number}/"
+        return f"{SITE_BASE}{self.public_path()}"
 
     @property
     def sort_date(self) -> datetime:
@@ -196,11 +210,7 @@ def parse_date(value: str, field: str) -> datetime:
     raise ValueError(f"Invalid {field} date {value!r} (use YYYY-MM-DD)")
 
 
-def load_brief(path: Path) -> Brief:
-    match = BRIEF_FILENAME.match(path.name)
-    if not match:
-        raise ValueError(f"Unexpected brief filename: {path.name}")
-    number = int(match.group(1))
+def load_post(path: Path, *, kind: str, number: int, slug: str) -> Brief:
     raw = path.read_text(encoding="utf-8")
     meta, body = parse_front_matter(raw)
     title = meta.get("title", "").strip()
@@ -211,6 +221,7 @@ def load_brief(path: Path) -> Brief:
     date_modified = None
     if meta.get("date_modified", "").strip():
         date_modified = parse_date(meta["date_modified"].strip(), "date_modified")
+    default_series = "Update" if kind == "update" else "Weekly brief"
     return Brief(
         number=number,
         path=path,
@@ -220,7 +231,7 @@ def load_brief(path: Path) -> Brief:
         body_md=body,
         dek=meta.get("dek", "").strip(),
         eyebrow=meta.get("eyebrow", "").strip(),
-        series=meta.get("series", "Weekly brief").strip() or "Weekly brief",
+        series=meta.get("series", default_series).strip() or default_series,
         homepage_blurb=meta.get("homepage_blurb", "").strip(),
         coverage_label=meta.get("coverage_label", "").strip(),
         date_modified=date_modified,
@@ -230,7 +241,23 @@ def load_brief(path: Path) -> Brief:
         author=meta.get("author", "J Gonzales").strip() or "J Gonzales",
         meta_line=meta.get("meta_line", "").strip(),
         body_format=meta.get("body_format", "markdown").strip().lower() or "markdown",
+        kind=kind,
+        slug=slug,
     )
+
+
+def load_brief(path: Path) -> Brief:
+    match = BRIEF_FILENAME.match(path.name)
+    if not match:
+        raise ValueError(f"Unexpected brief filename: {path.name}")
+    return load_post(path, kind="brief", number=int(match.group(1)), slug="")
+
+
+def load_update(path: Path) -> Brief:
+    match = UPDATE_FILENAME.match(path.name)
+    if not match:
+        raise ValueError(f"Unexpected update filename: {path.name}")
+    return load_post(path, kind="update", number=0, slug=match.group(1))
 
 
 def discover_briefs() -> list[Brief]:
@@ -239,7 +266,9 @@ def discover_briefs() -> list[Brief]:
     briefs: list[Brief] = []
     for path in sorted(CONTENT_DIR.glob("brief-*.md")):
         briefs.append(load_brief(path))
-    return sorted(briefs, key=lambda b: b.number)
+    for path in sorted(CONTENT_DIR.glob("update-*.md")):
+        briefs.append(load_update(path))
+    return sorted(briefs, key=lambda b: (b.kind != "brief", b.number, b.slug))
 
 
 def slugify_heading(text: str) -> str:
@@ -566,8 +595,9 @@ def render_share(brief: Brief) -> str:
             f' target="_blank" rel="noopener noreferrer">{html.escape(label)}</a>'
         )
 
+    share_label = "Share this update" if brief.kind == "update" else "Share this brief"
     return f"""<section class="share reveal" data-reveal aria-labelledby="share-title">
-          <h2 id="share-title" class="share__title">Share this brief</h2>
+          <h2 id="share-title" class="share__title">{share_label}</h2>
           <ul class="share__list">
             <li>
               <button type="button" class="btn btn--outline share__btn" data-copy-url="{url_attr}">Copy link</button>
@@ -698,7 +728,10 @@ def render_brief_page(brief: Brief) -> str:
 
 def write_brief_pages(briefs: Iterable[Brief]) -> None:
     for brief in briefs:
-        out_dir = ROOT / "brief" / str(brief.number)
+        if brief.kind == "update":
+            out_dir = ROOT / "update" / brief.slug
+        else:
+            out_dir = ROOT / "brief" / str(brief.number)
         out_dir.mkdir(parents=True, exist_ok=True)
         out_path = out_dir / "index.html"
         out_path.write_text(render_brief_page(brief), encoding="utf-8", newline="\n")
@@ -714,14 +747,15 @@ def replace_between(text: str, start: str, end: str, replacement: str) -> str:
 
 
 def render_brief_card(brief: Brief, *, featured: bool = False) -> str:
-    """One scannable homepage card linking to a brief."""
-    url = f"/brief/{brief.number}/"
-    title_id = f"brief-card-{brief.number}-title"
+    """One scannable homepage card linking to a brief or an update."""
+    url = brief.public_path()
+    title_id = f"brief-card-{brief.card_key()}-title"
     classes = "brief-card brief-card--featured" if featured else "brief-card"
+    label = brief.read_label()
     more = (
-        f'<a class="brief-card__more" href="{url}">Read the brief</a>'
+        f'<a class="brief-card__more" href="{url}">{label}</a>'
         if featured
-        else f'<span class="brief-card__more" aria-hidden="true">Read the brief</span>'
+        else f'<span class="brief-card__more" aria-hidden="true">{label}</span>'
     )
     # Featured cards keep an explicit CTA; archive cards make the whole article the hit target.
     title_link = (
@@ -776,8 +810,9 @@ def render_coverage_block(sorted_briefs: list[Brief]) -> str:
 
 
 def render_hero_latest(latest: Brief) -> str:
-    """The latest-brief card in the homepage's first screen."""
-    url = f"/brief/{latest.number}/"
+    """The latest post card in the homepage's first screen."""
+    url = latest.public_path()
+    action = latest.read_label()
     return textwrap.indent(
         textwrap.dedent(
             f"""
@@ -787,7 +822,7 @@ def render_hero_latest(latest: Brief) -> str:
                 <a href="{url}">{html.escape(latest.title)}</a>
               </h2>
               <p class="hero__latest-blurb">{html.escape(latest.default_homepage_blurb())}</p>
-              <a class="btn btn--gold" href="{url}">Read the brief</a>
+              <a class="btn btn--gold" href="{url}">{action}</a>
             </article>
             """
         ).strip("\n"),
@@ -853,8 +888,11 @@ def update_404_latest(briefs: list[Brief]) -> None:
     path = ROOT / "404.html"
     if not path.is_file():
         return
-    latest = sort_briefs_newest_first(briefs)[0]
-    href = f"/brief/{latest.number}/"
+    numbered = [brief for brief in briefs if brief.kind != "update"]
+    if not numbered:
+        return
+    latest = sort_briefs_newest_first(numbered)[0]
+    href = latest.public_path()
     replacement = (
         f'\n          <a class="btn btn--outline" href="{href}">Latest brief</a>\n          '
     )
@@ -1058,7 +1096,8 @@ def main() -> int:
     write_sitemap(discover_brief_urls_on_disk(), brief_lastmods(briefs))
     token = cf_analytics_token()
     print(
-        f"Built {len(briefs)} brief(s). "
+        f"Built {sum(1 for b in briefs if b.kind != 'update')} brief(s) "
+        f"and {sum(1 for b in briefs if b.kind == 'update')} update(s). "
         f"CF analytics beacon: {'on' if token else 'off (CF_ANALYTICS_TOKEN empty)'}."
     )
     return 0
