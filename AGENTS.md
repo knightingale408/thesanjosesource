@@ -116,7 +116,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 ## Operating rules (Jay, Nov 30, 2026)
 
 - Repo check first: knightingale408/thesanjosesource on main, every run.
-- PRs only. Agents never merge and never trigger the "Publish site" workflow; Jay merges and approves publishing.
+- PRs only. Agents never merge or publish unless Jay approves it in writing for that session; record that approval in the PR description.
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical address is https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
