@@ -24,8 +24,10 @@ jobs:
           # 403/429: sanjoseca.gov and some City hosts block automated
           # checkers, so those are treated as reachable, not broken.
           # Real failures (404, 410, DNS errors, timeouts) still fail the run.
-          # Concurrency is capped at 4 so Legistar/Granicus doesn't throttle
-          # us and return 404s for links that are actually fine.
+          # Concurrency is capped at 4 overall and 2 per host, with at least
+          # 500 ms between requests to the same host: legistar.granicus.com
+          # answers bursts with false 404s for PDFs that are fine (135 false
+          # errors on Nov 30; the same PDFs answered 200 on a re-run).
           # Font preconnect hosts aren't reader links. On pull requests, the
           # site's own /brief/, /items/, and /meetings/ pages are skipped
           # because a new page 404s until it is published. The Monday run
@@ -34,6 +36,8 @@ jobs:
             --no-progress
             --accept 200..=299,403,429
             --max-concurrency 4
+            --host-concurrency 2
+            --host-request-interval 500ms
             --max-retries 3
             --retry-wait-time 5
             --timeout 30
