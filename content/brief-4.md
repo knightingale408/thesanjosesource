@@ -7,15 +7,17 @@ homepage_blurb: The proposed data center rules carry two new fees and a staff re
 coverage_label: Before the Dec. 8 vote · Nov 20, 2026
 eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
-meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Nov. 25, 2026
-date_modified: 2026-11-25
+meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026
+date_modified: 2026-11-27
 ---
+
+**Correction, December 1, 2026:** we removed the line telling readers to use eComment for the Dec. 1 meeting. Legistar's meeting page and calendar showed eComment as "Not available." Emailed comments still go to city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30, with the item number in the subject line. The original wording is under Corrections and updates at the end of this page.
 
 **Correction, November 25, 2026:** we corrected four Dec. 1 agenda page cites: item 6.1 is p. 20, not p. 18; item 2.20 is p. 13, not p. 12; item 7.1 is p. 21, not p. 19; and the take's page range is pp. 11–13, not pp. 11–12. The original wording is under Corrections and updates at the end of this page.
 
 **Update, November 20, 2026:** we added J Gonzales's take, which is opinion. No facts, figures or sources in the news sections changed.
 
-**How to weigh in:** There is no Council meeting Tuesday, Nov. 24. The next one is **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Nov. 30**, with the item number in the subject line, or use eComment on the [Legistar calendar](https://sanjose.legistar.com/Calendar.aspx) ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). The data center rules come up **Tuesday, Dec. 8**.
+**How to weigh in:** There is no Council meeting Tuesday, Nov. 24. The next one is **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). The data center rules come up **Tuesday, Dec. 8**.
 
 ## What matters this week
 
@@ -89,6 +91,12 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 1, 2026: correction
+
+Checked against the City record on Nov. 27, 2026.
+
+- **eComment.** Was: "or use eComment on the Legistar calendar." Removed. Legistar's meeting page and calendar showed eComment as "Not available" for the Dec. 1 meeting. The agenda (p. 4) still mentions eComment. Emailed comments still go to city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30, with the item number in the subject line. The meeting is still Tuesday, Dec. 1, 1:30 p.m., at City Hall or on Zoom.
 
 ### November 26, 2026: update (links)
 
