@@ -26,7 +26,7 @@ State words come from fields only: Agenda only, Outcome not posted, or Recorded.
 
 A neutrality lint runs on the generated `items/` and `meetings/` pages (`python3 scripts/lint_record_pages.py`). Approved, denied, continued, referred, adopted, and amended are allowed only when the page state is Recorded. The hard bans are in that script.
 
-Steps 5-7 come later: memo PDF extract, the brief as a pick list, and the minutes re-run. Do not add those, and do not add a model or a rewriter, until Jay asks. Do not add file-number links into existing briefs as part of this work.
+Step 5 stores the recommendation and the fiscal or cost section on the item file as quotes. `python3 scripts/extract_memos.py` does that. The page shows the quotes and does not paraphrase them. Step 6 is the pick list: `python3 scripts/select_brief.py` scores item pages and copies each picked recommendation's first sentence, with a link to that page. It adds one line for how many items are still outcome not posted, and the as-of time. An off-schedule pick list is an unnumbered Update (`content/update-<YYYY-MM-DD>.md`, published at `/update/<YYYY-MM-DD>/`). It does not take the next brief number. Do not write a second version of those sentences, and do not write a separate version for X. Step 7, the minutes re-run, is still later. Do not add a model or a rewriter until Jay asks. Do not add file-number links into existing briefs.
 
 Full spec, in Jay's words: `docs/RECORD-SITE.md`. How to run a pull: `scripts/README.md`.
 
@@ -56,9 +56,9 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 ## Naming and labels (adopted Nov 18, 2026)
 
 - Label above the headline: timing only, specific to that piece, e.g. `Before the Nov. 17 vote`, `Decided Sept. 15–Oct. 6`, `Promised vs. Actual`. The headline names the topics; the publish date goes in the byline (`meta_line`). Never a generic label like "Council Preview." Full rules in `content/README.md`.
-- No brief numbers in anything readers see (labels, buttons, link text, Substack subjects).
-- Numbers are internal: they follow publish order, set the file and address (`content/brief-4.md` → `/brief/4/`), and are never reassigned. Never change an existing `/brief/N/` address.
-- Off-schedule posts: `Update · Nov. 20`.
+- Public numbering is "Brief #N" in publish order (labels, buttons, link text, Substack subjects). Updated Nov 30, 2026. The earlier sentence said no brief numbers in anything readers see.
+- Numbers follow publish order, set the file and address (`content/brief-4.md` → `/brief/4/`), and are never reassigned. Never change an existing `/brief/N/` address.
+- Off-schedule posts are unnumbered "Updates". Updated Nov 30, 2026. The earlier example was `Update · Nov. 20`.
 
 ## Facts and sources
 
@@ -79,7 +79,7 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 Two checkers, used for different jobs:
 
 - `python3 check_links.py <file>` is the pre-publish check for one brief or page. It is the checker that rejects a public Legistar link built from the Web API. `LegislationDetail.aspx` must include both `ID` and `GUID`, `View.ashx` must include `GUID`, and `webapi.legistar.com` is not a citation. Those are errors, not warnings. `--offline` checks that format only and does not fetch URLs. HTML `&amp;` in query strings is unescaped before the check.
-- Lychee (`.github/workflows/link-check.yml`) is the sitewide HTTP check. It runs on every pull request, on Monday mornings, and again against the live sitemap after a publish. It follows the links on the pages. HTTP 403 and 429 count as reachable, because some City hosts block automated clients, and concurrency is capped so Legistar does not answer with false 404s. Lychee does not know the GUID rule; `check_links.py` does. On a pull request it skips the site's own `/brief/`, `/items/`, and `/meetings/` URLs, because those pages 404 until they are published. The Monday run still checks them.
+- Lychee (`.github/workflows/link-check.yml`) is the sitewide HTTP check. It runs on every pull request, on Monday mornings, and again against the live sitemap after a publish. It follows the links on the pages. HTTP 403 and 429 count as reachable, because some City hosts block automated clients, and concurrency is capped so Legistar does not answer with false 404s. Lychee does not know the GUID rule; `check_links.py` does. On a pull request it skips the site's own `/brief/`, `/items/`, `/meetings/`, and `/update/` URLs, because those pages 404 until they are published. The Monday run still checks them.
 
 A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` or `check_links.py` does not start **Publish site**. A change to `publish.yml` does, on purpose.
 
@@ -112,3 +112,15 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
 - **No agent merges** (Jay, Nov 24, 2026). Jay merges every PR himself.
 - **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR and approves the Publish site production deployment. That approval is his yes for the website, Substack and X. No tool writes his take.
+
+## Operating rules (Jay, Nov 30, 2026)
+
+- Repo check first: knightingale408/thesanjosesource on main, every run.
+- PRs only. Agents never merge or publish unless Jay approves it in writing for that session; record that approval in the PR description.
+- Every material claim links to the official record: San José Legistar first, then City Clerk.
+- Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
+- Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
+- Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
+- Feature freeze through Jan 3, 2027: fixes and content only, no new features.
+- Stacked PRs: state merge order in the PR description.
+- End every run with a handoff note: PRs opened, merge order, items held and why.

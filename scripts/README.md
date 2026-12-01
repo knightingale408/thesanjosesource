@@ -46,6 +46,30 @@ Matter histories count only when they include an action-name field. A later run 
 
 Vote rows for this client come back from `/eventitems/{id}/votes`. The matter votes route is not used.
 
+## Memo quotes
+
+After a pull, copy the recommendation and the fiscal or cost section out of each staff memorandum. This does not rewrite them. It needs `pypdf`.
+
+```bash
+python3 -m pip install pypdf
+python3 scripts/extract_memos.py
+python3 build.py
+```
+
+The item file keeps both slices. The page shows the recommendation as a quote. It shows the fiscal quote only when that quote contains a number or a fee. Otherwise it says the memo does not state a resident effect.
+
+## Update pick list
+
+Score the item pages and write an unnumbered Update that copies each picked recommendation's first sentence. It does not rewrite them, and it does not take the next brief number.
+
+```bash
+python3 scripts/select_brief.py
+python3 scripts/select_brief.py --write content/update-2026-11-17.md
+python3 build.py
+```
+
+An item is in the running if the title, section, or recommendation matches ordinance, fee, rate, tax, budget, contract, housing entitlement, or utility, or if the recommendation or fiscal quote contains a dollar amount. The slate is the top eight. The first line of the Update is how many items are still outcome not posted, and the as-of time.
+
 ## Lint
 
 ```bash
@@ -53,3 +77,23 @@ python3 scripts/lint_record_pages.py
 ```
 
 That checks the generated `items/` and `meetings/` pages only.
+
+## Capture with history (`capture_legistar.py`)
+
+`pull_legistar.py` keeps only the newest JSON and makes pages. `capture_legistar.py` keeps the history: every record that is new or changed since the last run, with the time it was captured. It does not touch `content/` or any page.
+
+```bash
+python3 scripts/capture_legistar.py                          # meetings 30 days back to 30 days ahead
+python3 scripts/capture_legistar.py --since 2026-11-17 --until 2026-12-08
+python3 scripts/capture_legistar.py --hash-documents          # also SHA-256 each agenda, minutes and attachment PDF
+python3 scripts/capture_legistar.py --changes --after 2026-12-01   # what changed, field by field
+python3 scripts/capture_legistar.py --stats                   # counts, for reports
+python3 scripts/capture_legistar.py --verify                  # check every ledger hash
+```
+
+- **Master copy:** `data/capture/ledger/YYYY-MM.ndjson`, committed. Append-only. One line per new version of a record (event, agenda item, matter, history row, attachment, vote, or hashed PDF) and one line per run. Each line carries the hash of the line before it, so editing any old line makes `--verify` fail.
+- **Database:** `data/capture/legistar.sqlite`, not committed. Tables `runs`, `requests` (every HTTP call: time, Legistar's own `Date` header, status, SHA-256, bytes), `entities`, `versions`. If it is missing or out of step with the ledger, the script rebuilds it from the ledger first.
+- **Removals:** an agenda item or attachment that drops off its list gets a "removed" version. Nothing is deleted.
+- **Exit codes:** 0 ok; 2 partial (some API calls failed; what worked is kept and the failures are in `runs.error`).
+- **What an empty field means:** the `requests` table shows exactly what Legistar returned and when. An empty votes list is evidence of what the data feed showed at that time, not of what happened at the meeting. Check the minutes before writing "not posted".
+- **Schedule:** `.github/workflows/legistar-capture.yml` runs it every 6 hours and commits only the ledger to the branch `data/legistar-capture` (never `main`, so it never starts Publish site).
