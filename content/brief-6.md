@@ -18,7 +18,7 @@ dek: Staff estimate about $295 million for the Airport through 2042 and propose 
 
 ## Airport advertising: a 12-year extension
 
-Clear Channel has run advertising at San José Mineta International Airport since 2007, after a competitive bid. The agreement has been extended four times and now ends June 30, 2030 (memo p. 2).
+Clear Channel has run the airport's advertising since 2007, after a competitive bid. Four extensions later, it ends June 30, 2030 (memo p. 2).
 
 In calendar 2025, Clear Channel's airport advertising revenue was $12.4 million, of which the Airport received $6.8 million (p. 3). Clear Channel projects about $21.1 million in advertising revenue by 2029 (p. 5).
 
@@ -32,13 +32,13 @@ Of the estimated $295 million, staff say "approximately $85 million will be guar
 
 Why an extension rather than new bids now: staff say a new request for proposals and a new program "could take up to three years" before revenue returns to current levels, and that "there is no assurance that a successor program, if selected, would generate revenue metrics comparable to or greater than those currently achieved." Under the extension, the Airport would seek bids two years before the agreement ends (p. 5).
 
-One wording note: the memo describes the $295 million as covering "the 12-year extension" (p. 5) and as covering "the period from execution of the Amendment through its expiration" (p. 6). We use the second.
+The memo also calls that $295 million "the 12-year extension" (p. 5). We use "the period from execution of the Amendment through its expiration" (p. 6).
 
 ## Also on the agenda
 
 ### Data center rules: what changed since our Nov. 20 brief (8.1, 10.2)
 
-Our [Nov. 20 brief](https://thesanjosesource.com/brief/4/) covered these rules from the Planning Commission staff report, before the Council agenda was posted. The Council staff memo now adds or changes these points ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf); records [8.1](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328901&GUID=905778CF-7B80-42C1-BDC8-D7B9BC2E59A4) and [10.2](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328938&GUID=8E945479-F2CD-440C-84F6-1FD2473F365A)):
+Since our [Nov. 20 brief](https://thesanjosesource.com/brief/4/) ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf); records [8.1](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328901&GUID=905778CF-7B80-42C1-BDC8-D7B9BC2E59A4) and [10.2](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328938&GUID=8E945479-F2CD-440C-84F6-1FD2473F365A)):
 
 - **The fee figure:** The Energy Reliability Fee would be $50,101 per megawatt. The Planning Commission staff report said "initially at $50,000" (memo p. 2; [staff report](https://www.sanjoseca.gov/home/showpublisheddocument/136043/639301702514330000), p. 10).
 - **Eight votes:** Staff recommend an urgency ordinance so the rules take effect immediately. It "requires eight (8) affirmative votes." Otherwise the policy would take effect Feb. 14, 2027 (pp. 1, 9).
@@ -47,15 +47,20 @@ Our [Nov. 20 brief](https://thesanjosesource.com/brief/4/) covered these rules f
 
 ### The annual audit finds one material weakness (3.3, 3.4)
 
-The City's outside auditor, Macias Gini & O'Connell, issued an unmodified opinion on the City's financial statements for the year ended June 30, 2026, "the most favorable type of audit opinion" ([ACFR memo](https://legistar.granicus.com/sanjose/attachments/0dce8903-1fa5-4fc3-b59f-406e78ca5655.pdf), p. 3; [record](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328897&GUID=A51720CF-8D7D-4984-9008-8581120C1C45)).
+Macias Gini & O'Connell issued an unmodified opinion, "the most favorable type of audit opinion," for the year ended June 30, 2026 ([ACFR memo](https://legistar.granicus.com/sanjose/attachments/0dce8903-1fa5-4fc3-b59f-406e78ca5655.pdf), p. 3; [record](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328897&GUID=A51720CF-8D7D-4984-9008-8581120C1C45)).
 
 The auditor's separate report identifies one material weakness ([memo](https://legistar.granicus.com/sanjose/attachments/23d6afc8-3714-4324-98a2-013dba451064.pdf), p. 2; [record](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8328898&GUID=17A99AA7-945D-4169-96C6-43CB311BD8A7)). Over multiple years, the Environmental Services Department expensed certain wastewater project costs that should have been counted as capital assets. The City recorded a prior-period adjustment of "approximately $75.9 million" to increase beginning capital assets and net position (report p. 13, PDF p. 19). Management "concurs with the finding." The Finance Department will "evaluate necessary improvements" to its controls; the memo gives no date for that work (memo p. 2; report p. 14).
 
 ## Coming up
 
-The Dec. 1 meeting comes first: the email deadline for its items, including the HOME-ARP rental assistance plan, is **5 p.m. Monday, Nov. 30**. See our [Nov. 23 brief](https://thesanjosesource.com/brief/5/).
+Dec. 1 items, including the HOME-ARP plan, are in our [Nov. 23 brief](https://thesanjosesource.com/brief/5/). The Rules Committee meets Wednesday, Dec. 2, and can add Dec. 8 items ([meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427149&GUID=6B6749C6-B90C-49DE-A068-0BEAA16A5471)).
 
-The Council's Rules Committee meets Wednesday, Dec. 2, and can add items to the Dec. 8 agenda ([meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427149&GUID=6B6749C6-B90C-49DE-A068-0BEAA16A5471)).
+## Nov. 17, outcome not posted
+
+As of November 25, 2026, 9:21 p.m. Pacific. Not on the Dec. 8 agenda.
+
+- **[File 26-1195](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8307264&GUID=AA6B974E-292A-44B8-80B8-210432F2460B).** Accept the report on bids and award of a contract for the construction of 10501 – Regional Wastewater Facility HVAC Improvements Phase 1 Re-Bid Project to the lowest responsive, responsible bidder, Blocka Construction, Inc., in the amount of $11,248,000 ([memo](https://legistar.granicus.com/sanjose/attachments/5d0c4f99-3de4-4886-b417-aef93334c8f9.pdf)).
+- **[File 26-1205](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8308950&GUID=67412A9A-30B0-43C1-94AF-8CEA4E455AAE).** Approve a settlement in the case of Lopez et al. v. City of San Jose et al., U.S. Dist. Ct., N.D. Cal., case no. 5:24-cv-07926-NC, in the amount of $180,000.00 and authorize the City Attorney to execute a Settlement Agreement ([memo](https://legistar.granicus.com/sanjose/attachments/2657cd2f-7c7f-4d6a-ac14-100be03cc838.pdf)).
 
 ## What happens next
 
