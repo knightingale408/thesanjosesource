@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+data/capture/legistar.sqlite
+data/capture/legistar.sqlite-journal
