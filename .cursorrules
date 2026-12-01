@@ -44,3 +44,15 @@ Run `python3 tools/preflight.py` and stop if it fails. In short:
 ## Corrections
 
 - Any change to a published page needs an entry in that page’s “Corrections and updates” list and on `corrections/index.html`, quoting the original wording — unless Jay explicitly waives that for a look-only change.
+
+## Operating rules (Jay, Nov 30, 2026)
+
+- Repo check first: knightingale408/thesanjosesource on main, every run.
+- PRs only. Agents never merge and never trigger the "Publish site" workflow; Jay merges and approves publishing.
+- Every material claim links to the official record: San José Legistar first, then City Clerk.
+- Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
+- Public byline is "J Gonzales". Canonical address is https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
+- Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
+- Feature freeze through Jan 3, 2027: fixes and content only, no new features.
+- Stacked PRs: state merge order in the PR description.
+- End every run with a handoff note: PRs opened, merge order, items held and why.

@@ -56,9 +56,9 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 ## Naming and labels (adopted Nov 18, 2026)
 
 - Label above the headline: timing only, specific to that piece, e.g. `Before the Nov. 17 vote`, `Decided Sept. 15–Oct. 6`, `Promised vs. Actual`. The headline names the topics; the publish date goes in the byline (`meta_line`). Never a generic label like "Council Preview." Full rules in `content/README.md`.
-- No brief numbers in anything readers see (labels, buttons, link text, Substack subjects).
-- Numbers are internal: they follow publish order, set the file and address (`content/brief-4.md` → `/brief/4/`), and are never reassigned. Never change an existing `/brief/N/` address.
-- Off-schedule posts: `Update · Nov. 20`.
+- Public numbering is "Brief #N" in publish order (labels, buttons, link text, Substack subjects). Updated Nov 30, 2026. The earlier sentence said no brief numbers in anything readers see.
+- Numbers follow publish order, set the file and address (`content/brief-4.md` → `/brief/4/`), and are never reassigned. Never change an existing `/brief/N/` address.
+- Off-schedule posts are unnumbered "Updates". Updated Nov 30, 2026. The earlier example was `Update · Nov. 20`.
 
 ## Facts and sources
 
@@ -112,3 +112,15 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
 - **No agent merges** (Jay, Nov 24, 2026). Jay merges every PR himself.
 - **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR and approves the Publish site production deployment. That approval is his yes for the website, Substack and X. No tool writes his take.
+
+## Operating rules (Jay, Nov 30, 2026)
+
+- Repo check first: knightingale408/thesanjosesource on main, every run.
+- PRs only. Agents never merge and never trigger the "Publish site" workflow; Jay merges and approves publishing.
+- Every material claim links to the official record: San José Legistar first, then City Clerk.
+- Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
+- Public byline is "J Gonzales". Canonical address is https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
+- Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
+- Feature freeze through Jan 3, 2027: fixes and content only, no new features.
+- Stacked PRs: state merge order in the PR description.
+- End every run with a handoff note: PRs opened, merge order, items held and why.
