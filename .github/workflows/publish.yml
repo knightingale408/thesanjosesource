@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://thesanjosesource.com/
+      url: https://www.thesanjosesource.com/
     steps:
       - uses: actions/checkout@v5
       - name: Stop unless github.sha is still current origin/main

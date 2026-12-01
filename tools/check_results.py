@@ -29,7 +29,7 @@ from datetime import date
 
 API_BASE = "https://webapi.legistar.com/v1/sanjose"
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "TheSanJoseSource/1.0 (+https://thesanjosesource.com)"
+USER_AGENT = "TheSanJoseSource/1.0 (+https://www.thesanjosesource.com)"
 
 
 def api_get(path: str, params: dict | None = None) -> object:

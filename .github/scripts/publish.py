@@ -8,7 +8,7 @@ GitHub's secret store and is never printed.
 import hashlib, json, mimetypes, os, subprocess, sys, time, urllib.request, urllib.error
 
 SITE_SLUG = "smooth-hearth-r7kk"
-LIVE_BASE = "https://thesanjosesource.com/"
+LIVE_BASE = "https://www.thesanjosesource.com/"
 API = "https://here.now/api/v1"
 CLIENT = "github-actions/thesanjosesource"
 # Repo-only files that are never part of the website.

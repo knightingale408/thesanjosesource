@@ -21,7 +21,7 @@ from record_lib import (  # noqa: E402
     parse_iso_date,
 )
 
-SITE_BASE = "https://thesanjosesource.com"
+SITE_BASE = "https://www.thesanjosesource.com"
 FONTS = (
     "https://fonts.googleapis.com/css2?"
     "family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
@@ -77,7 +77,7 @@ def footer() -> str:
         <p class="footer__brand">The San Jose Source</p>
         <p class="footer__by">By J Gonzales · Nonpartisan · Record-linked</p>
         <p class="footer__by">
-          <a href="https://thesanjosesource.com/">www.TheSanJoseSource.com</a>
+          <a href="https://www.thesanjosesource.com/">www.TheSanJoseSource.com</a>
         </p>
         <p class="footer__links">
           <a href="mailto:thesanjosesource@gmail.com">thesanjosesource@gmail.com</a>
@@ -145,14 +145,14 @@ def shell(
       rel="alternate"
       type="application/rss+xml"
       title="The San Jose Source RSS Feed"
-      href="https://thesanjosesource.com/feed.xml"
+      href="https://www.thesanjosesource.com/feed.xml"
     />
     <meta property="og:site_name" content="The San Jose Source" />
     <meta property="og:title" content="{{OG_TITLE}}" />
     <meta property="og:description" content="{{DESCRIPTION}}" />
     <meta property="og:url" content="{{CANONICAL}}" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://thesanjosesource.com/assets/og.jpg" />
+    <meta property="og:image" content="https://www.thesanjosesource.com/assets/og.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
     <meta property="og:image:alt" content="The San Jose Source: City money, before the vote." />
@@ -160,7 +160,7 @@ def shell(
     <meta name="twitter:site" content="@SanJoseSource" />
     <meta name="twitter:title" content="{{OG_TITLE}}" />
     <meta name="twitter:description" content="{{DESCRIPTION}}" />
-    <meta name="twitter:image" content="https://thesanjosesource.com/assets/og.jpg" />
+    <meta name="twitter:image" content="https://www.thesanjosesource.com/assets/og.jpg" />
     <meta name="twitter:image:alt" content="The San Jose Source: City money, before the vote." />
     <meta name="theme-color" content="#0f4c5c" />
 {{HEAD_EXTRAS}}</head>
