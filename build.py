@@ -786,25 +786,19 @@ def render_brief_card(brief: Brief, *, featured: bool = False) -> str:
 
 
 def render_coverage_block(sorted_briefs: list[Brief]) -> str:
-    latest, *archive = sorted_briefs
-    featured = render_brief_card(latest, featured=True)
+    """Earlier briefs only: the latest one is already the hero card at the top."""
+    _latest, *archive = sorted_briefs
     if not archive:
-        archive_html = ""
-    else:
-        items = "\n".join(
-            f"            <li>\n              {render_brief_card(brief)}\n            </li>"
-            for brief in archive
-        )
-        archive_html = (
-            '\n          <h3 class="brief-cards__earlier reveal" data-reveal>Earlier briefs</h3>\n'
-            '          <ul class="brief-cards brief-cards--archive">\n'
-            + items
-            + "\n          </ul>"
-        )
+        return "\n          "
+    items = "\n".join(
+        f"            <li>\n              {render_brief_card(brief)}\n            </li>"
+        for brief in archive
+    )
     return (
         "\n          "
-        + f'<div class="brief-cards brief-cards--latest">\n            {featured}\n          </div>'
-        + archive_html
+        + '<ul class="brief-cards brief-cards--archive">\n'
+        + items
+        + "\n          </ul>"
         + "\n          "
     )
 

@@ -7,9 +7,11 @@ homepage_blurb: The proposed data center rules carry two new fees and a staff re
 coverage_label: Before the Dec. 8 vote · Nov 20, 2026
 eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
-meta_line: By J Gonzales · Nov. 20, 2026 · Corrected and updated Dec. 1, 2026
-date_modified: 2026-11-27
+meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 2, 2026
+date_modified: 2026-12-02
 ---
+
+**Update, December 2, 2026:** the Council met Tuesday, Dec. 1. As of Dec. 2, the City had not posted minutes or actions for that meeting. The original wording is under Corrections and updates.
 
 **Update, December 1, 2026:** the Nov. 30 email deadline for the Dec. 1 meeting has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m. The Dec. 8 Council memo sets the Energy Reliability Fee at $50,101 per megawatt. The Planning Commission voted 9-0-2 on Nov. 18. The original wording is under Corrections and updates.
 
@@ -19,7 +21,7 @@ date_modified: 2026-11-27
 
 **Update, November 20, 2026:** we added J Gonzales's take, which is opinion. No facts, figures or sources in the news sections changed.
 
-**How to weigh in:** There is no Council meeting Tuesday, Nov. 24. The Council meets **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). The email deadline was **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). That deadline has passed. The data center rules come up **Tuesday, Dec. 8**.
+**How to weigh in:** There was no Council meeting Tuesday, Nov. 24. The Council met **Tuesday, Dec. 1**. As of Dec. 2, the City had not posted minutes or actions for that meeting. The email deadline was **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). That deadline has passed. The data center rules come up **Tuesday, Dec. 8**.
 
 ## What matters this week
 
@@ -76,7 +78,7 @@ From the [Dec. 1 agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/
 ## What happens next
 
 - Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items. That deadline has passed.
-- Tue., Dec. 1, 1:30 p.m.: Council meeting.
+- Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted minutes or actions for that meeting.
 - Tue., Dec. 8: data center standards, fees and the urgency ordinance.
 - Tue., Dec. 15: tentative second vote on the data center ordinances.
 
@@ -93,6 +95,11 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 2, 2026: update
+
+- **How to weigh in.** Was: "There is no Council meeting Tuesday, Nov. 24. The Council meets Tuesday, Dec. 1, 1:30 p.m., at City Hall or by Zoom." The Dec. 1 meeting has been held. As of Dec. 2, the City had not posted minutes or actions for that meeting.
+- **What happens next.** Was: "Tue., Dec. 1, 1:30 p.m.: Council meeting." Now: "Tue., Dec. 1: the Council met." with the same note on minutes.
 
 ### December 1, 2026: update
 
