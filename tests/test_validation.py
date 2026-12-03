@@ -206,9 +206,35 @@ def test_votes_minutes_url_without_guid_fails(tmp_path):
     import validate_data as vd
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "votes.csv").write_text(
-        "meeting_date,item_number,minutes_url\n"
-        "2026-11-17,6.1,https://sanjose.legistar.com/View.ashx?M=M&ID=1427102\n",
+        "meeting_date,item_number,minutes_status,minutes_url\n"
+        "2026-11-17,6.1,clerk_draft,https://sanjose.legistar.com/View.ashx?M=M&ID=1427102\n",
         encoding="utf-8")
     report = vd.Report()
     vd.check_votes(report, tmp_path)
     assert any("minutes_url" in e for e in report.errors)
+
+
+GOOD_MINUTES = ("https://sanjose.legistar.com/View.ashx?M=M&ID=1427102"
+                "&GUID=37A5F823-E6C9-4107-A62A-D0C631E299B3&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF")
+
+
+def _votes(tmp_path, status):
+    import validate_data as vd
+    (tmp_path / "data").mkdir(parents=True)
+    (tmp_path / "data" / "votes.csv").write_text(
+        "meeting_date,item_number,minutes_status,minutes_url\n"
+        f"2026-11-17,6.1,{status},{GOOD_MINUTES}\n",
+        encoding="utf-8")
+    report = vd.Report()
+    vd.check_votes(report, tmp_path)
+    return report
+
+
+def test_votes_minutes_status_accepts_draft_and_approved(tmp_path):
+    assert _votes(tmp_path / "a", "clerk_draft").errors == []
+    assert _votes(tmp_path / "b", "approved").errors == []
+
+
+def test_votes_minutes_status_missing_or_unknown_fails(tmp_path):
+    assert any("minutes_status" in e for e in _votes(tmp_path / "a", "").errors)
+    assert any("minutes_status" in e for e in _votes(tmp_path / "b", "final").errors)

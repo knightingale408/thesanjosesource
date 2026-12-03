@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from html import unescape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 from urllib.request import Request, urlopen
 
 USER_AGENT = "Mozilla/5.0 (compatible; thesanjosesource-link-check/1.0)"
@@ -138,12 +138,18 @@ def legistar_meeting_link_warnings(url: str) -> list[str]:
     ]
 
 
+def request_url(url: str) -> str:
+    """Re-encode characters (spaces, accents) that extract_urls decoded, so
+    urlopen accepts the URL. Reserved characters and existing escapes stay."""
+    return quote(url, safe=":/?#[]@!$&'()*+,;=%~")
+
+
 def http_check(url: str, timeout: int) -> tuple[str, list[str], list[str]]:
     """Returns (status_label, warnings, errors)."""
     warnings: list[str] = []
     errors: list[str] = []
     req = Request(
-        url,
+        request_url(url),
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
@@ -178,6 +184,9 @@ def http_check(url: str, timeout: int) -> tuple[str, list[str], list[str]]:
     except TimeoutError:
         errors.append(f"Timed out after {timeout}s")
         return "timeout", warnings, errors
+    except ValueError as exc:
+        errors.append(f"Invalid URL: {exc}")
+        return "invalid", warnings, errors
 
 
 def check_url(url: str, timeout: int, offline: bool = False) -> LinkResult:
