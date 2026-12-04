@@ -119,7 +119,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 - PRs only. Agents never merge or publish unless Jay approves it in writing for that session; record that approval in the PR description.
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
-- Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
+- Public byline is "J Gonzales". Canonical address is https://www.thesanjosesource.com once the host redirects the bare domain to www. Until that redirect, canonical stays https://thesanjosesource.com. No subscriber, follower, or traffic claims.
 - Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
 - The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each merge, deploy, and publish.
 - Stacked PRs: state merge order in the PR description.

@@ -60,11 +60,11 @@ CherryRoad Technologies runs the PeopleSoft system behind City human resources, 
 
 ## Since our last brief
 
-The Dec. 8 Council memo says the Planning Commission voted 9-0-2 on Nov. 18 (absent: Commissioners Bickford and Nguyen) to recommend the data center rules, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/). The Nov. 17 votes are in our [Nov. 20 brief](https://thesanjosesource.com/brief/4/).
+The Dec. 8 Council memo says the Planning Commission voted 9-0-2 on Nov. 18 (absent: Commissioners Bickford and Nguyen) to recommend the data center rules, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [Brief #6](https://www.thesanjosesource.com/brief/6/). The Nov. 17 votes are in our [Nov. 20 brief](https://www.thesanjosesource.com/brief/4/).
 
 ## Coming up
 
-Our [Nov. 20 brief](https://thesanjosesource.com/brief/4/) covered other Dec. 1 items: the renewable energy trade with Ava Community Energy (6.1), security guards (2.17), and homelessness and eviction help (2.18, 2.19, 2.20, 7.1). The data center rules go to the Council **Tuesday, Dec. 8**.
+Our [Nov. 20 brief](https://www.thesanjosesource.com/brief/4/) covered other Dec. 1 items: the renewable energy trade with Ava Community Energy (6.1), security guards (2.17), and homelessness and eviction help (2.18, 2.19, 2.20, 7.1). The data center rules go to the Council **Tuesday, Dec. 8**.
 
 ## What happens next
 
@@ -81,7 +81,7 @@ Our [Nov. 20 brief](https://thesanjosesource.com/brief/4/) covered other Dec. 1 
 - [Dec. 1, 2026 Council agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf) and [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF)
 - [Housing Department HOME-ARP page](https://www.sanjoseca.gov/your-government/departments-offices/housing/nonprofit-grant-programs/home-arp-program) (public review through Dec. 11, 2026)
 
-Every figure links to a City record. Spot an error? [Corrections](https://thesanjosesource.com/corrections/) · Check any project: [Promised vs. Actual](https://thesanjosesource.com/tracker/) · Free every week: [Subscribe](https://thesanjosesource.substack.com)
+Every figure links to a City record. Spot an error? [Corrections](https://www.thesanjosesource.com/corrections/) · Check any project: [Promised vs. Actual](https://www.thesanjosesource.com/tracker/) · Free every week: [Subscribe](https://thesanjosesource.substack.com)
 
 ## Corrections and updates
 

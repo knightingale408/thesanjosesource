@@ -1,5 +1,5 @@
 > **Purpose:** Nonpartisan weekly brief on San José City Council spending — budgets, fees, promised-vs-actual tracking.
-> **Status:** Active — public at https://thesanjosesource.com
+> **Status:** Active — public at https://www.thesanjosesource.com
 > **Stack:** Static HTML/CSS/JS, a Python page build, GitHub Actions.
 
 ---
@@ -8,7 +8,7 @@
 
 A free, nonpartisan weekly brief on San José City Council money decisions: budgets, fees, costs and what the City said a project would cost and when it would finish. Every factual claim links to the City's official record, mainly agendas and staff reports on [Legistar](https://sanjose.legistar.com) and City budget documents.
 
-- **Website (master copy):** https://thesanjosesource.com
+- **Website (master copy):** https://www.thesanjosesource.com
 - **Substack (mirror and email list):** https://thesanjosesource.substack.com
 - **X:** [@SanJoseSource](https://x.com/SanJoseSource)
 - **Contact and corrections:** thesanjosesource@gmail.com
@@ -30,7 +30,7 @@ This repo is the master copy of the website. Pages are static HTML, CSS and JS. 
 | `content/`, `build.py` | Brief source and the script that builds the brief pages, homepage list, feed and sitemap |
 | `.nojekyll` | Kept so a static host serves the files as they are |
 
-The live site is https://thesanjosesource.com. This repo is not published through GitHub Pages.
+The live site is https://www.thesanjosesource.com. This repo is not published through GitHub Pages.
 
 ## The data layer (repo-only, not published)
 

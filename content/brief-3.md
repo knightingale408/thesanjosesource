@@ -86,7 +86,7 @@ Replacing wastewater equipment that is 30 to 60 years old is necessary, and the 
 - Item 2.7, file 26-1205: [record](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8308950&GUID=67412A9A-30B0-43C1-94AF-8CEA4E455AAE), [memo](https://legistar.granicus.com/sanjose/attachments/2657cd2f-7c7f-4d6a-ac14-100be03cc838.pdf)
 - [Council meeting page, Nov. 10, 2026](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427101&GUID=AF88B76A-2554-4C66-B12E-1E6EB781AB6C&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF)
 
-Every figure links to a City record. Spot an error? [Corrections](https://thesanjosesource.com/corrections/) · Check any project: [Promised vs. Actual](https://thesanjosesource.com/tracker/) · Free every week: [Subscribe](https://thesanjosesource.substack.com)
+Every figure links to a City record. Spot an error? [Corrections](https://www.thesanjosesource.com/corrections/) · Check any project: [Promised vs. Actual](https://www.thesanjosesource.com/tracker/) · Free every week: [Subscribe](https://thesanjosesource.substack.com)
 
 ## Corrections and updates
 

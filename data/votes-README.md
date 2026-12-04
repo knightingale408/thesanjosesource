@@ -18,7 +18,7 @@ One row per City Council money item where the City Clerk’s minutes are publish
 | `mahan` … `foley` | One column per councilmember (last-name slug). Cell values: `yes`, `no`, `abstain`, `absent`, `recused`. Empty only when the minutes do not support a per-member call. |
 | `minutes_status` | `clerk_draft` when the row comes from minutes the Council has not approved yet; `approved` once the Council approves them. Required. When draft minutes are approved, re-check every cell against the approved version before changing the status. |
 | `minutes_url` | Full Legistar minutes URL with GUID (`View.ashx?M=M&ID=…&GUID=…&G=…`). Never a Web API link. |
-| `brief_url` | Canonical brief URL that covers this item, e.g. `https://thesanjosesource.com/brief/4/`. |
+| `brief_url` | Canonical brief URL that covers this item, e.g. `https://www.thesanjosesource.com/brief/4/`. |
 
 ## Councilmember columns (as of Nov. 2026)
 

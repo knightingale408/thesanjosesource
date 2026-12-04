@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from record_lib import format_as_of, load_record, parse_iso_date  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://thesanjosesource.com"
+SITE = "https://www.thesanjosesource.com"
 PICK_MIN = 6
 PICK_MAX = 8
 

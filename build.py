@@ -43,7 +43,7 @@ from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
-SITE_BASE = "https://thesanjosesource.com"
+SITE_BASE = "https://www.thesanjosesource.com"
 BRIEF_FILENAME = re.compile(r"^brief-(\d+)\.md$", re.IGNORECASE)
 UPDATE_FILENAME = re.compile(r"^update-(\d{4}-\d{2}-\d{2})\.md$", re.IGNORECASE)
 SUBSTACK_EMBED_SRC = "https://thesanjosesource.substack.com/embed"
@@ -652,7 +652,7 @@ def render_brief_page(brief: Brief) -> str:
       rel="alternate"
       type="application/rss+xml"
       title="The San Jose Source RSS Feed"
-      href="https://thesanjosesource.com/feed.xml"
+      href="https://www.thesanjosesource.com/feed.xml"
     />
     <meta property="og:site_name" content="The San Jose Source" />
     <meta property="og:title" content="{html.escape(og_title, quote=True)}" />
@@ -709,7 +709,7 @@ def render_brief_page(brief: Brief) -> str:
         <p class="footer__brand">The San Jose Source</p>
         <p class="footer__by">By J Gonzales · Nonpartisan · Record-linked</p>
         <p class="footer__by">
-          <a href="https://thesanjosesource.com/">www.TheSanJoseSource.com</a>
+          <a href="https://www.thesanjosesource.com/">www.TheSanJoseSource.com</a>
         </p>
         <p class="footer__links">
           <a href="mailto:thesanjosesource@gmail.com">thesanjosesource@gmail.com</a>

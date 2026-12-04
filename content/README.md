@@ -164,7 +164,7 @@ python check_links.py brief/N/index.html
    - Builds `brief/N/index.html` from each `content/brief-N.md`
    - Updates `index.html` (latest brief + archive)
    - Regenerates `feed.xml` and `sitemap.xml`
-3. The workflow then deploys **all** site files to the live host ([thesanjosesource.com](https://thesanjosesource.com)).
+3. The workflow then deploys **all** site files to the live host ([thesanjosesource.com](https://www.thesanjosesource.com)).
 
 This repo uses a **production approval** step in GitHub Actions: the deploy waits for an explicit approval before the site goes live. Nothing is partial—every publish is the full site from `main`.
 

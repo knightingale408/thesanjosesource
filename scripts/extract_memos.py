@@ -25,7 +25,7 @@ from memo_extract import pdf_to_text, slice_memo  # noqa: E402
 from record_lib import dump_record, load_record  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-USER_AGENT = "TheSanJoseSource/1.0 (+https://thesanjosesource.com)"
+USER_AGENT = "TheSanJoseSource/1.0 (+https://www.thesanjosesource.com)"
 UPDATE = "2026-11-25"
 UPDATE_NOTE = (
     "Added the staff memorandum’s recommendation and fiscal or cost section as quotes. "
