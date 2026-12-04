@@ -1,0 +1,42 @@
+[
+  {
+    "MatterAttachmentId": 40917,
+    "MatterAttachmentGuid": "6CC7A43F-2601-4F7F-866D-E9CEBE36B373",
+    "MatterAttachmentLastModifiedUtc": "2026-11-19T23:36:59.96",
+    "MatterAttachmentRowVersion": "AAAAAAELCqE=",
+    "MatterAttachmentName": "Memorandum",
+    "MatterAttachmentHyperlink": "https://legistar.granicus.com/sanjose/attachments/df9a425d-8f78-41cd-882f-096604b75328.pdf",
+    "MatterAttachmentFileName": "df9a425d-8f78-41cd-882f-096604b75328.pdf",
+    "MatterAttachmentMatterVersion": "0",
+    "MatterAttachmentIsHyperlink": false,
+    "MatterAttachmentBinary": null,
+    "MatterAttachmentIsSupportingDocument": false,
+    "MatterAttachmentShowOnInternetPage": true,
+    "MatterAttachmentIsMinuteOrder": false,
+    "MatterAttachmentIsBoardLetter": false,
+    "MatterAttachmentAgiloftId": 0,
+    "MatterAttachmentDescription": null,
+    "MatterAttachmentPrintWithReports": true,
+    "MatterAttachmentSort": 1
+  },
+  {
+    "MatterAttachmentId": 41021,
+    "MatterAttachmentGuid": "1DE35DB8-E20D-4C24-96DD-2C43A63AA127",
+    "MatterAttachmentLastModifiedUtc": "2026-12-01T17:18:25.673",
+    "MatterAttachmentRowVersion": "AAAAAAELCrA=",
+    "MatterAttachmentName": "Letter from the Public",
+    "MatterAttachmentHyperlink": "https://legistar.granicus.com/sanjose/attachments/d5f30f69-8143-4d82-9c75-e9b2459d5f23.pdf",
+    "MatterAttachmentFileName": "d5f30f69-8143-4d82-9c75-e9b2459d5f23.pdf",
+    "MatterAttachmentMatterVersion": "0",
+    "MatterAttachmentIsHyperlink": false,
+    "MatterAttachmentBinary": null,
+    "MatterAttachmentIsSupportingDocument": false,
+    "MatterAttachmentShowOnInternetPage": true,
+    "MatterAttachmentIsMinuteOrder": false,
+    "MatterAttachmentIsBoardLetter": false,
+    "MatterAttachmentAgiloftId": 0,
+    "MatterAttachmentDescription": null,
+    "MatterAttachmentPrintWithReports": true,
+    "MatterAttachmentSort": 2
+  }
+]
