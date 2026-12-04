@@ -34,6 +34,16 @@ Full spec, in Jay's words: `docs/RECORD-SITE.md`. How to run a pull: `scripts/RE
 
 The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on San José City Council money decisions. Substack and X mirror the website. The owner and only approver is **Jay** (byline **J Gonzales**; use no other name for him anywhere).
 
+## Trial week: Dec 4–10, 2026 (Jay, Dec 3, 2026)
+
+Jay's rule for this week: no manual steps for him except one. These override the "no agent merges" lines below until Thu Dec 10, 2026, 11:59 PM PT. After that the rules below apply again unless Jay extends the trial.
+
+1. **Claude merges** its own routine PRs (the weekly brief, a correction, the Dec. 8 results ledger, the Dec. 14 recess Update) once all of these hold: the PR's required checks pass (Check build, Agent pre-flight, validate), `tools/preflight.py` passes, no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains, and the PR doesn't touch the domain, DNS, payments or secrets. Use a normal merge, never `--admin`.
+2. **Never merged by an agent:** #94 (waits for the domain move after Dec 12), #105 (draft; advice is not to merge), and any PR that carries an open decision for Jay.
+3. **Jay's one step: approving the Publish site `production` deployment.** It stays his yes for the website, Substack and X. Agents still never approve deployments.
+4. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
+5. Every merge gets a WORK LOG line: PR, checks passed, time.
+
 ## The approval gate (never work around it)
 
 1. Nothing goes public without Jay's yes. **Approving the Publish site `production` deployment is that yes** (Jay, Nov 19, 2026): one approval covers the website, Substack and X for that publish. No separate chat yes is required besides that click.
