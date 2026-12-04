@@ -16,6 +16,7 @@ One row per City Council money item where the City Clerk’s minutes are publish
 | `money_amount` | Plain number, no `$`/commas. Empty = not stated in the minutes/brief. |
 | `outcome` | Short result: `approved`, `denied`, `continued`, `dropped`, etc. |
 | `mahan` … `foley` | One column per councilmember (last-name slug). Cell values: `yes`, `no`, `abstain`, `absent`, `recused`. Empty only when the minutes do not support a per-member call. |
+| `minutes_status` | `clerk_draft` when the row comes from minutes the Council has not approved yet; `approved` once the Council approves them. Required. When draft minutes are approved, re-check every cell against the approved version before changing the status. |
 | `minutes_url` | Full Legistar minutes URL with GUID (`View.ashx?M=M&ID=…&GUID=…&G=…`). Never a Web API link. |
 | `brief_url` | Canonical brief URL that covers this item, e.g. `https://www.thesanjosesource.com/brief/4/`. |
 
@@ -37,4 +38,4 @@ If minutes are not posted yet, leave the file without that row (do not invent).
 
 ## Current rows
 
-Nov. 17, 2026 items 6.1, 6.2 and 8.1 from Brief #4, citing the draft minutes linked there. Money amounts for 6.1 and 6.2 are the contract figures stated in that brief (`11248000` and `16885000`); 8.1 has no posted cost estimate.
+Nov. 17, 2026 items 6.1, 6.2 and 8.1 from Brief #4, citing the draft minutes linked there (`minutes_status` = `clerk_draft`, set Dec. 2026). Money amounts for 6.1 and 6.2 are the contract figures stated in that brief (`11248000` and `16885000`); 8.1 has no posted cost estimate.

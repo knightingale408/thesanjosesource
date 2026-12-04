@@ -1,12 +1,14 @@
-# Friday agenda pull. Read-only: it never commits, edits pages or publishes.
+# Agenda pull. Read-only: it never commits, edits pages or publishes.
 # It runs tools/legistar_pull.py for the next three weeks of City Council
 # meetings and attaches the result to the run as a downloadable file
 # (Actions tab > "Agenda pull" > latest run > Artifacts).
+# The Friday schedule is off as of Dec 3, 2026. Two other reads already
+# cover Legistar agendas: Claude's scheduled task "TSJS — Fri agenda pull",
+# and legistar-capture.yml (every 6 hours, ledger on branch data/legistar-capture).
+# workflow_dispatch stays, so a person can still run this from the Actions tab.
 name: Agenda pull
 
 on:
-  schedule:
-    - cron: "17 16 * * 5"   # Fridays ~9:17 AM PT (8:17 AM in winter)
   workflow_dispatch:
     inputs:
       since:

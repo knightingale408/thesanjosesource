@@ -106,7 +106,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 ## Keep it simple (Jay, Nov 26, 2026)
 
 1. **One brief PR a week.** The only routine PR is the weekly brief. Every other change (fixes, features, tooling, rules) waits for **one batched maintenance PR on the first Sunday of each month**. Exception: a correction to a published brief (AGENTS.md corrections rules) can go anytime.
-2. **Feature freeze until Jan. 3, 2027.** No new site features, record-site steps 5–7, templates or integrations. Ship the weekly brief and corrections only.
+2. **The feature freeze ended Dec 1, 2026 at 5:28 AM PT.** Jay still approves each merge, deploy, and publish.
 3. **One place for Jay to read:** the Sunday packet email. Other Claude tasks write to the WORK LOG and email Jay only when they stop or need him.
 4. **One status file:** `claude/STATUS.md` in the claude.ai Project. The Drive WORK LOG is an automatic log Jay doesn't need to read; the Drive STATUS LOG is retired.
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
@@ -121,6 +121,6 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical address is https://www.thesanjosesource.com once the host redirects the bare domain to www. Until that redirect, canonical stays https://thesanjosesource.com. No subscriber, follower, or traffic claims.
 - Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
-- Feature freeze through Jan 3, 2027: fixes and content only, no new features.
+- The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each merge, deploy, and publish.
 - Stacked PRs: state merge order in the PR description.
 - End every run with a handoff note: PRs opened, merge order, items held and why.

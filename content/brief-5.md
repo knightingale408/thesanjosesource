@@ -7,15 +7,17 @@ homepage_blurb: The City's revised plan for $11.7 million in 2021 federal HOME-A
 coverage_label: Before the Dec. 1 vote · Nov 23, 2026
 eyebrow: Before the Dec. 1 vote
 dek: Staff propose a City-run program for about 120 households; HUD did not approve the 2024 County-run plan. The federal money, awarded in 2021, must be spent by Sept. 30, 2030.
-meta_line: By J Gonzales · Nov. 23, 2026 · Corrected Nov. 27, 2026
+meta_line: By J Gonzales · Nov. 23, 2026 · Corrected Nov. 27, 2026 · Updated Dec. 1, 2026
 date_modified: 2026-11-27
 ---
+
+**Update, December 1, 2026:** the Nov. 30 email deadline for this meeting has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m. The Dec. 8 Council memo reports the Planning Commission's Nov. 18 vote as 9-0-2. The original wording is under Corrections and updates.
 
 **Correction, November 27, 2026:** the draft HOME-ARP plan is open for public review through Dec. 11, not Dec. 9. The Dec. 1 staff memo (p. 10) still says Dec. 9; the Housing Department page says December 11, 2026. We removed the line telling readers to use eComment. The payroll item is five one-year options to extend through Dec. 31, 2031, subject to appropriation, not a contract extended to 2031. The original wording is under Corrections and updates at the end of this page.
 
 **Correction, November 25, 2026:** we corrected the agenda page for the rental assistance item (p. 23, not p. 21) and two lines that described Dec. 1 votes as already decided. We also changed wording to match the City record's own terms ("rental assistance," "exemption"). The original wording is under Corrections and updates at the end of this page.
 
-**How to weigh in:** The Council meets **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 8.3 (HOME-ARP rental assistance plan, a public hearing), 8.1 (construction-tax exemption) and 2.15 (payroll system). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). The draft HOME-ARP plan is open for public review on the [Housing Department's website](https://www.sanjoseca.gov/your-government/departments-offices/housing/nonprofit-grant-programs/home-arp-program) through **Dec. 11**, with comments to [Nosheen.Hossain@sanjoseca.gov](mailto:Nosheen.Hossain@sanjoseca.gov). The Dec. 1 staff memo still says the review runs through Dec. 9 ([memo](https://legistar.granicus.com/sanjose/attachments/0517e90a-bc26-409a-98e0-04f77a450dfa.pdf), p. 10).
+**How to weigh in:** The Council meets **Tuesday, Dec. 1, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 8.3 (HOME-ARP rental assistance plan, a public hearing), 8.1 (construction-tax exemption) and 2.15 (payroll system). The email deadline was **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). That deadline has passed. The draft HOME-ARP plan is open for public review on the [Housing Department's website](https://www.sanjoseca.gov/your-government/departments-offices/housing/nonprofit-grant-programs/home-arp-program) through **Dec. 11**, with comments to [Nosheen.Hossain@sanjoseca.gov](mailto:Nosheen.Hossain@sanjoseca.gov). The Dec. 1 staff memo still says the review runs through Dec. 9 ([memo](https://legistar.granicus.com/sanjose/attachments/0517e90a-bc26-409a-98e0-04f77a450dfa.pdf), p. 10).
 
 ## What matters this week
 
@@ -58,7 +60,7 @@ CherryRoad Technologies runs the PeopleSoft system behind City human resources, 
 
 ## Since our last brief
 
-As of Nov. 20, the City had not posted the Planning Commission's Nov. 18 recommendation on the data center rules; the minutes are listed but not yet linked ([Planning Commission agendas and minutes](https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/planning-division/commissions-hearings-and-developers-roundtable/planning-commission/planning-commission-agendas-minutes/-fsiteid-1)). The Nov. 17 votes are in our [Nov. 20 brief](https://www.thesanjosesource.com/brief/4/).
+The Dec. 8 Council memo says the Planning Commission voted 9-0-2 on Nov. 18 (absent: Commissioners Bickford and Nguyen) to recommend the data center rules, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [Brief #6](https://www.thesanjosesource.com/brief/6/). The Nov. 17 votes are in our [Nov. 20 brief](https://www.thesanjosesource.com/brief/4/).
 
 ## Coming up
 
@@ -66,7 +68,7 @@ Our [Nov. 20 brief](https://www.thesanjosesource.com/brief/4/) covered other Dec
 
 ## What happens next
 
-- Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items.
+- Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items. That deadline has passed.
 - Tue., Dec. 1, 1:30 p.m.: Council meeting and public hearing on the HOME-ARP plan (8.3).
 - Tue., Dec. 8: data center standards and fees.
 - Fri., Dec. 11: public review of the draft HOME-ARP plan ends. The Dec. 1 staff memo (p. 10) still says Dec. 9.
@@ -84,6 +86,11 @@ Every figure links to a City record. Spot an error? [Corrections](https://www.th
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 1, 2026: update
+
+- **Planning Commission.** Was: "As of Nov. 20, the City had not posted the Planning Commission's Nov. 18 recommendation on the data center rules; the minutes are listed but not yet linked." The Dec. 8 Council memo reports the vote as 9-0-2 (absent: Commissioners Bickford and Nguyen), with the change that the Commission, not the Planning Director, would make the first decision on permits (pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/).
+- **Nov. 30 deadline.** Was: "Email city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30" and "Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items." That deadline has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m.
 
 ### November 27, 2026: correction
 
