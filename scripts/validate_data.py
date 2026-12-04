@@ -230,6 +230,9 @@ def check_legistar_links(report, where, row, fields):
             report.error(where, f"'{field}': {problem}")
 
 
+VOTES_MINUTES_STATUSES = {"clerk_draft", "approved"}
+
+
 def check_votes(report, repo):
     path = Path(repo) / "data" / "votes.csv"
     if not path.exists():
@@ -238,6 +241,12 @@ def check_votes(report, repo):
         for i, row in enumerate(csv.DictReader(f), start=2):
             where = f"votes.csv row {i} ({row.get('meeting_date', '')} item {row.get('item_number', '')})"
             check_legistar_links(report, where, row, ("minutes_url",))
+            status = (row.get("minutes_status") or "").strip()
+            if status not in VOTES_MINUTES_STATUSES:
+                report.error(
+                    where,
+                    f"minutes_status '{status}' must be one of: {', '.join(sorted(VOTES_MINUTES_STATUSES))}",
+                )
 
 
 ARCHIVE_URL_PREFIX = "https://github.com/knightingale408/thesanjosesource/blob/main/"

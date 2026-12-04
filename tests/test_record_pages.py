@@ -94,3 +94,18 @@ def test_item_and_meeting_pages_use_the_fixed_headings(tmp_path: Path):
     assert "<blockquote" in item_html
     assert (tmp_path / "items" / "index.html").is_file()
     assert (tmp_path / "meetings" / "index.html").is_file()
+
+
+def test_generated_line_is_valid_markup_with_reveal():
+    # A stray quote after data-reveal left the line at opacity 0 on every
+    # record page (app.js never matched it). Found Nov 29, fixed Dec 6 PR.
+    line = render.generated_line()
+    assert 'data-reveal>' in line
+    assert 'data-reveal"' not in line
+
+
+def test_published_record_pages_have_no_stray_reveal_quote():
+    root = Path(__file__).resolve().parents[1]
+    for folder in ("items", "meetings"):
+        for page in (root / folder).glob("*/index.html"):
+            assert 'data-reveal"' not in page.read_text(encoding="utf-8"), page

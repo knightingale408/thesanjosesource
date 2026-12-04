@@ -15,3 +15,18 @@ def test_id_guid_meeting_link_passes():
 
 def test_other_links_ignored():
     assert legistar_meeting_link_warnings("https://sanjose.legistar.com/Calendar.aspx") == []
+
+
+def test_request_url_reencodes_decoded_spaces_and_accents():
+    from check_links import request_url
+
+    url = "https://x.com/intent/post?text=San José Council&url=https://thesanjosesource.com/brief/6/"
+    encoded = request_url(url)
+    assert " " not in encoded and "é" not in encoded
+    assert encoded.startswith("https://x.com/intent/post?text=San%20Jos%C3%A9%20Council&url=")
+
+
+def test_request_url_keeps_existing_escapes():
+    from check_links import request_url
+
+    assert request_url("https://a.org/x%20y?q=1") == "https://a.org/x%20y?q=1"

@@ -56,9 +56,9 @@ review; corrections add a new row.
 | `archived_document_url` | Immutable copy (warning while empty). |
 | `retrieved_at` | When we got it. |
 | `document_sha256` | Hash of the exact file used (warning while empty). |
-
-Archived copies live in `data/archive/<source_id>.pdf` (repo only, not published to the site). When `archived_document_url` points there, `validate_data.py` fails unless the file exists and its SHA-256 equals `document_sha256`.
 | `source_type` | `council_packet`, `council_report`, `committee_report`, `budget_document`, `cip_report`, `memorandum`, `minutes`, `public_notice`, `news_release`, `other`. |
+
+Archived copies live in `data/archive/<source_id>.pdf` (repo only, not published to the site). When `archived_document_url` points there, `validate_data.py` fails unless the file exists and its SHA-256 equals `document_sha256`. |
 
 ## Review statuses
 
@@ -90,7 +90,8 @@ schedule_delta = latest_completion - promised_completion      (month precision)
 
 Not published (under the `data/` publish exclude). Schema and rules:
 `data/votes-README.md`. One row per money item with linked minutes; per-member
-cells are `yes` / `no` / `abstain` / `absent` / `recused`.
+cells are `yes` / `no` / `abstain` / `absent` / `recused`. `minutes_status` is
+`clerk_draft` or `approved` (required; the validator fails on anything else).
 
 ## public-data/projects.json
 

@@ -1,0 +1,88 @@
+# Legistar capture. Every 6 hours it records new or changed City Council
+# records from the public Legistar API, with capture times, in the append-only
+# ledger data/capture/ledger/*.ndjson (see scripts/capture_legistar.py).
+#
+# It commits ONLY to the branch `data/legistar-capture`, never to main, so it
+# never starts Publish site and never opens a PR. data/ is excluded from the
+# publish file list anyway. Jay decides when (or whether) that branch is merged.
+name: Legistar capture
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # 4 times a day, at :23 past
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "First meeting date YYYY-MM-DD (blank = 30 days ago)"
+        required: false
+      until:
+        description: "Last meeting date YYYY-MM-DD (blank = 30 days ahead)"
+        required: false
+      hash_documents:
+        description: "Also download and hash PDFs (yes/no)"
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legistar-capture
+  cancel-in-progress: false
+
+env:
+  DATA_BRANCH: data/legistar-capture
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: Switch to the data branch (create it from main the first time)
+        run: |
+          if git ls-remote --exit-code --heads origin "$DATA_BRANCH" >/dev/null; then
+            git fetch --depth 1 origin "$DATA_BRANCH"
+            git checkout -B "$DATA_BRANCH" FETCH_HEAD
+          else
+            git checkout -b "$DATA_BRANCH"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture
+        env:
+          SINCE: ${{ github.event.inputs.since }}
+          UNTIL: ${{ github.event.inputs.until }}
+          HASH_DOCS: ${{ github.event.inputs.hash_documents }}
+        run: |
+          args=""
+          if [ -n "$SINCE" ]; then args="$args --since $SINCE"; fi
+          if [ -n "$UNTIL" ]; then args="$args --until $UNTIL"; fi
+          if [ "$HASH_DOCS" = "yes" ]; then args="$args --hash-documents"; fi
+          set +e
+          python3 scripts/capture_legistar.py $args
+          code=$?
+          set -e
+          python3 scripts/capture_legistar.py --verify
+          python3 scripts/capture_legistar.py --stats > capture-stats.json
+          {
+            echo "### Legistar capture"
+            echo '```json'
+            cat capture-stats.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # 2 = partial (some API calls failed); the ledger still records what worked.
+          if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
+      - name: Commit the ledger to the data branch
+        run: |
+          git config user.name "tsjs-capture"
+          git config user.email "tsjs-capture@users.noreply.github.com"
+          git add data/capture/ledger
+          if git diff --cached --quiet; then
+            echo "No new ledger lines." ; exit 0
+          fi
+          git commit -m "Legistar capture $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin "HEAD:$DATA_BRANCH"
