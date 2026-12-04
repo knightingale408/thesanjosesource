@@ -1,22 +1,22 @@
 ---
-title: Council approves up to $6.9M fee waiver and $5.7M housing loan; police recruiting overtime runs $631,986 over budget
+title: Council approves $6.9M fee waiver and $5.7M housing loan
 description: What the San José City Council decided on housing, fees and budget reports from Sept. 15 to Oct. 6, why police recruiting overtime ran $631,986 over budget, and the police auditor’s report the Council accepted Oct. 20. Corrected Oct. 14, 2026. www.TheSanJoseSource.com
 date: 2026-10-12
 series: Weekly brief
 homepage_blurb: What the Council decided from Sept. 15 to Oct. 6, and why the Police Department’s recruiting overtime ran over budget.
 coverage_label: Decided Sept. 15–Oct. 6 · Oct 12, 2026 (corrected Oct 14)
 eyebrow: Decided Sept. 15–Oct. 6
-meta_line: By J Gonzales · Oct. 12, 2026 · Corrected Oct. 14 · Updated Dec. 2, 2026
+meta_line: By J Gonzales · Oct. 12, 2026 · Corrected Oct. 14 · Updated Dec. 3, 2026
 body_format: html
-og_title: Council approves up to $6.9M fee waiver and $5.7M housing loan; police recruiting overtime runs $631,986 over budget
+og_title: Council approves $6.9M fee waiver and $5.7M housing loan
 og_description: What the San José City Council decided on housing, fees and budget reports from Sept. 15 to Oct. 6, why police recruiting overtime ran $631,986 over budget, and the police auditor’s report the Council accepted Oct. 20. Corrected Oct. 14, 2026.
-page_title: Council approves up to $6.9M fee waiver and $5.7M housing loan; police recruiting overtime runs $631,986 over budget — The San Jose Source
-date_modified: 2026-12-02
+page_title: Council approves $6.9M fee waiver and $5.7M housing loan — The San Jose Source
+date_modified: 2026-12-03
 dek: Also: what the Council decided on housing and homelessness from Sept. 15 to Oct. 6, and the police auditor’s year-end report, which the Council accepted Oct. 20.
 ---
 
 <aside class="brief-block reveal" data-reveal aria-labelledby="update-notice-title" style="border-top-color: var(--gold); background: rgba(224, 161, 26, 0.08); padding: 1rem 1.1rem;">
-          <h2 id="update-notice-title" class="brief-block__title" style="color: var(--ink); font-size: 1.1rem;">Corrected October 14, 2026 · Updated December 2, 2026</h2>
+          <h2 id="update-notice-title" class="brief-block__title" style="color: var(--ink); font-size: 1.1rem;">Corrected October 14, 2026 · Updated December 3, 2026</h2>
           <p><strong>Correction, October 14, 2026:</strong> this brief originally said no votes or dollar figures were posted for the Council items from September 15 to October 6. That was wrong. We relied only on empty fields in the city’s data feed and did not check the City Clerk’s draft minutes, which were posted after each meeting and before this brief went out. Those minutes record what happened to every item, and two of the actions carry dollar figures. We have corrected the affected lines and added the outcomes below.</p>
           <p>This brief was first published October 12, 2026. On October 13, 2026 we added a section on police recruiting overtime and corrected two summary lines that the new section made inaccurate. Nothing was removed without a record. Every change, with the original wording, is listed under <a href="#corrections-title">Corrections and updates</a> at the end of this page.</p>
           <p><strong>Status, October 17, 2026:</strong> the October 15 committee meeting on police recruiting has been held. Its draft minutes, posted later, record that the committee accepted the report, 5-0-0 (outcome added November 9, 2026). On October 17 we reorganized this page and rewrote some wording in plain language. No facts, figures or sources changed; see <a href="#corrections-title">Corrections and updates</a>.</p>
@@ -136,6 +136,10 @@ dek: Also: what the Council decided on housing and homelessness from Sept. 15 to
         <section class="brief-block reveal" data-reveal aria-labelledby="corrections-title">
           <h2 id="corrections-title" class="brief-block__title">Corrections and updates</h2>
           <p>We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.</p>
+          <h3 class="brief-block__sub">December 3, 2026 — update</h3>
+          <ul>
+            <li><strong>Headline.</strong> Was: “Council approves up to $6.9M fee waiver and $5.7M housing loan; police recruiting overtime runs $631,986 over budget.” Now: “Council approves $6.9M fee waiver and $5.7M housing loan.” The overtime figure is unchanged in the body and in the page description. No facts, figures or sources changed.</li>
+          </ul>
           <h3 class="brief-block__sub">December 2, 2026 — update</h3>
           <ul>
             <li><strong>Summary line.</strong> Was: “Also: what the Council decided on housing and homelessness from Sept. 15 to Oct. 6, and the police auditor’s year-end report coming Oct. 20.” Now: “…and the police auditor’s year-end report, which the Council accepted Oct. 20.” The page description shared with search and social previews said “what the Council hears Oct. 20” and now says “the police auditor’s report the Council accepted Oct. 20.” The Oct. 20 outcome is in What happens next.</li>

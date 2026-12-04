@@ -63,6 +63,7 @@ def nav(depth: int) -> str:
         <a class="nav__brand" href="{root}">The San Jose Source</a>
         <div class="nav__links">
           <a class="nav__link" href="{root}#coverage">Briefs</a>
+          <a class="nav__link" href="{root}meetings/">Council record</a>
           <a class="nav__link" href="{root}tracker/">Promised vs. Actual</a>
           <a class="nav__link" href="{root}about/">About</a>
           <a class="nav__link" href="{root}#subscribe">Subscribe</a>

@@ -1138,7 +1138,7 @@ a:hover {
   }
 }
 
-/* Phone: brand on one row, the four links spread across one row below it.
+/* Phone: brand on one row, the menu links on the row below.
    Each link is a full-height tap target (44px+). */
 @media (max-width: 520px) {
   .nav {
@@ -1155,7 +1155,7 @@ a:hover {
   }
   .nav__links {
     justify-content: space-between;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
   .nav__link {

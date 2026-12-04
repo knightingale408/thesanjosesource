@@ -1,8 +1,8 @@
 ---
-title: San José Council weighs extending airport ad deal with Clear Channel to 2042
-description: Before the Dec. 8 Council meeting, a look at a proposed 12-year extension of the airport's advertising agreement with Clear Channel Outdoor, what changed in the data center rules since our Nov. 20 brief, and the one material weakness in this year's audit.
+title: Council weighs Clear Channel airport ad deal to 2042
+description: A proposed 12-year extension of the airport's advertising agreement with Clear Channel Outdoor, what changed in the data center rules since our Nov. 20 brief, and the one material weakness in this year's audit.
 date: 2026-11-30
-date_modified: 2026-12-02
+date_modified: 2026-12-03
 series: Weekly brief
 homepage_blurb: The airport's advertising deal would run to 2042 with a higher guarantee; plus the data center rules and this year's audit, all on Dec. 8.
 eyebrow: Before the Dec. 8 vote
@@ -84,6 +84,11 @@ The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanj
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 3, 2026: update
+
+- **Headline.** Was: "San José Council weighs extending airport ad deal with Clear Channel to 2042." Now: "Council weighs Clear Channel airport ad deal to 2042."
+- **Page description.** Was: "Before the Dec. 8 Council meeting, a look at a proposed 12-year extension of the airport's advertising agreement with Clear Channel Outdoor…" Now it names the same topics without the meeting date.
 
 ### December 2, 2026: update
 

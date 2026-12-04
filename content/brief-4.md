@@ -1,14 +1,14 @@
 ---
 title: San José data center rules would charge $50,101 per megawatt
-description: With no Council meeting Nov. 24, a look at the fees and revenue in San José's proposed data center standards, which go to the Council Dec. 8, plus the Dec. 1 agenda and how members voted Nov. 17.
+description: Fees and revenue in San José's proposed data center standards, and how members voted Nov. 17.
 date: 2026-11-20
 series: Weekly brief
 homepage_blurb: The proposed data center rules carry two new fees and a staff revenue estimate. No Council meeting this week; the Dec. 1 agenda is out.
 coverage_label: Before the Dec. 8 vote · Nov 20, 2026
 eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
-meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 2, 2026
-date_modified: 2026-12-02
+meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 3, 2026
+date_modified: 2026-12-03
 ---
 
 **Update, December 2, 2026:** the Council met Tuesday, Dec. 1. As of Dec. 2, the City had not posted minutes or actions for that meeting. The original wording is under Corrections and updates.
@@ -95,6 +95,10 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 3, 2026: update
+
+- **Page description.** Was: "With no Council meeting Nov. 24, a look at the fees and revenue in San José's proposed data center standards, which go to the Council Dec. 8, plus the Dec. 1 agenda and how members voted Nov. 17." Now: "Fees and revenue in San José's proposed data center standards, and how members voted Nov. 17." The headline is unchanged.
 
 ### December 2, 2026: update
 
