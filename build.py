@@ -1070,6 +1070,20 @@ def render_record_pages() -> None:
 
 
 def main() -> int:
+    # A brief that states a dollar must have a row in data/decisions.csv
+    # (scripts/check_brief_dollars.py). The build refuses otherwise.
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_brief_dollars  # noqa: E402
+
+    ledger_errors, ledger_warnings = check_brief_dollars.check(ROOT)
+    for w in ledger_warnings:
+        print(f"WARNING: {w}")
+    if ledger_errors:
+        for e in ledger_errors:
+            print(f"Error: {e}", file=sys.stderr)
+        print("Build refused: add or accept the rows in data/decisions.csv.", file=sys.stderr)
+        return 1
+
     try:
         briefs = discover_briefs()
     except ValueError as exc:
