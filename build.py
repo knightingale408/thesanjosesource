@@ -727,6 +727,11 @@ def render_brief_page(brief: Brief) -> str:
 """
 
 
+def _write_lf(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def write_brief_pages(briefs: Iterable[Brief]) -> None:
     for brief in briefs:
         if brief.kind == "update":
@@ -735,7 +740,7 @@ def write_brief_pages(briefs: Iterable[Brief]) -> None:
             out_dir = ROOT / "brief" / str(brief.number)
         out_dir.mkdir(parents=True, exist_ok=True)
         out_path = out_dir / "index.html"
-        out_path.write_text(render_brief_page(brief), encoding="utf-8", newline="\n")
+        _write_lf(out_path, render_brief_page(brief))
         print(f"Wrote {out_path.relative_to(ROOT)}")
 
 
@@ -831,7 +836,7 @@ def update_marked_region(path: Path, start: str, end: str, replacement: str) -> 
     text = path.read_text(encoding="utf-8")
     if start not in text or end not in text:
         return False
-    path.write_text(replace_between(text, start, end, replacement), encoding="utf-8", newline="\n")
+    _write_lf(path, replace_between(text, start, end, replacement))
     return True
 
 
@@ -870,7 +875,7 @@ def update_index(briefs: list[Brief]) -> None:
         # Homepage already has the section title; embed only.
         embed = "\n" + render_substack_embed(heading=False)
         text = replace_between(text, MARKER_SUBSTACK_START, MARKER_SUBSTACK_END, embed)
-    index_path.write_text(text, encoding="utf-8", newline="\n")
+    _write_lf(index_path, text)
     print(f"Updated {index_path.relative_to(ROOT)}")
 
 
@@ -896,7 +901,7 @@ def update_404_latest(briefs: list[Brief]) -> None:
         print(f"Skip 404 latest link (no markers): {path.relative_to(ROOT)}")
         return
     text = replace_between(text, MARKER_404_LATEST_START, MARKER_404_LATEST_END, replacement)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    _write_lf(path, text)
     print(f"Updated {path.relative_to(ROOT)} latest → {href}")
 
 
@@ -1052,7 +1057,7 @@ def write_feed(briefs: list[Brief]) -> None:
         print(f"Feed unchanged {out.relative_to(ROOT)}")
         return
     now = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-    out.write_text(render_feed(briefs, now), encoding="utf-8", newline="\n")
+    _write_lf(out, render_feed(briefs, now))
     print(f"Wrote {out.relative_to(ROOT)}")
 
 
