@@ -295,6 +295,16 @@ a:hover {
   max-width: 36ch;
 }
 
+.hero__lede a {
+  color: #f0c45a;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.hero__lede a:hover {
+  color: #ffd978;
+}
+
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
@@ -766,6 +776,14 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  flex: 1 1 20rem;
+  max-width: 28rem;
+}
+
+.tracker-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .tracker-search__label {
@@ -1135,6 +1153,14 @@ a:hover {
 
   .btn:hover {
     transform: none;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
