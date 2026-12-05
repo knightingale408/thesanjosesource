@@ -109,9 +109,51 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 ## Weekly operating model (adopted Nov 20, 2026; updated Nov 24, 2026)
 
 - **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here. Their open PRs stay for Jay to merge or close.
-- **Claude** runs the week: Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes; **no merge**), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
+- **Claude** runs the week (times below are the Nov 24 plan; the "Weekly schedule" section above replaces them once Jay retimes the tasks): Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes; **no merge**), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
 - **Perplexity** is the independent reviewer (Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes, and Jay reviews every PR.
 - **Grok (Alfred, Webby):** retired Nov 26, 2026. Its weekly leads routine is paused; Claude's Friday agenda pull covers research leads.
+
+## Weekly schedule (Jay, Dec 5, 2026; optimized; trial for four Council-meeting weeks)
+
+Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and quality, with no Sunday-hour limit. Pacific time. "Meeting" = the Tuesday Council meeting **this** week; "next meeting" = the one 8 days after Monday, which this Monday's brief previews (G7; the 7-day rule is unchanged). Evidence used: the Dec. 15 agenda was first published Thu Dec 3 about 4:26 PM; the Dec. 1 actions were still not posted on Dec 2.
+
+| When | Who | What |
+|---|---|---|
+| Thu 8:04 PM | Claude task | Agenda pull for next meeting (moved from Fri 7:52 AM; Fri 7:52 AM stays as the fallback when the agenda isn't posted yet) |
+| Fri 12:51 PM | Claude | Draft brief + fact-check file + draft PR (moved from Sat 8:51 AM) |
+| Sat 9:51 AM | Claude task | Second, independent fact-check of every claim against its source; fixes pushed to the PR |
+| Sun 10:04 AM | Claude task | Packet to Jay (moved from 3:34 PM): PR link, open items, take angles, and the week's post pack |
+| Sun by 6:00 PM | Jay (optional) | His take as a PR comment |
+| Sun 6:37 PM | Claude task | Prep: insert or remove the take, re-check the agenda for amendments, rebuild, checks; merge during the trial week, otherwise mark ready |
+| Sun 6:45 PM – Mon 9:15 AM | Jay | Merge (after the trial week); schedule the week's posts in Substack, X and Meta Business Suite |
+| Mon 8:34 AM | Claude task | Pre-flight (moved from 5:34 AM): PR merged, Publish run waiting, agenda unchanged; tells Jay "ready to approve" with the run link |
+| **Mon 9:30 AM** | **Jay** | **Approve the Publish site run: brief goes live** (Jay's choice, Dec 5) |
+| Mon 9:45 AM | Claude task | Live check: page returns 200 and matches the repo. If not live, tells Jay to move the 10:00 email |
+| Mon 10:00 AM | Substack (scheduled by Jay) | Brief email |
+| Mon 11:30 AM | X + Facebook (scheduled) | Deadline weeks: "Comments due 5 p.m. today" for this week's meeting, linking the brief that previewed it |
+| Mon 12:30 PM | Facebook (scheduled) | Brief lead |
+| Mon 2:15 PM | X + Substack Note (scheduled) | Brief lead |
+| Mon 3:04 PM | Claude task | Posting check: Substack feed shows the email; Gmail draft to Jay only if something is missing |
+| Tue 12:15 PM | X + Facebook (scheduled) | Meeting day: time, place, and the items the brief covered |
+| Wed 1:04 PM | Claude task | Results check (moved from 8:51 AM): reads the City's action record and fills the Wed post text, or "not posted as of …" |
+| Wed 3:00 PM | Jay (by hand) | Results post on X + Facebook, copied from the record; skip it if nothing is posted |
+| Thu 9:04 AM | Claude task | Results re-check if Wednesday found nothing |
+| Thu 12:30 PM | X + Facebook + Substack Note (scheduled) | Default: "comments due Mon 5 p.m." for next meeting (G2). If the results were posted only on Thursday, those go here instead. First Thursday of the month: Promised vs. Actual item |
+| Fri–Sun | none | No public posts |
+
+Rules every slot keeps:
+- Posts copy published sentences (record-site rules above: no second version for X). A short timing label ("Today:", "Comments due 5 p.m. today") is the only added text.
+- Results posts wait for the City's action record. Never state an outcome before it exists.
+- Agents never post, schedule or approve in Jay's accounts; Jay does those by hand.
+- Weeks without a meeting (Dec 21 – Jan 3; other cancelled weeks): no deadline, meeting-day or results posts, and they don't count toward the four trial weeks. Off-Mondays get the unnumbered Update in the 9:30 slot.
+- After four meeting weeks, compare each slot and keep the best one.
+
+Open decisions for Jay (recorded Dec 5, 2026; until he decides, the older rule stands):
+1. Facebook: the approval gate above covers the website, Substack and X. Adding the Facebook Page needs Jay's yes to cover it the same way.
+2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry used Jay's Chrome. This plan retires them for Jay-scheduled posts plus the 9:45 AM and 3:04 PM checks.
+3. Perplexity's review is on Tuesdays, after publishing. Moving it to Saturday would catch errors before they go live.
+4. "San José Asked" is not a feature yet; under "Ideas wait" it goes to the ideas inventory first.
+5. The project instructions in Jay's project settings still say "Sun night merge" and keep Jay's work to the Sunday 6–7 PM window; only Jay can edit them.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
@@ -121,7 +163,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 4. **One status file:** `claude/STATUS.md` in the claude.ai Project. The Drive WORK LOG is an automatic log Jay doesn't need to read; the Drive STATUS LOG is retired.
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
 - **No agent merges** (Jay, Nov 24, 2026). Jay merges every PR himself.
-- **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR and approves the Publish site production deployment. That approval is his yes for the website, Substack and X. No tool writes his take.
+- **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR. He approves the Publish site production deployment Monday at 9:30 AM (Jay, Dec 5, 2026; was Sunday). Since Dec 5, 2026 his steps are no longer limited to the Sunday hour; see "Weekly schedule" above. That approval is his yes for the website, Substack and X. No tool writes his take.
 
 ## Operating rules (Jay, Nov 30, 2026)
 
