@@ -113,6 +113,37 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 - **Perplexity** is the independent reviewer (Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes, and Jay reviews every PR.
 - **Grok (Alfred, Webby):** retired Nov 26, 2026. Its weekly leads routine is paused; Claude's Friday agenda pull covers research leads.
 
+## Posting schedule (Jay, Dec 5, 2026; four-meeting-week trial)
+
+Jay adopted these Pacific-time slots on Dec 5, 2026. Keep the same slots every week so results can be compared; after four Council-meeting weeks, keep whichever slot does best. Nothing posts in the recess weeks without a meeting (Dec 21 – Jan 3), so those weeks don't count toward the four.
+
+| Slot | Channel | Post |
+|---|---|---|
+| Mon 9:30 AM | Website | Brief live (see open decision 1) |
+| Mon 10:00 AM | Substack email | The brief |
+| Mon, deadline weeks | X + Facebook | "Comments due 5 p.m. today", with the items and the clerk's email, linking the brief that previewed them |
+| Mon 12:30 PM | Facebook Page | Brief lead |
+| Mon 2:15 PM | X (+ Substack Note) | Brief lead |
+| Tue 12:15 PM | X + Facebook | Meeting-day post for that day's meeting |
+| Wed 3:00 PM | X + Facebook | How the vote went, from the City's action record; if not posted yet, say so |
+| Thu 12:30 PM | X + Facebook (+ Substack Note) | Promised vs. Actual item, or the next comment deadline |
+| Fri–Sun | none | |
+
+Rules that still apply to every slot:
+- Copy the published sentences (this file's record-site rules: no second version for X). A short timing label ("Today:", "Comments due 5 p.m. today") is the only added text.
+- A brief published on a Monday previews the meeting 8 days later (G7), so the Mon deadline, Tue and Wed posts are about **this** week's meeting and link the **previous** brief.
+- The Wed post waits for the action record. Never state an outcome before the City posts it.
+- Jay approves the week's pack and schedules it in his Sunday 6–7 PM session. Agents never post or schedule in his accounts.
+- Reply to comments within an hour of each post when Jay can.
+
+Open decisions for Jay (recorded Dec 5, 2026; until he decides, the older rule stands):
+1. Site timing: the weekly rhythm publishes the brief Sunday night, when Jay approves Publish site. A 9:30 AM Monday site launch would need that approval on Monday morning, outside the Sunday hour.
+2. Facebook: the approval gate above covers the website, Substack and X. Adding the Facebook Page needs Jay's yes to cover it the same way.
+3. G2/G3 (Dec 2) put the X reminder on Thursday and a "last day" post on the deadline morning. This schedule moves the deadline post to Monday and makes Thursday Promised vs. Actual or a reminder.
+4. The Mon 5:34 AM pre-flight and Mon 7:04 AM posting tasks, and the Mon 6 PM / Tue 7 AM retry, were timed for the old 7 AM post.
+5. The Wed results post can't be pre-scheduled on Sunday; it needs a Wednesday step.
+6. "San José Asked" is not a feature yet; under "Ideas wait" it goes to the ideas inventory first.
+
 ## Keep it simple (Jay, Nov 26, 2026)
 
 1. **One brief PR a week.** The only routine PR is the weekly brief. Every other change (fixes, features, tooling, rules) waits for **one batched maintenance PR on the first Sunday of each month**. Exception: a correction to a published brief (AGENTS.md corrections rules) can go anytime.
