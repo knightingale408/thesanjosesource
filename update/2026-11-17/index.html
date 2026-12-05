@@ -46,28 +46,56 @@
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "headline": "Nov. 17 City Council files with a contract or a dollar amount in the record",
-      "datePublished": "2026-11-26",
-      "dateModified": "2026-12-03",
-      "mainEntityOfPage": "https://thesanjosesource.com/update/2026-11-17/",
-      "image": [
-            "https://thesanjosesource.com/assets/og.jpg"
-      ],
-      "author": {
-            "@type": "Person",
-            "name": "J Gonzales",
-            "url": "https://thesanjosesource.com/about/"
-      },
-      "publisher": {
-            "@type": "Organization",
-            "name": "The San Jose Source",
-            "url": "https://thesanjosesource.com/",
-            "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://thesanjosesource.com/assets/logo.png"
+      "@graph": [
+            {
+                  "@type": "NewsArticle",
+                  "headline": "Nov. 17 City Council files with a contract or a dollar amount in the record",
+                  "datePublished": "2026-11-26",
+                  "dateModified": "2026-12-03",
+                  "mainEntityOfPage": "https://thesanjosesource.com/update/2026-11-17/",
+                  "image": [
+                        "https://thesanjosesource.com/assets/og.jpg"
+                  ],
+                  "author": {
+                        "@type": "Person",
+                        "name": "J Gonzales",
+                        "url": "https://thesanjosesource.com/about/"
+                  },
+                  "publisher": {
+                        "@type": "NewsMediaOrganization",
+                        "@id": "https://thesanjosesource.com/#organization",
+                        "name": "The San Jose Source",
+                        "url": "https://thesanjosesource.com/",
+                        "logo": {
+                              "@type": "ImageObject",
+                              "url": "https://thesanjosesource.com/assets/logo.png"
+                        }
+                  }
+            },
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Home",
+                              "item": "https://thesanjosesource.com/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Briefs",
+                              "item": "https://thesanjosesource.com/#coverage"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 3,
+                              "name": "Update (Nov. 26, 2026)",
+                              "item": "https://thesanjosesource.com/update/2026-11-17/"
+                        }
+                  ]
             }
-      }
+      ]
 }
     </script>
 </head>
@@ -177,7 +205,19 @@
           ·
           <a href="https://x.com/SanJoseSource" target="_blank" rel="noopener noreferrer">@SanJoseSource</a>
           ·
-          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a> · <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href="https://www.facebook.com/TheSanJoseSource/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          ·
+          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+          ·
+          <a href="https://github.com/knightingale408/thesanjosesource" target="_blank" rel="noopener noreferrer">GitHub</a>
+          ·
+          <a href="/corrections/">Corrections</a>
+          ·
+          <a href="/feed.xml">RSS</a>
+          ·
+          <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          ·
+          <a href="https://sanjose.legistar.com/Calendar.aspx" target="_blank" rel="noopener noreferrer">Legistar</a>
         </p>
       </div>
     </footer>

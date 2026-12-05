@@ -2,6 +2,18 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const reveals = document.querySelectorAll("[data-reveal]");
+  const revealAboveFold = () => {
+    const cutoff = window.innerHeight + 60;
+    reveals.forEach((el) => {
+      if (el.classList.contains("is-in")) {
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= cutoff) {
+        el.classList.add("is-in");
+      }
+    });
+  };
   if (reduceMotion || !("IntersectionObserver" in window)) {
     reveals.forEach((el) => el.classList.add("is-in"));
   } else {
@@ -14,9 +26,13 @@
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+      { rootMargin: "0px", threshold: 0.01 }
     );
     reveals.forEach((el) => io.observe(el));
+    revealAboveFold();
+    window.addEventListener("hashchange", () => {
+      requestAnimationFrame(revealAboveFold);
+    });
   }
 
   const trackerApp = document.getElementById("tracker-app");
@@ -649,20 +665,25 @@ function initTracker(root) {
     const seen = new Set();
     const links = [];
     const concepts = [p.baseline, p.position.budget, p.position.completion, p.position.status];
-    for (const c of concepts) {
-      if (!c || !c.source_id) {
-        continue;
-      }
-      if (c.review_status && !ACCEPTED_STATUSES.has(c.review_status)) {
+    const valid = concepts.filter(
+      (c) => c && c.source_id && (!c.review_status || ACCEPTED_STATUSES.has(c.review_status))
+    );
+    const hasSpecificPages = new Set(
+      valid.filter((c) => c.source_pages && String(c.source_pages).trim()).map((c) => c.source_id)
+    );
+    for (const c of valid) {
+      const pages = c.source_pages ? String(c.source_pages).trim() : "";
+      // Skip a bare source citation when another accepted entry cites the same document with page numbers.
+      if (!pages && hasSpecificPages.has(c.source_id)) {
         continue;
       }
       // Same document cited at different pages stays as two citations.
-      const key = `${c.source_id}|${c.source_pages || ""}`;
+      const key = `${c.source_id}|${pages}`;
       if (seen.has(key)) {
         continue;
       }
       seen.add(key);
-      const link = sourceLink(c.source || { source_id: c.source_id }, c.source_pages);
+      const link = sourceLink(c.source || { source_id: c.source_id }, pages);
       if (link) {
         links.push(link);
       }
@@ -696,7 +717,11 @@ function initTracker(root) {
     // fallback when the row does not cite specific pages.
     let pages = "";
     if (entryPages) {
-      pages = ` (${/[-,]/.test(String(entryPages)) ? "pp." : "p."} ${entryPages})`;
+      const raw = String(entryPages).trim();
+      const hasLabel = /\b(?:p\.|pp\.|page|pages|presentation|memo|section|attachment|appendix)\b/i.test(raw);
+      pages = hasLabel
+        ? ` (${raw})`
+        : ` (${/[-,]/.test(raw) ? "pp." : "p."} ${raw})`;
     } else if (source.page_start) {
       pages = source.page_end && source.page_end !== source.page_start ? ` (pp. ${source.page_start}-${source.page_end})` : ` (p. ${source.page_start})`;
     }
