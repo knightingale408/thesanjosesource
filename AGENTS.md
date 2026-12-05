@@ -119,7 +119,7 @@ Jay adopted these Pacific-time slots on Dec 5, 2026. Keep the same slots every w
 
 | Slot | Channel | Post |
 |---|---|---|
-| Mon 9:30 AM | Website | Brief live (see open decision 1) |
+| Mon 9:30 AM | Website | Brief live: Jay approves the waiting Publish site run (merged Sunday) |
 | Mon 10:00 AM | Substack email | The brief |
 | Mon, deadline weeks | X + Facebook | "Comments due 5 p.m. today", with the items and the clerk's email, linking the brief that previewed them |
 | Mon 12:30 PM | Facebook Page | Brief lead |
@@ -136,8 +136,8 @@ Rules that still apply to every slot:
 - Jay approves the week's pack and schedules it in his Sunday 6–7 PM session. Agents never post or schedule in his accounts.
 - Reply to comments within an hour of each post when Jay can.
 
-Open decisions for Jay (recorded Dec 5, 2026; until he decides, the older rule stands):
-1. Site timing: the weekly rhythm publishes the brief Sunday night, when Jay approves Publish site. A 9:30 AM Monday site launch would need that approval on Monday morning, outside the Sunday hour.
+Decisions for Jay (recorded Dec 5, 2026; until he decides an open one, the older rule stands):
+1. DECIDED (Jay, Dec 5, 2026): the site goes live **Monday 9:30 AM**. Jay still merges the brief PR in his Sunday hour, then approves the waiting Publish site run Monday at 9:30, before the 10:00 AM Substack email. This replaces "Brief live Sunday night" and moves his approval click out of the Sunday hour. The Mon 5:34 AM pre-flight must not call a not-yet-live brief a HOLD.
 2. Facebook: the approval gate above covers the website, Substack and X. Adding the Facebook Page needs Jay's yes to cover it the same way.
 3. G2/G3 (Dec 2) put the X reminder on Thursday and a "last day" post on the deadline morning. This schedule moves the deadline post to Monday and makes Thursday Promised vs. Actual or a reminder.
 4. The Mon 5:34 AM pre-flight and Mon 7:04 AM posting tasks, and the Mon 6 PM / Tue 7 AM retry, were timed for the old 7 AM post.
@@ -152,7 +152,7 @@ Open decisions for Jay (recorded Dec 5, 2026; until he decides, the older rule s
 4. **One status file:** `claude/STATUS.md` in the claude.ai Project. The Drive WORK LOG is an automatic log Jay doesn't need to read; the Drive STATUS LOG is retired.
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
 - **No agent merges** (Jay, Nov 24, 2026). Jay merges every PR himself.
-- **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR and approves the Publish site production deployment. That approval is his yes for the website, Substack and X. No tool writes his take.
+- **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR. He approves the Publish site production deployment Monday at 9:30 AM (Jay, Dec 5, 2026; was Sunday). That approval is his yes for the website, Substack and X. No tool writes his take.
 
 ## Operating rules (Jay, Nov 30, 2026)
 
