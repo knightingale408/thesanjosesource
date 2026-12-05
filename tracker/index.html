@@ -48,6 +48,58 @@
         }
       </style>
     </noscript>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Dataset",
+          "@id": "https://thesanjosesource.com/tracker/#dataset",
+          "name": "San José Promised vs. Actual Capital Projects Tracker",
+          "description": "Public, record-linked dataset comparing the City of San José’s initial published completion targets and budgets against latest reported outcomes for tracked municipal projects.",
+          "url": "https://thesanjosesource.com/tracker/",
+          "isAccessibleForFree": true,
+          "inLanguage": "en-US",
+          "spatialCoverage": {
+            "@type": "Place",
+            "name": "San José, California"
+          },
+          "creator": {
+            "@type": "Person",
+            "name": "J Gonzales",
+            "url": "https://thesanjosesource.com/about/"
+          },
+          "publisher": {
+            "@id": "https://thesanjosesource.com/#organization"
+          },
+          "distribution": [
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://thesanjosesource.com/public-data/projects.json"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://thesanjosesource.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Promised vs. Actual",
+              "item": "https://thesanjosesource.com/tracker/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
   <body class="page-brief">
     <a class="skip" href="#main">Skip to content</a>
@@ -191,6 +243,17 @@
         <p class="brief__meta reveal" data-reveal><em><strong>Update, November 9, 2026:</strong> the Council approved the 2025-26 Annual Report on Oct. 20 (draft minutes), so “Built is not the same as open” now says what was approved instead of what was proposed. Previous wording: Fire Station 32, “The City Manager’s Annual Report on the Oct. 20 Council agenda proposes a partial activation in October 2026 for building security and to run the new systems.” Police training center, “the Annual Report proposes a partial activation in January 2027.” Fire Station 36, “the Annual Report recommends $1.0 million now. Council has not acted on it.” Status labels now use our four standard labels (Delivered, On the City’s schedule, Later than first promised, No current date); previously “Completed late,” “Slipped,” “In design” and “On track.” No dates, budgets or sources in the table changed.</em></p>
 
         <p class="brief__meta reveal" data-reveal><em><strong>Update, October 18, 2026:</strong> added Fire Station 36 and the section “Built is not the same as open,” both drawn from our <a href="../brief/2/">Measure T brief</a>. Clarified what “Promised” means. Previous wording: “Promised is the earliest completion estimate we found in a City report; these are the City’s own planning targets, not contractual promises.” Our Measure T brief cites an earlier City budget document with earlier fiscal-year targets, so that wording was inaccurate. No existing dates, figures or sources changed.</em></p>
+
+        <section class="brief-block brief-block--subscribe-cta reveal" data-reveal aria-labelledby="tracker-subscribe-title">
+          <h2 id="tracker-subscribe-title" class="brief-block__title">Get project updates before City Council votes</h2>
+          <p>
+            Follow Measure T fire stations, capital budgets, and Council spending decisions in one free weekly brief — every claim linked to the official City record.
+          </p>
+          <div class="brief__cta">
+            <a class="btn btn--gold" href="https://thesanjosesource.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free</a>
+            <a class="btn btn--outline" href="../meetings/">Browse Council record</a>
+          </div>
+        </section>
 
         <p class="brief__signoff reveal" data-reveal>— J Gonzales</p>
         <div class="brief__cta reveal" data-reveal>
