@@ -933,6 +933,17 @@ a:hover {
   color: var(--ink);
 }
 
+.brief-block--subscribe-cta {
+  border-top: 3px solid var(--bay);
+  background: rgba(15, 76, 92, 0.06);
+  padding: 1.25rem 1.2rem 1.35rem;
+  border-radius: var(--radius-card);
+}
+
+.brief-block--subscribe-cta .brief__cta {
+  margin-top: 1rem;
+}
+
 /* Top-of-brief callouts (untitled lead paragraphs): corrections and How to weigh in */
 .brief-block--weigh-in {
   border-top: none;

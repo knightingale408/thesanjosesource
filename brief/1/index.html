@@ -46,28 +46,56 @@
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "headline": "Council approves $6.9M fee waiver and $5.7M housing loan",
-      "datePublished": "2026-10-12",
-      "dateModified": "2026-12-03",
-      "mainEntityOfPage": "https://thesanjosesource.com/brief/1/",
-      "image": [
-            "https://thesanjosesource.com/assets/og.jpg"
-      ],
-      "author": {
-            "@type": "Person",
-            "name": "J Gonzales",
-            "url": "https://thesanjosesource.com/about/"
-      },
-      "publisher": {
-            "@type": "Organization",
-            "name": "The San Jose Source",
-            "url": "https://thesanjosesource.com/",
-            "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://thesanjosesource.com/assets/logo.png"
+      "@graph": [
+            {
+                  "@type": "NewsArticle",
+                  "headline": "Council approves $6.9M fee waiver and $5.7M housing loan",
+                  "datePublished": "2026-10-12",
+                  "dateModified": "2026-12-03",
+                  "mainEntityOfPage": "https://thesanjosesource.com/brief/1/",
+                  "image": [
+                        "https://thesanjosesource.com/assets/og.jpg"
+                  ],
+                  "author": {
+                        "@type": "Person",
+                        "name": "J Gonzales",
+                        "url": "https://thesanjosesource.com/about/"
+                  },
+                  "publisher": {
+                        "@type": "NewsMediaOrganization",
+                        "@id": "https://thesanjosesource.com/#organization",
+                        "name": "The San Jose Source",
+                        "url": "https://thesanjosesource.com/",
+                        "logo": {
+                              "@type": "ImageObject",
+                              "url": "https://thesanjosesource.com/assets/logo.png"
+                        }
+                  }
+            },
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Home",
+                              "item": "https://thesanjosesource.com/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Briefs",
+                              "item": "https://thesanjosesource.com/#coverage"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 3,
+                              "name": "Brief #1",
+                              "item": "https://thesanjosesource.com/brief/1/"
+                        }
+                  ]
             }
-      }
+      ]
 }
     </script>
 </head>
