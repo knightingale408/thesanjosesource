@@ -46,7 +46,7 @@ Jay's rule for this week: no manual steps for him except one. These override the
 
 ## The approval gate (never work around it)
 
-1. Nothing goes public without Jay's yes. **Approving the Publish site `production` deployment is that yes** (Jay, Nov 19, 2026): one approval covers the website, Substack and X for that publish. No separate chat yes is required besides that click.
+1. Nothing goes public without Jay's yes. **Approving the Publish site `production` deployment is that yes** (Jay, Nov 19, 2026): one approval covers the website, Substack, X and the Facebook Page (added Dec 5, 2026) for that publish. No separate chat yes is required besides that click.
 2. Every change goes on a branch and into a pull request. Never push straight to `main`.
 3. Merging to `main` starts the **Publish site** workflow. It waits for Jay to approve the `production` deployment, then publishes all site files to here.now and checks live = repo byte for byte.
 4. Don't approve deployments, bypass branch rules, or merge with `--admin` unless Jay asks for that exact PR in the current session.
@@ -110,7 +110,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 
 - **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here. Their open PRs stay for Jay to merge or close.
 - **Claude** runs the week (times below are the Nov 24 plan; the "Weekly schedule" section above replaces them once Jay retimes the tasks): Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes; **no merge**), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
-- **Perplexity** is the independent reviewer (Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes, and Jay reviews every PR.
+- **Perplexity** is the independent reviewer (Saturdays since Dec 5, 2026; was Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes, and Jay reviews every PR.
 - **Grok (Alfred, Webby):** retired Nov 26, 2026. Its weekly leads routine is paused; Claude's Friday agenda pull covers research leads.
 
 ## Weekly schedule (Jay, Dec 5, 2026; optimized; trial for four Council-meeting weeks)
@@ -148,12 +148,12 @@ Rules every slot keeps:
 - Weeks without a meeting (Dec 21 – Jan 3; other cancelled weeks): no deadline, meeting-day or results posts, and they don't count toward the four trial weeks. Off-Mondays get the unnumbered Update in the 9:30 slot.
 - After four meeting weeks, compare each slot and keep the best one.
 
-Open decisions for Jay (recorded Dec 5, 2026; until he decides, the older rule stands):
-1. Facebook: the approval gate above covers the website, Substack and X. Adding the Facebook Page needs Jay's yes to cover it the same way.
-2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry used Jay's Chrome. This plan retires them for Jay-scheduled posts plus the 9:45 AM and 3:04 PM checks.
-3. Perplexity's review is on Tuesdays, after publishing. Moving it to Saturday would catch errors before they go live.
-4. "San José Asked" is not a feature yet; under "Ideas wait" it goes to the ideas inventory first.
-5. The project instructions in Jay's project settings still say "Sun night merge" and keep Jay's work to the Sunday 6–7 PM window; only Jay can edit them.
+Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
+1. Facebook: approving the Publish site `production` deployment is Jay's yes for the website, Substack, X **and the Facebook Page**, for that publish. Jay still posts and schedules on Facebook himself.
+2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry are retired. Jay schedules the posts; Claude's Mon 9:45 AM live check and Mon 3:04 PM posting check only report problems.
+3. Perplexity's independent review moves from Tuesday to **Saturday**, before the brief is merged.
+4. "San José Asked" goes to the ideas inventory first; it is not a feature yet.
+5. Still Jay's alone: the project instructions in his project settings still say "Sun night merge" and the Sunday 6–7 PM window; only he can edit them.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
