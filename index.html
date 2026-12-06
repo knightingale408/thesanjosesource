@@ -48,19 +48,48 @@
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
-      "@type": "NewsMediaOrganization",
-      "name": "The San Jose Source",
-      "url": "https://thesanjosesource.com/",
-      "logo": "https://thesanjosesource.com/assets/logo.png",
-      "founder": {
-        "@type": "Person",
-        "name": "J Gonzales"
-      },
-      "publishingPrinciples": "https://thesanjosesource.com/about/",
-      "correctionsPolicy": "https://thesanjosesource.com/corrections/",
-      "sameAs": [
-        "https://thesanjosesource.substack.com/",
-        "https://x.com/SanJoseSource"
+      "@graph": [
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://thesanjosesource.com/#organization",
+          "name": "The San Jose Source",
+          "alternateName": "The San Jose Source — San José City Council Record",
+          "description": "Free, nonpartisan, record-linked reporting by J Gonzales on San José City Council budgets, contracts, fees, and capital projects.",
+          "url": "https://thesanjosesource.com/",
+          "email": "mailto:thesanjosesource@gmail.com",
+          "areaServed": {
+            "@type": "City",
+            "name": "San José",
+            "sameAs": "https://en.wikipedia.org/wiki/San_Jose,_California"
+          },
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://thesanjosesource.com/assets/logo.png"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "J Gonzales",
+            "url": "https://thesanjosesource.com/about/"
+          },
+          "publishingPrinciples": "https://thesanjosesource.com/about/",
+          "correctionsPolicy": "https://thesanjosesource.com/corrections/",
+          "sameAs": [
+            "https://thesanjosesource.substack.com/",
+            "https://x.com/SanJoseSource",
+            "https://www.facebook.com/TheSanJoseSource/",
+            "https://github.com/knightingale408/thesanjosesource"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://thesanjosesource.com/#website",
+          "url": "https://thesanjosesource.com/",
+          "name": "The San Jose Source",
+          "inLanguage": "en-US",
+          "publisher": {
+            "@id": "https://thesanjosesource.com/#organization"
+          }
+        }
       ]
     }
     </script>
@@ -376,11 +405,29 @@
           >
           ·
           <a
+            href="https://www.facebook.com/TheSanJoseSource/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Facebook</a
+          >
+          ·
+          <a
             href="https://thesanjosesource.substack.com"
             target="_blank"
             rel="noopener noreferrer"
             >Substack</a
           >
+          ·
+          <a
+            href="https://github.com/knightingale408/thesanjosesource"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          ·
+          <a href="/corrections/">Corrections</a>
+          ·
+          <a href="/feed.xml">RSS</a>
           ·
           <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
           ·
