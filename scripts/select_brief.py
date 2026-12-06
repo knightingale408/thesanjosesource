@@ -183,8 +183,16 @@ def pending_line(records: list[dict], as_of: str) -> str:
     return line + "."
 
 
-def render_brief(records: list[dict], *, meeting: str, published: str) -> str:
+def render_brief(
+    records: list[dict],
+    *,
+    meeting: str,
+    published: str,
+    shorten: bool = False,
+    use_model: bool = False,
+) -> str:
     slate, _qualified = rank_picks(records)
+    records_by_file = {str(r.get("file") or ""): r for r in records}
     as_of = ""
     for record in records:
         if record.get("as_of"):
@@ -193,6 +201,13 @@ def render_brief(records: list[dict], *, meeting: str, published: str) -> str:
     short_when = parse_iso_date(meeting).strftime("%b. %d").replace(" 0", " ") if meeting else ""
     count_line = pending_line(records, as_of)
     title = f"{short_when} City Council files with a contract or a dollar amount in the record"
+    intro = (
+        "Each item below is one sentence shortened from its staff recommendation under "
+        "the neutrality and number lint, or copied verbatim when the lint rejects a "
+        "shorter draft. The link goes to that page."
+        if shorten
+        else "Each item below is one sentence from its file page, the staff recommendation. The link goes to that page."
+    )
     lines = [
         "---",
         f"title: {title}",
@@ -206,12 +221,21 @@ def render_brief(records: list[dict], *, meeting: str, published: str) -> str:
         "",
         count_line,
         "",
-        "Each item below is one sentence from its file page, the staff recommendation. The link goes to that page.",
+        intro,
         "",
     ]
+    shorten_fn = None
+    if shorten:
+        from shorten_recommendation import shorten_item
+
+        shorten_fn = shorten_item
+
     for row in slate:
         url = f"{SITE}/items/{row['file']}/"
-        sentence = row["sentence"] or row["title"]
+        if shorten_fn and row["file"] in records_by_file:
+            sentence = shorten_fn(records_by_file[row["file"]], use_model=use_model).text
+        else:
+            sentence = row["sentence"] or row["title"]
         lines.append(f"- **[File {row['file']}]({url}).** {sentence}")
         lines.append("")
     lines.append(
@@ -226,24 +250,54 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--meeting", default="2026-11-17")
     parser.add_argument("--write", type=Path, default=None, help="Write the brief markdown here.")
     parser.add_argument("--date", default="2026-11-26", help="Publish date for the brief.")
+    parser.add_argument(
+        "--shorten",
+        action="store_true",
+        help="Shorten picked recommendation sentences through the lint-locked shortener (falls back to verbatim quote).",
+    )
+    parser.add_argument(
+        "--use-model",
+        action="store_true",
+        help="With --shorten, try Gemini shortening first when GEMINI_API_KEY is set (still lint-locked).",
+    )
     args = parser.parse_args(argv)
     records = load_meeting_items(ROOT, args.meeting)
+    records_by_file = {str(r.get("file") or ""): r for r in records}
     slate, qualified = rank_picks(records)
+    shorten_fn = None
+    if args.shorten:
+        from shorten_recommendation import shorten_item
+
+        shorten_fn = shorten_item
     print(pending_line(records, next((str(r.get("as_of") or "") for r in records if r.get("as_of")), "")))
     print(f"Qualified: {len(qualified)}. Slate: {len(slate)}.")
     for row in qualified:
-        mark = "PICK" if row in slate else "    "
+        is_pick = row in slate
+        mark = "PICK" if is_pick else "    "
         money = " $" if row["dollar"] else "  "
+        shown = row["sentence"]
+        mode_tag = ""
+        if is_pick and shorten_fn and row["file"] in records_by_file:
+            res = shorten_fn(records_by_file[row["file"]], use_model=args.use_model)
+            shown = res.text
+            mode_tag = f" ({res.mode})"
         print(
             f"{mark}{money} {row['score']:2} {row['file']} "
-            f"[{', '.join(row['hits']) or 'dollar'}] {row['sentence'][:110]}"
+            f"[{', '.join(row['hits']) or 'dollar'}]{mode_tag} {shown[:110]}"
         )
     if len(slate) < PICK_MIN:
         print(f"Only {len(slate)} items qualified. The spec asks for {PICK_MIN} to {PICK_MAX}.")
     if args.write:
-        text = render_brief(records, meeting=args.meeting, published=args.date)
+        text = render_brief(
+            records,
+            meeting=args.meeting,
+            published=args.date,
+            shorten=args.shorten,
+            use_model=args.use_model,
+        )
         args.write.parent.mkdir(parents=True, exist_ok=True)
-        args.write.write_text(text, encoding="utf-8")
+        with args.write.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
         print(f"Wrote {args.write}")
     return 0
 

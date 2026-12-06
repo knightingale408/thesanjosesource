@@ -88,6 +88,21 @@ python3 scripts/lint_record_pages.py
 
 That checks the generated `items/` and `meetings/` pages only.
 
+## Lint-locked quote shortener (`shorten_recommendation.py`)
+
+Passing `--shorten` to `select_brief.py` (or running `python3 scripts/shorten_recommendation.py --meeting <YYYY-MM-DD>`) trims San José boilerplate from each picked recommendation quote:
+
+```bash
+python3 scripts/shorten_recommendation.py --meeting 2026-12-01
+python3 scripts/select_brief.py --meeting 2026-12-01 --shorten
+```
+
+Every shortened candidate — deterministic by default, or optional Gemini via `--use-model` when `GEMINI_API_KEY` is set — is checked by `verify_shortened()`:
+
+- Any numeric token (dollar figure, percentage, year, count) not present in the item's recommendation or fiscal extract is rejected.
+- Any neutrality-lint failure from `scripts/lint_record_pages.py` for the item's current `state` (disallowed outcome verbs when state is not `Recorded`, hard-banned words/phrases, unquoted `stakeholders`) is rejected.
+- Whenever a candidate fails either gate, the shortener falls back to the verbatim first sentence of the recommendation quote.
+
 ## Capture with history (`capture_legistar.py`)
 
 `pull_legistar.py` keeps only the newest JSON and makes pages. `capture_legistar.py` keeps the history: every record that is new or changed since the last run, with the time it was captured. It does not touch `content/` or any page.
