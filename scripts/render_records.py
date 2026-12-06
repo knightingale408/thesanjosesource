@@ -8,6 +8,7 @@ v1 shows the official title as Legistar returned it. It does not paraphrase.
 from __future__ import annotations
 
 import html
+import json
 import sys
 from pathlib import Path
 
@@ -63,6 +64,7 @@ def nav(depth: int) -> str:
         <a class="nav__brand" href="{root}">The San Jose Source</a>
         <div class="nav__links">
           <a class="nav__link" href="{root}#coverage">Briefs</a>
+          <a class="nav__link" href="{root}meetings/">Council record</a>
           <a class="nav__link" href="{root}tracker/">Promised vs. Actual</a>
           <a class="nav__link" href="{root}about/">About</a>
           <a class="nav__link" href="{root}#subscribe">Subscribe</a>
@@ -84,7 +86,19 @@ def footer() -> str:
           ·
           <a href="https://x.com/SanJoseSource" target="_blank" rel="noopener noreferrer">@SanJoseSource</a>
           ·
-          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a> · <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href="https://www.facebook.com/TheSanJoseSource/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          ·
+          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+          ·
+          <a href="https://github.com/knightingale408/thesanjosesource" target="_blank" rel="noopener noreferrer">GitHub</a>
+          ·
+          <a href="/corrections/">Corrections</a>
+          ·
+          <a href="/feed.xml">RSS</a>
+          ·
+          <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          ·
+          <a href="https://sanjose.legistar.com/Calendar.aspx" target="_blank" rel="noopener noreferrer">Legistar</a>
         </p>
       </div>
     </footer>"""
@@ -95,6 +109,55 @@ def external(url: str, label: str) -> str:
         return ""
     return (
         f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
+    )
+
+
+def truncate_text(text: str, limit: int) -> str:
+    """Trim text cleanly on a word boundary with an ellipsis."""
+    cleaned = " ".join(str(text or "").split())
+    if len(cleaned) <= limit:
+        return cleaned
+    cut = cleaned[: max(1, limit - 1)].rsplit(" ", 1)[0].rstrip(" ,;:-—–.")
+    if not cut:
+        cut = cleaned[: max(1, limit - 1)]
+    return cut + "…"
+
+
+def json_ld_script(payload: dict) -> str:
+    body = json.dumps(payload, indent=6, ensure_ascii=False).replace("</", "<\\/")
+    return f'    <script type="application/ld+json">\n{body}\n    </script>\n'
+
+
+def breadcrumb_node(crumbs: list[tuple[str, str]]) -> dict:
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": name,
+                "item": url,
+            }
+            for idx, (name, url) in enumerate(crumbs, start=1)
+        ],
+    }
+
+
+def subscribe_cta_html(root: str) -> str:
+    """Zero-cookie reader conversion callout for record pages."""
+    return (
+        '\n        <section class="brief-block brief-block--subscribe-cta reveal" data-reveal '
+        'aria-labelledby="record-subscribe-title">\n'
+        '          <h2 id="record-subscribe-title" class="brief-block__title">'
+        "Follow San José City Council money before the vote</h2>\n"
+        "          <p>Get the week’s major spending, contract, and fee items in one free brief "
+        "— every claim linked to the official City record.</p>\n"
+        '          <div class="brief__cta">\n'
+        '            <a class="btn btn--gold" href="https://thesanjosesource.substack.com/subscribe" '
+        'target="_blank" rel="noopener noreferrer">Subscribe free</a>\n'
+        f'            <a class="btn btn--outline" href="{esc(root)}tracker/">Promised vs. Actual</a>\n'
+        "          </div>\n"
+        "        </section>"
     )
 
 
@@ -111,6 +174,8 @@ def shell(
     state: str,
     head_extras: str,
     wide: bool,
+    og_title: str = "",
+    json_ld: dict | None = None,
 ) -> str:
     root = prefix(depth)
     canonical = f"{SITE_BASE}{canonical_path}"
@@ -118,6 +183,9 @@ def shell(
     wrap = "wrap wrap--reading wrap--wide" if wide else "wrap wrap--reading"
     state_attr = f' data-state="{esc(state)}"' if state else ""
     extras = head_extras if head_extras.endswith("\n") or not head_extras else head_extras + "\n"
+    if json_ld is not None:
+        extras += json_ld_script(json_ld)
+    social_title = og_title or heading
     return fill(
         """<!DOCTYPE html>
 <html lang="en">
@@ -185,7 +253,7 @@ def shell(
         CANONICAL=esc(canonical),
         ROOT=root,
         FONTS=FONTS,
-        OG_TITLE=esc(heading),
+        OG_TITLE=esc(social_title),
         HEAD_EXTRAS=extras,
         STATE_ATTR=state_attr,
         NAV=nav(depth),
@@ -311,7 +379,8 @@ def generated_line() -> str:
 
 def write_page(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
 
 
 def item_map(items: list[dict]) -> dict[str, dict]:
@@ -323,15 +392,43 @@ def item_map(items: list[dict]) -> dict[str, dict]:
     return mapped
 
 
-def render_item(record: dict, *, depth: int, head_extras: str) -> str:
+def covered_in_html(refs: list[dict[str, str]], root: str) -> str:
+    if not refs:
+        return ""
+    items = []
+    for ref in refs:
+        href = f"{root}{ref['href'].lstrip('/')}"
+        label = esc(ref["label"])
+        timing = str(ref.get("timing") or "").strip()
+        suffix = f" ({esc(timing)})" if timing else ""
+        items.append(f'<li><a href="{esc(href)}">{label}</a>{suffix}</li>')
+    return (
+        '\n        <section class="brief-block reveal" data-reveal aria-labelledby="coverage-refs-title">\n'
+        '          <h2 id="coverage-refs-title" class="brief-block__title">Covered in our reporting</h2>\n'
+        "          <ul>\n            "
+        + "\n            ".join(items)
+        + "\n          </ul>\n        </section>"
+    )
+
+
+def render_item(
+    record: dict,
+    *,
+    depth: int,
+    head_extras: str,
+    brief_refs: list[dict[str, str]] | None = None,
+) -> str:
     file_number = str(record["file"])
     meeting = str(record.get("meeting") or "")
     heading = f"What is file {file_number}?"
+    official_title = " ".join(str(record.get("title") or "").split())
+    state_str = str(record.get("state") or "")
     meeting_label = long_date(parse_iso_date(meeting)) if meeting else ""
     meeting_href = f"{prefix(depth)}meetings/{meeting}/" if meeting else ""
+    root = prefix(depth)
     rows = [
         ("File number", esc(file_number)),
-        ("Official title", esc(record.get("title") or "")),
+        ("Official title", esc(official_title)),
     ]
     if meeting and meeting_href:
         rows.append(
@@ -381,31 +478,75 @@ def render_item(record: dict, *, depth: int, head_extras: str) -> str:
         back = (
             f'<a class="btn btn--outline" href="{esc(meeting_href)}">Meeting page</a>\n          '
         )
+    coverage_block = covered_in_html(brief_refs or [], root)
     body = f"""{amended_html(record)}{update_html(record)}
         <section class="brief-block reveal" data-reveal aria-labelledby="record-title">
           <h2 id="record-title" class="brief-block__title">Official record</h2>
 {facts}
-        </section>{memo_html(record)}{link_block}
+        </section>{memo_html(record)}{link_block}{coverage_block}{subscribe_cta_html(root)}
         {generated_line()}
         <div class="brief__cta reveal" data-reveal>
-          {back}<a class="btn btn--outline" href="{prefix(depth)}items/">All files</a>
+          {back}<a class="btn btn--outline" href="{root}items/">All files</a>
         </div>"""
-    description = (
-        f"File {file_number}. Official title, meeting, section, state, and Legistar links. "
-        "From the public Legistar record."
-    )
+    short_title = truncate_text(official_title, 58) if official_title else ""
+    if short_title:
+        page_title = f"File {file_number}: {short_title} — San José City Council | The San Jose Source"
+        og_title = f"File {file_number}: {short_title}"
+    else:
+        page_title = f"{heading} — The San Jose Source"
+        og_title = heading
+    context_bits = [bit for bit in (meeting_label, state_str) if bit]
+    context = f" ({' · '.join(context_bits)})" if context_bits else ""
+    if official_title:
+        description = truncate_text(
+            f"San José City Council file {file_number}{context}: {official_title} "
+            "Official Legistar record and staff memorandum.",
+            160,
+        )
+    else:
+        description = (
+            f"File {file_number}. Official title, meeting, section, state, and Legistar links. "
+            "From the public Legistar record."
+        )
+    canonical_path = f"/items/{file_number}/"
+    canonical_url = f"{SITE_BASE}{canonical_path}"
+    crumbs = [
+        ("Home", f"{SITE_BASE}/"),
+        ("Council record", f"{SITE_BASE}/meetings/"),
+    ]
+    if meeting and meeting_label:
+        crumbs.append((meeting_label, f"{SITE_BASE}/meetings/{meeting}/"))
+    crumbs.append((f"File {file_number}", canonical_url))
+    webpage: dict[str, object] = {
+        "@type": "WebPage",
+        "@id": f"{canonical_url}#webpage",
+        "url": canonical_url,
+        "name": og_title,
+        "description": description,
+        "inLanguage": "en-US",
+        "isPartOf": {"@id": f"{SITE_BASE}/#website"},
+        "publisher": {"@id": f"{SITE_BASE}/#organization"},
+        "author": {"@type": "Person", "name": "J Gonzales", "url": f"{SITE_BASE}/about/"},
+    }
+    as_of = str(record.get("as_of") or "").strip()
+    if as_of:
+        webpage["dateModified"] = as_of
+    if record.get("legistar_url"):
+        webpage["isBasedOn"] = str(record["legistar_url"])
     return shell(
         depth=depth,
-        title=f"{heading} — The San Jose Source",
+        title=page_title,
         description=description,
-        canonical_path=f"/items/{file_number}/",
+        canonical_path=canonical_path,
         heading=heading,
         eyebrow="City Council record",
         meta=meta_line(record),
         body=body,
-        state=str(record.get("state") or ""),
+        state=state_str,
         head_extras=head_extras,
         wide=False,
+        og_title=og_title,
+        json_ld={"@context": "https://schema.org", "@graph": [webpage, breadcrumb_node(crumbs)]},
     )
 
 
@@ -460,7 +601,10 @@ def render_meeting(record: dict, items: dict[str, dict], *, depth: int, head_ext
         "          </table>\n"
         "        </div>"
     )
-    state = esc(record.get("state") or "")
+    root = prefix(depth)
+    state_raw = str(record.get("state") or "")
+    state = esc(state_raw)
+    item_count = len(rows_html)
     body = f"""{amended_html(record)}{update_html(record)}
         <section class="brief-block reveal" data-reveal aria-labelledby="meeting-links-title">
           <h2 id="meeting-links-title" class="brief-block__title">Official links</h2>
@@ -470,27 +614,56 @@ def render_meeting(record: dict, items: dict[str, dict], *, depth: int, head_ext
         <section class="brief-block reveal" data-reveal aria-labelledby="agenda-title">
           <h2 id="agenda-title" class="brief-block__title">Items on the agenda</h2>
           {table}
-        </section>
+        </section>{subscribe_cta_html(root)}
         {generated_line()}
         <div class="brief__cta reveal" data-reveal>
-          <a class="btn btn--outline" href="{prefix(depth)}meetings/">All meetings</a>
+          <a class="btn btn--outline" href="{root}meetings/">All meetings</a>
         </div>"""
-    description = (
-        f"Items on the San José City Council agenda for {meeting_label}, "
-        "with each file number, official title, section, and state."
+    count_label = f"{item_count} item" if item_count == 1 else f"{item_count} items"
+    page_title = f"San José City Council Agenda — {meeting_label} ({count_label}) — The San Jose Source"
+    og_title = f"San José City Council Agenda — {meeting_label} ({count_label})"
+    description = truncate_text(
+        f"All {count_label} on the San José City Council agenda for {meeting_label} ({state_raw}), "
+        "with file numbers, official titles, staff recommendations, and Legistar links.",
+        160,
     )
+    canonical_path = f"/meetings/{meeting}/"
+    canonical_url = f"{SITE_BASE}{canonical_path}"
+    crumbs = [
+        ("Home", f"{SITE_BASE}/"),
+        ("Council record", f"{SITE_BASE}/meetings/"),
+        (meeting_label, canonical_url),
+    ]
+    webpage: dict[str, object] = {
+        "@type": "CollectionPage",
+        "@id": f"{canonical_url}#webpage",
+        "url": canonical_url,
+        "name": og_title,
+        "description": description,
+        "inLanguage": "en-US",
+        "isPartOf": {"@id": f"{SITE_BASE}/#website"},
+        "publisher": {"@id": f"{SITE_BASE}/#organization"},
+        "author": {"@type": "Person", "name": "J Gonzales", "url": f"{SITE_BASE}/about/"},
+    }
+    as_of = str(record.get("as_of") or "").strip()
+    if as_of:
+        webpage["dateModified"] = as_of
+    if record.get("legistar_url"):
+        webpage["isBasedOn"] = str(record["legistar_url"])
     return shell(
         depth=depth,
-        title=f"{heading} — The San Jose Source",
+        title=page_title,
         description=description,
-        canonical_path=f"/meetings/{meeting}/",
+        canonical_path=canonical_path,
         heading=heading,
         eyebrow="City Council record",
         meta=meta_line(record),
         body=body,
-        state=str(record.get("state") or ""),
+        state=state_raw,
         head_extras=head_extras,
         wide=True,
+        og_title=og_title,
+        json_ld={"@context": "https://schema.org", "@graph": [webpage, breadcrumb_node(crumbs)]},
     )
 
 
@@ -509,7 +682,9 @@ def render_meeting_index(meetings: list[dict], *, head_extras: str) -> str:
         '          <h2 id="meetings-list-title" class="brief-block__title">Meetings</h2>\n'
         "          <ul>\n            "
         + "\n            ".join(items_html)
-        + "\n          </ul>\n        </section>\n        "
+        + "\n          </ul>\n        </section>"
+        + subscribe_cta_html("../")
+        + "\n        "
         + generated_line()
         + '\n        <div class="brief__cta reveal" data-reveal>\n'
         '          <a class="btn btn--outline" href="../items/">All files</a>\n'
@@ -521,10 +696,29 @@ def render_meeting_index(meetings: list[dict], *, head_extras: str) -> str:
     meta = "By J Gonzales · From the public Legistar record"
     if as_of:
         meta += f" · As of {as_of}"
+    count_label = f"{len(ordered)} meeting" if len(ordered) == 1 else f"{len(ordered)} meetings"
+    description = (
+        f"Index of {count_label} of the San José City Council from the public Legistar record, "
+        "with agenda file numbers, staff memo quotes, and official links."
+    )
+    crumbs = [
+        ("Home", f"{SITE_BASE}/"),
+        ("Council record", f"{SITE_BASE}/meetings/"),
+    ]
+    webpage = {
+        "@type": "CollectionPage",
+        "@id": f"{SITE_BASE}/meetings/#webpage",
+        "url": f"{SITE_BASE}/meetings/",
+        "name": "San José City Council meetings",
+        "description": description,
+        "inLanguage": "en-US",
+        "isPartOf": {"@id": f"{SITE_BASE}/#website"},
+        "publisher": {"@id": f"{SITE_BASE}/#organization"},
+    }
     return shell(
         depth=1,
         title="San José City Council meetings — The San Jose Source",
-        description="City Council meeting pages generated from the public Legistar record.",
+        description=description,
         canonical_path="/meetings/",
         heading="San José City Council meetings",
         eyebrow="City Council record",
@@ -533,6 +727,7 @@ def render_meeting_index(meetings: list[dict], *, head_extras: str) -> str:
         state="",
         head_extras=head_extras,
         wide=False,
+        json_ld={"@context": "https://schema.org", "@graph": [webpage, breadcrumb_node(crumbs)]},
     )
 
 
@@ -569,7 +764,9 @@ def render_item_index(items: list[dict], *, head_extras: str) -> str:
         '\n        <section class="brief-block reveal" data-reveal aria-labelledby="files-title">\n'
         '          <h2 id="files-title" class="brief-block__title">Files</h2>\n          '
         + table
-        + "\n        </section>\n        "
+        + "\n        </section>"
+        + subscribe_cta_html("../")
+        + "\n        "
         + generated_line()
         + '\n        <div class="brief__cta reveal" data-reveal>\n'
         '          <a class="btn btn--outline" href="../meetings/">All meetings</a>\n'
@@ -579,10 +776,30 @@ def render_item_index(items: list[dict], *, head_extras: str) -> str:
     meta = "By J Gonzales · From the public Legistar record"
     if as_of:
         meta += f" · As of {as_of}"
+    count_label = f"{len(ordered)} file" if len(ordered) == 1 else f"{len(ordered)} files"
+    description = (
+        f"Index of {count_label} from San José City Council agendas — official titles, "
+        "staff memo recommendations, fiscal impacts, and direct Legistar links."
+    )
+    crumbs = [
+        ("Home", f"{SITE_BASE}/"),
+        ("Council record", f"{SITE_BASE}/meetings/"),
+        ("All files", f"{SITE_BASE}/items/"),
+    ]
+    webpage = {
+        "@type": "CollectionPage",
+        "@id": f"{SITE_BASE}/items/#webpage",
+        "url": f"{SITE_BASE}/items/",
+        "name": "San José City Council files",
+        "description": description,
+        "inLanguage": "en-US",
+        "isPartOf": {"@id": f"{SITE_BASE}/#website"},
+        "publisher": {"@id": f"{SITE_BASE}/#organization"},
+    }
     return shell(
         depth=1,
         title="San José City Council files — The San Jose Source",
-        description="One page per San José City Council file number, from the public Legistar record.",
+        description=description,
         canonical_path="/items/",
         heading="San José City Council files",
         eyebrow="City Council record",
@@ -591,16 +808,22 @@ def render_item_index(items: list[dict], *, head_extras: str) -> str:
         state="",
         head_extras=head_extras,
         wide=True,
+        json_ld={"@context": "https://schema.org", "@graph": [webpage, breadcrumb_node(crumbs)]},
     )
 
 
-def render_all(root: Path, head_extras: str = "") -> int:
+def render_all(
+    root: Path,
+    head_extras: str = "",
+    brief_refs: dict[str, list[dict[str, str]]] | None = None,
+) -> int:
     meetings = load_dir(root / "content" / "meetings")
     items = load_dir(root / "content" / "items")
     if not meetings and not items:
         print("No record markdown in content/meetings or content/items.")
         return 0
     by_file = item_map(items)
+    refs_map = brief_refs or {}
     count = 0
     for record in meetings:
         meeting = str(record["date"])
@@ -614,7 +837,15 @@ def render_all(root: Path, head_extras: str = "") -> int:
     for record in items:
         file_number = str(record["file"])
         out = root / "items" / file_number / "index.html"
-        write_page(out, render_item(record, depth=2, head_extras=head_extras))
+        write_page(
+            out,
+            render_item(
+                record,
+                depth=2,
+                head_extras=head_extras,
+                brief_refs=refs_map.get(file_number),
+            ),
+        )
         print(f"Wrote {out.relative_to(root)}")
         count += 1
     if meetings:

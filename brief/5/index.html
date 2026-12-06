@@ -46,28 +46,56 @@
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "headline": "San José Council weighs City-run plan for $11.7M in federal rental assistance",
-      "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
-      "mainEntityOfPage": "https://thesanjosesource.com/brief/5/",
-      "image": [
-            "https://thesanjosesource.com/assets/og.jpg"
-      ],
-      "author": {
-            "@type": "Person",
-            "name": "J Gonzales",
-            "url": "https://thesanjosesource.com/about/"
-      },
-      "publisher": {
-            "@type": "Organization",
-            "name": "The San Jose Source",
-            "url": "https://thesanjosesource.com/",
-            "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://thesanjosesource.com/assets/logo.png"
+      "@graph": [
+            {
+                  "@type": "NewsArticle",
+                  "headline": "San José Council weighs City-run plan for $11.7M in federal rental assistance",
+                  "datePublished": "2026-11-23",
+                  "dateModified": "2026-11-27",
+                  "mainEntityOfPage": "https://thesanjosesource.com/brief/5/",
+                  "image": [
+                        "https://thesanjosesource.com/assets/og.jpg"
+                  ],
+                  "author": {
+                        "@type": "Person",
+                        "name": "J Gonzales",
+                        "url": "https://thesanjosesource.com/about/"
+                  },
+                  "publisher": {
+                        "@type": "NewsMediaOrganization",
+                        "@id": "https://thesanjosesource.com/#organization",
+                        "name": "The San Jose Source",
+                        "url": "https://thesanjosesource.com/",
+                        "logo": {
+                              "@type": "ImageObject",
+                              "url": "https://thesanjosesource.com/assets/logo.png"
+                        }
+                  }
+            },
+            {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Home",
+                              "item": "https://thesanjosesource.com/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Briefs",
+                              "item": "https://thesanjosesource.com/#coverage"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 3,
+                              "name": "Brief #5",
+                              "item": "https://thesanjosesource.com/brief/5/"
+                        }
+                  ]
             }
-      }
+      ]
 }
     </script>
 </head>
@@ -78,6 +106,7 @@
         <a class="nav__brand" href="../../">The San Jose Source</a>
         <div class="nav__links">
           <a class="nav__link" href="../../#coverage">Briefs</a>
+          <a class="nav__link" href="../../meetings/">Council record</a>
           <a class="nav__link" href="../../tracker/">Promised vs. Actual</a>
           <a class="nav__link" href="../../about/">About</a>
           <a class="nav__link" href="../../#subscribe">Subscribe</a>
@@ -246,7 +275,19 @@
           ·
           <a href="https://x.com/SanJoseSource" target="_blank" rel="noopener noreferrer">@SanJoseSource</a>
           ·
-          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a> · <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href="https://www.facebook.com/TheSanJoseSource/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          ·
+          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+          ·
+          <a href="https://github.com/knightingale408/thesanjosesource" target="_blank" rel="noopener noreferrer">GitHub</a>
+          ·
+          <a href="/corrections/">Corrections</a>
+          ·
+          <a href="/feed.xml">RSS</a>
+          ·
+          <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          ·
+          <a href="https://sanjose.legistar.com/Calendar.aspx" target="_blank" rel="noopener noreferrer">Legistar</a>
         </p>
       </div>
     </footer>

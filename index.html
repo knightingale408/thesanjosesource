@@ -48,19 +48,48 @@
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
-      "@type": "NewsMediaOrganization",
-      "name": "The San Jose Source",
-      "url": "https://thesanjosesource.com/",
-      "logo": "https://thesanjosesource.com/assets/logo.png",
-      "founder": {
-        "@type": "Person",
-        "name": "J Gonzales"
-      },
-      "publishingPrinciples": "https://thesanjosesource.com/about/",
-      "correctionsPolicy": "https://thesanjosesource.com/corrections/",
-      "sameAs": [
-        "https://thesanjosesource.substack.com/",
-        "https://x.com/SanJoseSource"
+      "@graph": [
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://thesanjosesource.com/#organization",
+          "name": "The San Jose Source",
+          "alternateName": "The San Jose Source — San José City Council Record",
+          "description": "Free, nonpartisan, record-linked reporting by J Gonzales on San José City Council budgets, contracts, fees, and capital projects.",
+          "url": "https://thesanjosesource.com/",
+          "email": "mailto:thesanjosesource@gmail.com",
+          "areaServed": {
+            "@type": "City",
+            "name": "San José",
+            "sameAs": "https://en.wikipedia.org/wiki/San_Jose,_California"
+          },
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://thesanjosesource.com/assets/logo.png"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "J Gonzales",
+            "url": "https://thesanjosesource.com/about/"
+          },
+          "publishingPrinciples": "https://thesanjosesource.com/about/",
+          "correctionsPolicy": "https://thesanjosesource.com/corrections/",
+          "sameAs": [
+            "https://thesanjosesource.substack.com/",
+            "https://x.com/SanJoseSource",
+            "https://www.facebook.com/TheSanJoseSource/",
+            "https://github.com/knightingale408/thesanjosesource"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://thesanjosesource.com/#website",
+          "url": "https://thesanjosesource.com/",
+          "name": "The San Jose Source",
+          "inLanguage": "en-US",
+          "publisher": {
+            "@id": "https://thesanjosesource.com/#organization"
+          }
+        }
       ]
     }
     </script>
@@ -97,6 +126,7 @@
         <a class="nav__brand" href="#top">The San Jose Source</a>
         <div class="nav__links">
           <a class="nav__link" href="#coverage">Briefs</a>
+          <a class="nav__link" href="./meetings/">Council record</a>
           <a class="nav__link" href="./tracker/">Promised vs. Actual</a>
           <a class="nav__link" href="about/">About</a>
           <a class="nav__link" href="#subscribe">Subscribe</a>
@@ -113,14 +143,21 @@
             money decisions, with every claim linked to the official record.
           </p>
           <div class="hero__cta reveal" data-reveal>
+            <a class="btn btn--gold" href="/tracker/">Promised vs. Actual: what the City promised</a>
             <a class="btn btn--ghost" href="#subscribe">Subscribe free</a>
           </div>
+          <!-- Pinned Dec. 1, 2026 (Jay). Remove after the Dec. 7 deadline passes. -->
+          <p class="hero__lede reveal" data-reveal style="margin-top:1.25rem">
+            Dec. 8 Council items: email comments to city.clerk@sanjoseca.gov by
+            <strong>5 p.m. Monday, Dec. 7</strong>
+            (<a href="https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf">agenda</a>, p. 4).
+          </p>
         </div>
         <!-- build:hero-latest-start -->
         <article class="hero__latest reveal" data-reveal aria-labelledby="hero-latest-title">
           <p class="hero__latest-label">Latest · Before the Dec. 8 vote · Nov 30, 2026</p>
           <h2 id="hero-latest-title" class="hero__latest-title">
-            <a href="/brief/6/">San José Council weighs extending airport ad deal with Clear Channel to 2042</a>
+            <a href="/brief/6/">Council weighs Clear Channel airport ad deal to 2042</a>
           </h2>
           <p class="hero__latest-blurb">The airport&#x27;s advertising deal would run to 2042 with a higher guarantee; plus the data center rules and this year&#x27;s audit, all on Dec. 8.</p>
           <a class="btn btn--gold" href="/brief/6/">Read the brief</a>
@@ -230,7 +267,7 @@
               <a class="brief-card__hit" href="/update/2026-11-17/" aria-label="Read: Nov. 17 City Council files with a contract or a dollar amount in the record"><article class="brief-card reveal" data-reveal>
               <p class="brief-card__label">Update · Nov. 17 · Nov 26, 2026</p>
               <h3 id="brief-card-2026-11-17-title" class="brief-card__title">Nov. 17 City Council files with a contract or a dollar amount in the record</h3>
-              <p class="brief-card__blurb">20 items are still outcome not posted, as of November 25, 2026, 9:21 p.m. Pacific.</p>
+              <p class="brief-card__blurb">0 items are still outcome not posted, as of December 1, 2026, 5:30 a.m. Pacific.</p>
               <span class="brief-card__more" aria-hidden="true">Read the update</span>
             </article></a>
             </li>
@@ -259,17 +296,17 @@
             </article></a>
             </li>
             <li>
-              <a class="brief-card__hit" href="/brief/2/" aria-label="Read: San José’s fire stations and police training center: target dates, budgets and opening plans"><article class="brief-card reveal" data-reveal>
+              <a class="brief-card__hit" href="/brief/2/" aria-label="Read: San José fire stations and police training center"><article class="brief-card reveal" data-reveal>
               <p class="brief-card__label">Promised vs. Actual · Oct 15, 2026</p>
-              <h3 id="brief-card-2-title" class="brief-card__title">San José’s fire stations and police training center: target dates, budgets and opening plans</h3>
+              <h3 id="brief-card-2-title" class="brief-card__title">San José fire stations and police training center</h3>
               <p class="brief-card__blurb">What the City first planned for three Measure T fire stations and the police training center, and where each stands today.</p>
               <span class="brief-card__more" aria-hidden="true">Read the brief</span>
             </article></a>
             </li>
             <li>
-              <a class="brief-card__hit" href="/brief/1/" aria-label="Read: Council approves up to $6.9M fee waiver and $5.7M housing loan; police recruiting overtime runs $631,986 over budget"><article class="brief-card reveal" data-reveal>
+              <a class="brief-card__hit" href="/brief/1/" aria-label="Read: Council approves $6.9M fee waiver and $5.7M housing loan"><article class="brief-card reveal" data-reveal>
               <p class="brief-card__label">Decided Sept. 15–Oct. 6 · Oct 12, 2026 (corrected Oct 14)</p>
-              <h3 id="brief-card-1-title" class="brief-card__title">Council approves up to $6.9M fee waiver and $5.7M housing loan; police recruiting overtime runs $631,986 over budget</h3>
+              <h3 id="brief-card-1-title" class="brief-card__title">Council approves $6.9M fee waiver and $5.7M housing loan</h3>
               <p class="brief-card__blurb">What the Council decided from Sept. 15 to Oct. 6, and why the Police Department’s recruiting overtime ran over budget.</p>
               <span class="brief-card__more" aria-hidden="true">Read the brief</span>
             </article></a>
@@ -370,11 +407,29 @@
           >
           ·
           <a
+            href="https://www.facebook.com/TheSanJoseSource/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Facebook</a
+          >
+          ·
+          <a
             href="https://thesanjosesource.substack.com"
             target="_blank"
             rel="noopener noreferrer"
             >Substack</a
           >
+          ·
+          <a
+            href="https://github.com/knightingale408/thesanjosesource"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          ·
+          <a href="/corrections/">Corrections</a>
+          ·
+          <a href="/feed.xml">RSS</a>
           ·
           <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
           ·

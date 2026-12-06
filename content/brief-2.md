@@ -1,5 +1,5 @@
 ---
-title: San José’s fire stations and police training center: target dates, budgets and opening plans
+title: San José fire stations and police training center
 description: What the City first planned for four Measure T public-safety buildings (Fire Stations 8, 32 and 36 and the Police Training and Academy Facility) and where each stands today, in the City's own words. www.TheSanJoseSource.com
 date: 2026-10-15
 series: Promised vs. Actual
@@ -7,10 +7,11 @@ homepage_blurb: What the City first planned for three Measure T fire stations an
 coverage_label: Promised vs. Actual · Oct 15, 2026
 eyebrow: Promised vs. Actual
 body_format: html
-og_title: San José’s fire stations and police training center: target dates, budgets and opening plans
+og_title: San José fire stations and police training center
 og_description: What the City first planned for four Measure T public-safety buildings (Fire Stations 8, 32 and 36 and the Police Training and Academy Facility) and where each stands today, in the City's own words. www.TheSanJoseSource.com
-page_title: San José’s fire stations and police training center: target dates, budgets and opening plans — The San Jose Source
-meta_line: By J Gonzales · Oct. 15, 2026 · Updated Dec. 1, 2026
+page_title: San José fire stations and police training center — The San Jose Source
+meta_line: By J Gonzales · Oct. 15, 2026 · Updated Dec. 3, 2026
+date_modified: 2026-12-03
 ---
 
 <section class="brief-block reveal" data-reveal>
@@ -110,5 +111,6 @@ meta_line: By J Gonzales · Oct. 15, 2026 · Updated Dec. 1, 2026
 <p><em>Spot an error? Email <a href="mailto:thesanjosesource@gmail.com">thesanjosesource@gmail.com</a>. We’ll fix it and note the correction at the top of this page.</em></p>
 <p><em><strong>Update, October 17, 2026:</strong> changed the headline (previously “Planned vs. Actual: four public-safety buildings”), added a line explaining the Promised vs. Actual series, and replaced “Reply or leave a comment” with our email address. No facts, figures or sources changed. Also fixed three links to the City Manager’s Annual Report (file 26-1076) that pointed to the wrong Legistar record.</em></p>
 <p><em><strong>Update, October 18, 2026:</strong> the October 17 link change above was a mistake. The original Annual Report links were correct, and the replacements did not open. All three links again go to the City’s page for file 26-1076. No facts, figures or wording changed.</em></p>
+<p><em><strong>Update, December 3, 2026:</strong> the headline was “San José’s fire stations and police training center: target dates, budgets and opening plans.” It is now “San José fire stations and police training center.” No facts, figures or sources changed.</em></p>
 <p><em><strong>Update, December 1, 2026:</strong> Fire Station 36’s added-site-work line said “Council has not acted on it yet. It is part of the City Manager's Annual Report, item 3.3 (file 26-1076) on the Oct 20 Council agenda.” On Oct. 20 the Council accepted that report and adopted Ordinance No. 31356 and Resolution No. RES2026-321 to implement its recommended budget adjustments, 10-0-1 (Absent: Campos). Source: <a href="https://sanjose.legistar.com/View.ashx?M=M&amp;ID=1423865&amp;GUID=E046C3EF-7D81-4358-BA57-E63014B8067C&amp;G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF" target="_blank" rel="noopener noreferrer">Oct. 20 minutes, item 3.3, p. 6</a>. The $1.0 million figure remains the report’s recommendation, not a separate total we calculated.</em></p>
         </section>

@@ -295,6 +295,16 @@ a:hover {
   max-width: 36ch;
 }
 
+.hero__lede a {
+  color: #f0c45a;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.hero__lede a:hover {
+  color: #ffd978;
+}
+
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
@@ -766,6 +776,14 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  flex: 1 1 20rem;
+  max-width: 28rem;
+}
+
+.tracker-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .tracker-search__label {
@@ -913,6 +931,17 @@ a:hover {
 
 .brief-block--take .brief-block__title {
   color: var(--ink);
+}
+
+.brief-block--subscribe-cta {
+  border-top: 3px solid var(--bay);
+  background: rgba(15, 76, 92, 0.06);
+  padding: 1.25rem 1.2rem 1.35rem;
+  border-radius: var(--radius-card);
+}
+
+.brief-block--subscribe-cta .brief__cta {
+  margin-top: 1rem;
 }
 
 /* Top-of-brief callouts (untitled lead paragraphs): corrections and How to weigh in */
@@ -1138,7 +1167,15 @@ a:hover {
   }
 }
 
-/* Phone: brand on one row, the four links spread across one row below it.
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phone: brand on one row, the menu links on the row below.
    Each link is a full-height tap target (44px+). */
 @media (max-width: 520px) {
   .nav {
@@ -1155,7 +1192,7 @@ a:hover {
   }
   .nav__links {
     justify-content: space-between;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
   .nav__link {

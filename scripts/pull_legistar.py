@@ -15,7 +15,9 @@ page plus any affected item pages gain an "Agenda amended <date>" line.
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -46,9 +48,18 @@ USER_AGENT = "TheSanJoseSource/1.0 (+https://thesanjosesource.com)"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 ROOT = Path(__file__).resolve().parent.parent
 
-GUID_URL_RE = __import__("re").compile(
+GUID_URL_RE = re.compile(
     r"^https://sanjose\.legistar\.com/LegislationDetail\.aspx\?ID=\d+&GUID=[0-9A-Fa-f-]{36}$"
 )
+VIEW_FILE_LINK_RE = re.compile(
+    r'<a[^>]+href="(View\.ashx\?M=F&(?:amp;)?ID=\d+&(?:amp;)?GUID=[0-9A-Fa-f-]{36})"[^>]*>(.*?)</a>',
+    re.IGNORECASE | re.DOTALL,
+)
+VIEW_FILE_URL_RE = re.compile(
+    r"^https://sanjose\.legistar\.com/View\.ashx\?M=F&ID=\d+&GUID=[0-9A-Fa-f-]{36}$",
+    re.IGNORECASE,
+)
+HTML_TAG_RE = re.compile(r"<[^>]+>")
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -170,8 +181,61 @@ def event_date(event: dict) -> date:
         raise SystemExit(f"Event {event.get('EventId')} has no EventDate") from exc
 
 
-def public_attachments(rows: list) -> list[dict[str, str]]:
-    """Name and hyperlink, in the City's sort order. No file bytes."""
+def parse_website_attachments(html_text: str) -> list[dict[str, str]]:
+    """Extract website View.ashx?M=F&ID=...&GUID=... attachment links from a LegislationDetail page."""
+    found: list[dict[str, str]] = []
+    for raw_href, raw_label in VIEW_FILE_LINK_RE.findall(html_text):
+        href = html_lib.unescape(raw_href).strip()
+        full = urllib.parse.urljoin(SITE_BASE + "/", href)
+        if not VIEW_FILE_URL_RE.match(full):
+            continue
+        label = clean_text(html_lib.unescape(HTML_TAG_RE.sub("", raw_label))) or "Attachment"
+        found.append({"name": label, "url": full})
+    return found
+
+
+def fetch_website_attachments(
+    legistar_url: str,
+    cache: dict[str, list[dict[str, str]]],
+) -> list[dict[str, str]]:
+    """Fetch website attachment View.ashx links from a LegislationDetail page."""
+    if not legistar_url:
+        return []
+    if legistar_url in cache:
+        return cache[legistar_url]
+    req = urllib.request.Request(
+        legistar_url,
+        headers={"User-Agent": USER_AGENT},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+    except (urllib.error.HTTPError, urllib.error.URLError) as exc:
+        raise SystemExit(
+            f"Website attachment lookup failed for {legistar_url}: {exc}"
+        ) from exc
+    links = parse_website_attachments(body)
+    cache[legistar_url] = links
+    return links
+
+
+def public_attachments(
+    rows: list,
+    website_attachments: list[dict[str, str]] | None = None,
+) -> list[dict[str, str]]:
+    """Name and hyperlink, in the City's sort order. No file bytes.
+
+    When website_attachments from the item's LegislationDetail page are supplied,
+    Granicus CDN attachment URLs (legistar.granicus.com/sanjose/attachments/...)
+    are replaced with the matching stable website View.ashx?M=F&ID=...&GUID=... URL.
+    """
+    web_queues: dict[str, list[str]] = {}
+    for item in website_attachments or []:
+        key = clean_text(item.get("name")).lower()
+        url = clean_text(item.get("url"))
+        if key and url:
+            web_queues.setdefault(key, []).append(url)
+
     usable = []
     for row in rows:
         if not isinstance(row, dict):
@@ -180,6 +244,10 @@ def public_attachments(rows: list) -> list[dict[str, str]]:
         if not url:
             continue
         name = clean_text(row.get("MatterAttachmentName")) or "Attachment"
+        if "legistar.granicus.com/sanjose/attachments/" in url.lower():
+            candidates = web_queues.get(name.lower())
+            if candidates:
+                url = candidates.pop(0)
         sort = row.get("MatterAttachmentSort")
         try:
             sort_key = int(sort)
@@ -485,6 +553,7 @@ def pull_event(event: dict, *, as_of_stamp: str, link_cache: dict[int, str]) -> 
     item_states: dict[str, str] = {}
     any_recorded = False
     prepared: list[tuple[dict, str, list[dict[str, str]], str]] = []
+    website_attachment_cache: dict[str, list[dict[str, str]]] = {}
     for item in kept:
         matter_id = int(item["EventItemMatterId"])
         event_item_id = int(item["EventItemId"])
@@ -503,7 +572,13 @@ def pull_event(event: dict, *, as_of_stamp: str, link_cache: dict[int, str]) -> 
             any_recorded = True
         item_states[file_number] = state
         legistar_url = resolve_legislation_url(matter_id, link_cache)
-        attachments = public_attachments(matter_payloads[matter_id]["attachments"])
+        raw_attachments = matter_payloads[matter_id]["attachments"]
+        website_attachments = (
+            fetch_website_attachments(legistar_url, website_attachment_cache)
+            if raw_attachments
+            else []
+        )
+        attachments = public_attachments(raw_attachments, website_attachments)
         if file_number in affected:
             item_amended = amended_date
         else:

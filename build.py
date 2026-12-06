@@ -540,23 +540,23 @@ def attr_escape(value: str) -> str:
 
 
 def json_ld(brief: Brief) -> str:
-    data: dict[str, object] = {
-        "@context": "https://schema.org",
+    article: dict[str, object] = {
         "@type": "NewsArticle",
         "headline": brief.title,
         "datePublished": brief.date.strftime("%Y-%m-%d"),
     }
     if brief.date_modified:
-        data["dateModified"] = brief.date_modified.strftime("%Y-%m-%d")
-    data["mainEntityOfPage"] = brief.canonical_url
-    data["image"] = [f"{SITE_BASE}/assets/og.jpg"]
-    data["author"] = {
+        article["dateModified"] = brief.date_modified.strftime("%Y-%m-%d")
+    article["mainEntityOfPage"] = brief.canonical_url
+    article["image"] = [f"{SITE_BASE}/assets/og.jpg"]
+    article["author"] = {
         "@type": "Person",
         "name": brief.author,
         "url": f"{SITE_BASE}/about/",
     }
-    data["publisher"] = {
-        "@type": "Organization",
+    article["publisher"] = {
+        "@type": "NewsMediaOrganization",
+        "@id": f"{SITE_BASE}/#organization",
         "name": "The San Jose Source",
         "url": f"{SITE_BASE}/",
         "logo": {
@@ -564,7 +564,24 @@ def json_ld(brief: Brief) -> str:
             "url": f"{SITE_BASE}/assets/logo.png",
         },
     }
-    return json.dumps(data, indent=6, ensure_ascii=False)
+    crumb_label = (
+        f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
+        if brief.kind == "update"
+        else f"Brief #{brief.number}"
+    )
+    breadcrumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Briefs", "item": f"{SITE_BASE}/#coverage"},
+            {"@type": "ListItem", "position": 3, "name": crumb_label, "item": brief.canonical_url},
+        ],
+    }
+    return json.dumps(
+        {"@context": "https://schema.org", "@graph": [article, breadcrumbs]},
+        indent=6,
+        ensure_ascii=False,
+    )
 
 
 def sort_briefs_newest_first(briefs: list[Brief]) -> list[Brief]:
@@ -681,6 +698,7 @@ def render_brief_page(brief: Brief) -> str:
         <a class="nav__brand" href="../../">The San Jose Source</a>
         <div class="nav__links">
           <a class="nav__link" href="../../#coverage">Briefs</a>
+          <a class="nav__link" href="../../meetings/">Council record</a>
           <a class="nav__link" href="../../tracker/">Promised vs. Actual</a>
           <a class="nav__link" href="../../about/">About</a>
           <a class="nav__link" href="../../#subscribe">Subscribe</a>
@@ -716,7 +734,19 @@ def render_brief_page(brief: Brief) -> str:
           ·
           <a href="https://x.com/SanJoseSource" target="_blank" rel="noopener noreferrer">@SanJoseSource</a>
           ·
-          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a> · <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href="https://www.facebook.com/TheSanJoseSource/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          ·
+          <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+          ·
+          <a href="https://github.com/knightingale408/thesanjosesource" target="_blank" rel="noopener noreferrer">GitHub</a>
+          ·
+          <a href="/corrections/">Corrections</a>
+          ·
+          <a href="/feed.xml">RSS</a>
+          ·
+          <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          ·
+          <a href="https://sanjose.legistar.com/Calendar.aspx" target="_blank" rel="noopener noreferrer">Legistar</a>
         </p>
       </div>
     </footer>
@@ -724,6 +754,11 @@ def render_brief_page(brief: Brief) -> str:
   </body>
 </html>
 """
+
+
+def _write_lf(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
 
 
 def write_brief_pages(briefs: Iterable[Brief]) -> None:
@@ -734,7 +769,7 @@ def write_brief_pages(briefs: Iterable[Brief]) -> None:
             out_dir = ROOT / "brief" / str(brief.number)
         out_dir.mkdir(parents=True, exist_ok=True)
         out_path = out_dir / "index.html"
-        out_path.write_text(render_brief_page(brief), encoding="utf-8", newline="\n")
+        _write_lf(out_path, render_brief_page(brief))
         print(f"Wrote {out_path.relative_to(ROOT)}")
 
 
@@ -830,7 +865,7 @@ def update_marked_region(path: Path, start: str, end: str, replacement: str) -> 
     text = path.read_text(encoding="utf-8")
     if start not in text or end not in text:
         return False
-    path.write_text(replace_between(text, start, end, replacement), encoding="utf-8", newline="\n")
+    _write_lf(path, replace_between(text, start, end, replacement))
     return True
 
 
@@ -869,7 +904,7 @@ def update_index(briefs: list[Brief]) -> None:
         # Homepage already has the section title; embed only.
         embed = "\n" + render_substack_embed(heading=False)
         text = replace_between(text, MARKER_SUBSTACK_START, MARKER_SUBSTACK_END, embed)
-    index_path.write_text(text, encoding="utf-8", newline="\n")
+    _write_lf(index_path, text)
     print(f"Updated {index_path.relative_to(ROOT)}")
 
 
@@ -895,7 +930,7 @@ def update_404_latest(briefs: list[Brief]) -> None:
         print(f"Skip 404 latest link (no markers): {path.relative_to(ROOT)}")
         return
     text = replace_between(text, MARKER_404_LATEST_START, MARKER_404_LATEST_END, replacement)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    _write_lf(path, text)
     print(f"Updated {path.relative_to(ROOT)} latest → {href}")
 
 
@@ -967,13 +1002,93 @@ def brief_lastmods(briefs: Iterable[Brief]) -> dict[str, str]:
     """Sitemap lastmod for each brief URL, from that brief's own date.
 
     Uses date_modified when the brief was updated, otherwise date.
-    Never the clock time of this build. Other pages are not briefs, so
-    they are listed without a lastmod.
+    Never the clock time of this build.
     """
     return {
         b.canonical_url: (b.date_modified or b.date).strftime("%Y-%m-%d")
         for b in briefs
     }
+
+
+def record_lastmods() -> dict[str, str]:
+    """Deterministic YYYY-MM-DD sitemap lastmod for meetings/ and items/ pages."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import record_lib  # noqa: E402
+
+    out: dict[str, str] = {}
+    meeting_dates: list[str] = []
+    item_dates: list[str] = []
+    for folder, prefix_url, bucket in (
+        (ROOT / "content" / "meetings", f"{SITE_BASE}/meetings", meeting_dates),
+        (ROOT / "content" / "items", f"{SITE_BASE}/items", item_dates),
+    ):
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.glob("*.md")):
+            try:
+                rec = record_lib.load_record(path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            raw_mod = str(rec.get("update") or rec.get("as_of") or "").strip()[:10]
+            if len(raw_mod) == 10 and raw_mod[4] == "-" and raw_mod[7] == "-":
+                slug = str(rec.get("date") or rec.get("file") or path.stem)
+                out[f"{prefix_url}/{slug}/"] = raw_mod
+                bucket.append(raw_mod)
+    if meeting_dates:
+        out[f"{SITE_BASE}/meetings/"] = max(meeting_dates)
+    if item_dates:
+        out[f"{SITE_BASE}/items/"] = max(item_dates)
+    return out
+
+
+FILE_NUMBER_RE = re.compile(r"\b\d{2}-\d{3,4}\b")
+
+
+def brief_file_refs(briefs: Iterable[Brief]) -> dict[str, list[dict[str, str]]]:
+    """Map City Council file numbers to the briefs/updates that cover them."""
+    refs: dict[str, list[dict[str, str]]] = {}
+    seen: set[tuple[str, str]] = set()
+    by_number: dict[int, Brief] = {}
+
+    def add_ref(file_no: str, brief: Brief) -> None:
+        href = brief.public_path().lstrip("/")
+        key = (file_no, href)
+        if key in seen:
+            return
+        seen.add(key)
+        label = (
+            f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
+            if brief.kind == "update"
+            else f"Brief #{brief.number}"
+        )
+        refs.setdefault(file_no, []).append(
+            {"label": label, "href": href, "timing": brief.eyebrow}
+        )
+
+    ordered = sort_briefs_newest_first(list(briefs))
+    for brief in ordered:
+        if brief.kind != "update":
+            by_number[brief.number] = brief
+        for file_no in FILE_NUMBER_RE.findall(brief.body_md):
+            add_ref(file_no, brief)
+
+    decisions_csv = ROOT / "data" / "decisions.csv"
+    if decisions_csv.is_file():
+        import csv
+
+        with decisions_csv.open(encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                try:
+                    num = int(str(row.get("brief") or "").strip())
+                except ValueError:
+                    continue
+                brief = by_number.get(num)
+                if not brief:
+                    continue
+                for file_no in FILE_NUMBER_RE.findall(str(row.get("file_numbers") or "")):
+                    add_ref(file_no, brief)
+
+    return refs
 
 
 def write_sitemap(brief_urls: list[str], lastmods: dict[str, str] | None = None) -> None:
@@ -1051,11 +1166,11 @@ def write_feed(briefs: list[Brief]) -> None:
         print(f"Feed unchanged {out.relative_to(ROOT)}")
         return
     now = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-    out.write_text(render_feed(briefs, now), encoding="utf-8", newline="\n")
+    _write_lf(out, render_feed(briefs, now))
     print(f"Wrote {out.relative_to(ROOT)}")
 
 
-def render_record_pages() -> None:
+def render_record_pages(briefs: Iterable[Brief] = ()) -> None:
     """Write meetings/ and items/ from content/meetings and content/items.
 
     Sitemap discovery runs after this, so the new index.html files are included.
@@ -1066,10 +1181,28 @@ def render_record_pages() -> None:
         raise RuntimeError(f"Cannot load record renderer from {script}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.render_all(ROOT, head_extras=render_head_extras())
+    module.render_all(
+        ROOT,
+        head_extras=render_head_extras(),
+        brief_refs=brief_file_refs(briefs),
+    )
 
 
 def main() -> int:
+    # A brief that states a dollar must have a row in data/decisions.csv
+    # (scripts/check_brief_dollars.py). The build refuses otherwise.
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_brief_dollars  # noqa: E402
+
+    ledger_errors, ledger_warnings = check_brief_dollars.check(ROOT)
+    for w in ledger_warnings:
+        print(f"WARNING: {w}")
+    if ledger_errors:
+        for e in ledger_errors:
+            print(f"Error: {e}", file=sys.stderr)
+        print("Build refused: add or accept the rows in data/decisions.csv.", file=sys.stderr)
+        return 1
+
     try:
         briefs = discover_briefs()
     except ValueError as exc:
@@ -1090,8 +1223,9 @@ def main() -> int:
     update_404_latest(briefs)
     update_shared_head_extras()
     write_feed(briefs)
-    render_record_pages()
-    write_sitemap(discover_brief_urls_on_disk(), brief_lastmods(briefs))
+    render_record_pages(briefs)
+    lastmods = {**record_lastmods(), **brief_lastmods(briefs)}
+    write_sitemap(discover_brief_urls_on_disk(), lastmods)
     token = cf_analytics_token()
     print(
         f"Built {sum(1 for b in briefs if b.kind != 'update')} brief(s) "
