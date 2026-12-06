@@ -70,6 +70,16 @@ python3 build.py
 
 An item is in the running if the title, section, or recommendation matches ordinance, fee, rate, tax, budget, contract, housing entitlement, or utility, or if the recommendation or fiscal quote contains a dollar amount. The slate is the top eight. The first line of the Update is how many items are still outcome not posted, and the as-of time.
 
+## Minutes re-run (`update_minutes.py`, Step 7)
+
+After a meeting, check whether the City Clerk has posted minutes (`View.ashx?M=M&ID=...&GUID=...`) on the meeting page and update the same `/meetings/<date>/` and `/items/<file>/` files in place. If no minutes are posted yet, it leaves every state unchanged.
+
+```bash
+python3 scripts/update_minutes.py --meeting 2026-12-01           # dry-run check
+python3 scripts/update_minutes.py --meeting 2026-12-01 --apply   # write updates in place
+python3 build.py && python3 scripts/lint_record_pages.py
+```
+
 ## Lint
 
 ```bash
