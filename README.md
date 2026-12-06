@@ -11,6 +11,7 @@ A free, nonpartisan weekly brief on San José City Council money decisions: budg
 - **Website (master copy):** https://thesanjosesource.com
 - **Substack (mirror and email list):** https://thesanjosesource.substack.com
 - **X:** [@SanJoseSource](https://x.com/SanJoseSource)
+- **Facebook:** [The San Jose Source](https://www.facebook.com/TheSanJoseSource/)
 - **Contact and corrections:** thesanjosesource@gmail.com
 - **Byline:** J Gonzales
 
