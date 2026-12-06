@@ -42,10 +42,6 @@ The Housing Department proposes adding $2,000,000 to its agreement with Kitchell
 
 The money would move out of the Measure E reserve for extremely low-income households, in the Real Property Transfer Tax Fund, into a Housing Department appropriation for the same group (pp. 1, 3). The memo cites an "expanded scope of work across multiple concurrent efforts" and does not name the housing sites (p. 2).
 
-## J Gonzales's take
-
-[JAY TO WRITE: optional take, 60–100 words. Remove this section if no take.]
-
 ## What happens next
 
 - Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items (see our [Nov. 30 brief](https://thesanjosesource.com/brief/6/)).
