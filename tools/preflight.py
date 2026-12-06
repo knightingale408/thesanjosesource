@@ -9,7 +9,7 @@ Run this before changing anything in this repo, and again before opening a PR:
 It stops (exit 1) when:
   1. The repo is not knightingale408/thesanjosesource (for example fiscal-os,
      "OLDSSJFISCLOSREPO", or the archived san-jose-sourcearchive).
-  2. You are on main. Work on a branch; open a PR; never merge.
+  2. You are on main. Work on a branch; open a PR (Claude merges per AGENTS.md "Merging").
   3. You are touching a brief that is queued to publish: a content/brief-N.md file
      changed by another open pull request, or by the commit that a "Publish site"
      run is waiting to publish.
@@ -114,7 +114,7 @@ def main():
     else:
         branch = git("rev-parse", "--abbrev-ref", "HEAD")
         if branch in ("main", "master"):
-            problems.append("You are on main. Create a branch, then open a PR. Agents never push to main or merge.")
+            problems.append("You are on main. Create a branch, then open a PR. Agents never push to main.")
 
     # Files this work touches
     if a.files is not None and a.files:
@@ -148,7 +148,7 @@ def main():
         print("Pre-flight FAILED. Do not continue. Log it in the WORK LOG and tell Jay.")
         return 1
     print("  OK: right repo, not on main, no queued brief touched.")
-    print("  Reminder: PRs only. No agent merges or approves a deployment; Jay does.")
+    print("  Reminder: PRs only. Claude merges per AGENTS.md 'Merging'; no agent approves a deployment; Jay does.")
     return 0
 
 

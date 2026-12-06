@@ -13,7 +13,7 @@ python3 tools/preflight.py
 If you can't run commands, check the same three things by hand:
 
 1. **Right repo.** The repo is `knightingale408/thesanjosesource`. Never `knightingale408/fiscal-os` (the old repo; Jay calls it "OLDSSJFISCLOSREPO") and never `san-jose-sourcearchive`. In Cursor Cloud Agents, pick the `knightingale408/thesanjosesource` environment by name; the old environment called "THESANJOSESOURCE" points to fiscal-os.
-2. **PRs only, no merges.** Work on a branch and open a pull request. No agent merges a PR, approves a deployment, or publishes anything Jay has not approved. Jay reviews every PR and does the merging.
+2. **PRs only.** Work on a branch and open a pull request. Only Claude merges, under "Merging" below; no other agent merges. No agent approves a deployment or publishes anything Jay has not approved.
 3. **No work on a brief that's queued to publish.** Don't change a `content/brief-N.md` that another open PR changes, or that a waiting Publish site run is about to publish. Tell Jay instead.
 
 If any check fails, stop, log it in the WORK LOG ("STOPPED: pre-flight"), and tell Jay. The **Agent pre-flight** workflow runs the same check on every PR.
@@ -34,15 +34,17 @@ Full spec, in Jay's words: `docs/RECORD-SITE.md`. How to run a pull: `scripts/RE
 
 The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on San José City Council money decisions. Substack and X mirror the website. The owner and only approver is **Jay** (byline **J Gonzales**; use no other name for him anywhere).
 
-## Trial week: Dec 4–10, 2026 (Jay, Dec 3, 2026)
+## Merging (Jay, Dec 6, 2026; replaces the Dec 4–10 trial)
 
-Jay's rule for this week: no manual steps for him except one. These override the "no agent merges" lines below until Thu Dec 10, 2026, 11:59 PM PT. After that the rules below apply again unless Jay extends the trial.
+Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval. This is standing; it does not expire.
 
-1. **Claude merges** its own routine PRs (the weekly brief, a correction, the Dec. 8 results ledger, the Dec. 14 recess Update) once all of these hold: the PR's required checks pass (Check build, Agent pre-flight, validate), `tools/preflight.py` passes, no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains, and the PR doesn't touch the domain, DNS, payments or secrets. Use a normal merge, never `--admin`.
-2. **Never merged by an agent:** #94 (waits for the domain move after Dec 12), #105 (draft; advice is not to merge), and any PR that carries an open decision for Jay.
-3. **Jay's one step: approving the Publish site `production` deployment.** It stays his yes for the website, Substack and X. Agents still never approve deployments.
-4. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
-5. Every merge gets a WORK LOG line: PR, checks passed, time.
+1. **Claude merges** any PR in this repo once all of these hold: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains; the PR is not a draft; and it carries no open decision for Jay. Use a normal merge, never `--admin`.
+2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example #94, which waits for the domain move after Dec 12), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
+3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
+4. **Jay's one step: approving the Publish site `production` deployment.** It stays his yes for the website, Substack, X and the Facebook Page. Agents never approve or cancel deployments.
+5. Other agents (Perplexity) never merge.
+6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
+7. Every merge gets a WORK LOG line: PR, checks passed, time.
 
 ## The approval gate (never work around it)
 
@@ -109,7 +111,7 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 ## Weekly operating model (adopted Nov 20, 2026; updated Nov 24, 2026)
 
 - **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here. Their open PRs stay for Jay to merge or close.
-- **Claude** runs the week (times below are the Nov 24 plan; the "Weekly schedule" section above replaces them once Jay retimes the tasks): Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes; **no merge**), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
+- **Claude** runs the week (times below are the Nov 24 plan; the "Weekly schedule" section above replaces them once Jay retimes the tasks): Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes, then merges under "Merging"), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
 - **Perplexity** is the independent reviewer (Saturdays since Dec 5, 2026; was Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes, and Jay reviews every PR.
 - **Grok (Alfred, Webby):** retired Nov 26, 2026. Its weekly leads routine is paused; Claude's Friday agenda pull covers research leads.
 
@@ -124,8 +126,8 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 | Sat 9:51 AM | Claude task | Second, independent fact-check of every claim against its source; fixes pushed to the PR |
 | Sun 10:04 AM | Claude task | Packet to Jay (moved from 3:34 PM): PR link, open items, take angles, and the week's post pack |
 | Sun by 6:00 PM | Jay (optional) | His take as a PR comment |
-| Sun 6:37 PM | Claude task | Prep: insert or remove the take, re-check the agenda for amendments, rebuild, checks; merge during the trial week, otherwise mark ready |
-| Sun 6:45 PM – Mon 9:15 AM | Jay | Merge (after the trial week); schedule the week's posts in Substack, X and Meta Business Suite |
+| Sun 6:37 PM | Claude task | Prep: insert or remove the take, re-check the agenda for amendments, rebuild, checks; merge (see "Merging") |
+| Sun 6:45 PM – Mon 9:15 AM | Jay | Schedule the week's posts in Substack, X and Meta Business Suite |
 | Mon 8:34 AM | Claude task | Pre-flight (moved from 5:34 AM): PR merged, Publish run waiting, agenda unchanged; tells Jay "ready to approve" with the run link |
 | **Mon 9:30 AM** | **Jay** | **Approve the Publish site run: brief goes live** (Jay's choice, Dec 5) |
 | Mon 9:45 AM | Claude task | Live check: page returns 200 and matches the repo. If not live, tells Jay to move the 10:00 email |
@@ -158,21 +160,21 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 ## Keep it simple (Jay, Nov 26, 2026)
 
 1. **One brief PR a week.** The only routine PR is the weekly brief. Every other change (fixes, features, tooling, rules) waits for **one batched maintenance PR on the first Sunday of each month**. Exception: a correction to a published brief (AGENTS.md corrections rules) can go anytime.
-2. **The feature freeze ended Dec 1, 2026 at 5:28 AM PT.** Jay still approves each merge, deploy, and publish.
+2. **The feature freeze ended Dec 1, 2026 at 5:28 AM PT.** Claude merges under "Merging" (Dec 6, 2026); Jay still approves each deploy and publish.
 3. **One place for Jay to read:** the Sunday packet email. Other Claude tasks write to the WORK LOG and email Jay only when they stop or need him.
 4. **One status file:** `claude/STATUS.md` in the claude.ai Project. The Drive WORK LOG is an automatic log Jay doesn't need to read; the Drive STATUS LOG is retired.
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
-- **No agent merges** (Jay, Nov 24, 2026). Jay merges every PR himself.
-- **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM, then he merges the brief PR. He approves the Publish site production deployment Monday at 9:30 AM (Jay, Dec 5, 2026; was Sunday). Since Dec 5, 2026 his steps are no longer limited to the Sunday hour; see "Weekly schedule" above. That approval is his yes for the website, Substack and X. No tool writes his take.
+- **Claude merges** (Jay, Dec 6, 2026; replaced "no agent merges" from Nov 24). See "Merging" above.
+- **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM. Claude merges the brief PR. He approves the Publish site production deployment Monday at 9:30 AM (Jay, Dec 5, 2026; was Sunday). Since Dec 5, 2026 his steps are no longer limited to the Sunday hour; see "Weekly schedule" above. That approval is his yes for the website, Substack and X. No tool writes his take.
 
 ## Operating rules (Jay, Nov 30, 2026)
 
 - Repo check first: knightingale408/thesanjosesource on main, every run.
-- PRs only. Agents never merge or publish unless Jay approves it in writing for that session; record that approval in the PR description.
+- PRs only. Claude merges under "Merging" (Jay, Dec 6, 2026); other agents never merge. No agent publishes without Jay's Publish site approval.
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
 - Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
-- The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each merge, deploy, and publish.
+- The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each deploy and publish.
 - Stacked PRs: state merge order in the PR description.
 - End every run with a handoff note: PRs opened, merge order, items held and why.
