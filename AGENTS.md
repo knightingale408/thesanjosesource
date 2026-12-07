@@ -121,21 +121,19 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 
 | When | Who | What |
 |---|---|---|
-| Thu 8:04 PM | Claude task | Agenda pull for next meeting (moved from Fri 7:52 AM; Fri 7:52 AM stays as the fallback when the agenda isn't posted yet) |
+| Thu 8:04 PM | Claude task | Agenda pull for next meeting (moved from Fri 7:52 AM). No Friday fallback since Dec 7: if the agenda wasn't posted Thursday, the Friday draft does the pull itself |
 | Fri 12:51 PM | Claude | Draft brief + fact-check file + draft PR (moved from Sat 8:51 AM) |
 | Sat 9:51 AM | Claude task | Second, independent fact-check of every claim against its source; fixes pushed to the PR |
 | Sun 10:04 AM | Claude task | Packet to Jay (moved from 3:34 PM): PR link, open items, take angles, and the week's post pack |
 | Sun by 6:00 PM | Jay (optional) | His take as a PR comment |
 | Sun 6:37 PM | Claude task | Prep: insert or remove the take, re-check the agenda for amendments, rebuild, checks; merge (see "Merging") |
 | Sun 6:45 PM – Mon 9:15 AM | Jay | Schedule the week's posts in Substack, X and Meta Business Suite |
-| Mon 8:34 AM | Claude task | Pre-flight (moved from 5:34 AM): PR merged, Publish run waiting, agenda unchanged; tells Jay "ready to approve" with the run link |
 | **Mon 9:30 AM** | **Jay** | **Approve the Publish site run: brief goes live** (Jay's choice, Dec 5) |
 | Mon 9:45 AM | Claude task | Live check: page returns 200 and matches the repo. If not live, tells Jay to move the 10:00 email |
 | Mon 10:00 AM | Substack (scheduled by Jay) | Brief email |
 | Mon 11:30 AM | X + Facebook (scheduled) | Deadline weeks: "Comments due 5 p.m. today" for this week's meeting, linking the brief that previewed it |
 | Mon 12:30 PM | Facebook (scheduled) | Brief lead |
 | Mon 2:15 PM | X + Substack Note (scheduled) | Brief lead |
-| Mon 3:04 PM | Claude task | Posting check: Substack feed shows the email; Gmail draft to Jay only if something is missing |
 | Tue 12:15 PM | X + Facebook (scheduled) | Meeting day: time, place, and the items the brief covered |
 | Wed 1:04 PM | Claude task | Results check (moved from 8:51 AM): reads the City's action record and fills the Wed post text, or "not posted as of …" |
 | Wed 3:00 PM | Jay (by hand) | Results post on X + Facebook, copied from the record; skip it if nothing is posted |
@@ -152,10 +150,11 @@ Rules every slot keeps:
 
 Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 1. Facebook: approving the Publish site `production` deployment is Jay's yes for the website, Substack, X **and the Facebook Page**, for that publish. Jay still posts and schedules on Facebook himself.
-2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry are retired. Jay schedules the posts; Claude's Mon 9:45 AM live check and Mon 3:04 PM posting check only report problems.
+2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry are retired. Jay schedules the posts; Claude's Mon 9:45 AM live check only reports problems.
 3. Perplexity's independent review moves from Tuesday to **Saturday**, before the brief is merged.
 4. "San José Asked" goes to the ideas inventory first; it is not a feature yet.
 5. Still Jay's alone: the project instructions in his project settings still say "Sun night merge" and the Sunday 6–7 PM window; only he can edit them.
+6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Five scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
