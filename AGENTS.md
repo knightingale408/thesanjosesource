@@ -137,6 +137,7 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 | Tue 12:15 PM | X + Facebook (scheduled) | Meeting day: time, place, and the items the brief covered |
 | Wed 1:04 PM | Claude task | Results check (moved from 8:51 AM): reads the City's action record and fills the Wed post text, or "not posted as of …" |
 | Wed 3:00 PM | Jay (by hand) | Results post on X + Facebook, copied from the record; skip it if nothing is posted |
+| Wed 4:47 PM | Claude task | Review: Substack mirror check, draft corrections PR if needed (Jay decides), weekly scorecard in the WORK LOG, one proposed change |
 | Thu 9:04 AM | Claude task | Results re-check if Wednesday found nothing |
 | Thu 12:30 PM | X + Facebook + Substack Note (scheduled) | Default: "comments due Mon 5 p.m." for next meeting (G2). If the results were posted only on Thursday, those go here instead. First Thursday of the month: Promised vs. Actual item |
 | Fri–Sun | none | No public posts |
@@ -154,7 +155,7 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 3. Perplexity's independent review moves from Tuesday to **Saturday**, before the brief is merged.
 4. "San José Asked" goes to the ideas inventory first; it is not a feature yet.
 5. Still Jay's alone: the project instructions in his project settings still say "Sun night merge" and the Sunday 6–7 PM window; only he can edit them.
-6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Five scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
+6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Six scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check, plus (Jay, Dec 7: "all back") Wed 4:47 PM review: mirror check, a draft corrections PR when the City record contradicts a published brief (Jay decides; never merged by Claude), the weekly scorecard in the WORK LOG, and one proposed change. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
