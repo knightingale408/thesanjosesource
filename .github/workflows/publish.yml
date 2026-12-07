@@ -1,8 +1,7 @@
-# Publishes thesanjosesource.com from this repo to Cloudflare Pages.
+# Publishes thesanjosesource.com from this repo.
 # Every push to main waits for Jay's approval (environment "production",
-# required reviewer: knightingale408). After approval it stages ALL site
-# files, deploys them to Cloudflare Pages via Wrangler, and checks that
-# every served file on the live site matches the repo byte for byte.
+# required reviewer: knightingale408). After approval it publishes ALL site
+# files to here.now and checks the live site matches the repo byte for byte.
 # After that publish succeeds, it runs the same Lychee check as link-check.yml
 # against the live pages. This file stops before building or uploading unless
 # github.sha is the current origin/main HEAD. A re-run of an older commit
@@ -14,11 +13,10 @@ on:
     branches: [main]
     # Workflow-only and repo-only files. A change to publish.yml itself still
     # triggers a run, so a change to publish behavior gets one validation
-    # republish. check_links.py and docs/** are excluded from the site upload.
+    # republish. check_links.py is excluded from the site upload.
     paths-ignore:
       - "README.md"
       - "AGENTS.md"
-      - "docs/**"
       - "tools/**"
       - "research/**"
       - "check_links.py"
@@ -75,20 +73,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
       - name: Build brief pages from content/
         env:
           # Optional. Empty until Jay adds the Cloudflare Web Analytics token
           # as a production environment secret named CF_ANALYTICS_TOKEN.
           CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
         run: python3 build.py
-      - name: Publish ALL files to Cloudflare Pages and verify live = repo
+      - name: Publish ALL files to here.now and verify live = repo
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
         run: python3 .github/scripts/publish.py
       - name: List published pages for the link check
         if: success()
@@ -110,9 +103,13 @@ jobs:
         if: success()
         uses: lycheeverse/lychee-action@v2
         with:
-          # Same checker, accept list, per-host throttle, retries and timeout as
-          # link-check.yml. Inputs are the live page URLs from the sitemap just
-          # published, so Lychee fetches those pages and checks the links on them.
+          # Same checker, accept list, per-host throttle, retries and timeout
+          # as link-check.yml. Concurrency is capped at 4 overall and 2 per
+          # host, with 500 ms between requests to one host: without the
+          # per-host cap, Legistar/Granicus refused the runner and run #93
+          # (Dec 6) failed on 676 Legistar links that are fine.
+          # Inputs are the live page URLs from the sitemap just published,
+          # so Lychee fetches those pages and checks the links on them.
           args: >-
             --no-progress
             --accept 200..=299,403,429
