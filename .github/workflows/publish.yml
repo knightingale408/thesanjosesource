@@ -1,7 +1,13 @@
 # Publishes thesanjosesource.com from this repo.
-# Every push to main waits for Jay's approval (environment "production",
-# required reviewer: knightingale408). After approval it publishes ALL site
-# files to here.now and checks the live site matches the repo byte for byte.
+# Approval rule (Jay, Dec 7, 2026): only a push that releases a new content
+# segment waits for Jay. The "classify" job compares this commit with the
+# last successful publish (.github/scripts/classify_release.py). New content
+# (a new brief, Update or page, or a draft page going public) waits for Jay's
+# approval in the environment "release-approval" (required reviewer:
+# knightingale408). Corrections, formatting, data, record pages and tooling
+# publish without that step. The "production" environment holds the secrets
+# and has no required reviewer. Then it publishes ALL site files to here.now
+# and checks the live site matches the repo byte for byte.
 # After that publish succeeds, it runs the same Lychee check as link-check.yml
 # against the live pages. This file stops before building or uploading unless
 # github.sha is the current origin/main HEAD. A re-run of an older commit
@@ -50,8 +56,42 @@ jobs:
             exit 1
           fi
 
-  publish:
+  classify:
     needs: on-current-main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      new_content: ${{ steps.check.outputs.new_content }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Does this push release new content?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/classify_release.py
+
+  release-approval:
+    # Jay's yes for new content: website, Substack, X and the Facebook Page.
+    needs: classify
+    if: needs.classify.outputs.new_content == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: release-approval
+    steps:
+      - run: echo "Jay approved releasing new content."
+
+  publish:
+    needs: [classify, release-approval]
+    # Runs after Jay's approval for new content, or straight away when the
+    # classify job found none. A rejected or failed approval stops it.
+    if: >-
+      ${{ !cancelled() && needs.classify.result == 'success' &&
+      (needs.release-approval.result == 'success' ||
+      (needs.classify.outputs.new_content == 'false' && needs.release-approval.result == 'skipped')) }}
     runs-on: ubuntu-latest
     environment:
       name: production
