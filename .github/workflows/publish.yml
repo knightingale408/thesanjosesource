@@ -113,6 +113,11 @@ jobs:
           # Same checker, accept list, per-host throttle, retries and timeout as
           # link-check.yml. Inputs are the live page URLs from the sitemap just
           # published, so Lychee fetches those pages and checks the links on them.
+          # Legistar hosts are excluded (Jay, Dec 6, 2026): sanjose.legistar.com
+          # and legistar.granicus.com refuse GitHub's runners ("Connection
+          # failed" even with the per-host throttle), which made every run red
+          # and held the step ~65 minutes on retries. check_links.py --offline
+          # in build-check.yml still checks Legistar link format and GUIDs.
           args: >-
             --no-progress
             --accept 200..=299,403,429
@@ -122,5 +127,6 @@ jobs:
             --max-retries 3
             --retry-wait-time 5
             --timeout 30
+            --exclude '^https?://(sanjose\.legistar\.com|legistar\.granicus\.com)/'
             --files-from ${{ github.workspace }}/live-pages.txt
           fail: true
