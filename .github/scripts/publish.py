@@ -1,199 +1,94 @@
 #!/usr/bin/env python3
-"""Publish ALL site files from this repo to Cloudflare Pages, then verify the live site.
+"""Publish ALL site files from this repo to here.now, then verify the live site.
 
-Run by .github/workflows/publish.yml after Jay approves the `production`
-deployment. Never publishes a partial file list. Requires CLOUDFLARE_API_TOKEN
-and CLOUDFLARE_ACCOUNT_ID in the production environment secrets; secrets never
-leave GitHub's secret store and are never printed.
+Run by .github/workflows/publish.yml after Jay approves. Never publishes a
+partial file list. Needs the HERENOW_API_KEY secret; the key never leaves
+GitHub's secret store and is never printed.
 """
-from __future__ import annotations
+import hashlib, json, mimetypes, os, subprocess, sys, time, urllib.request, urllib.error
 
-import argparse
-import hashlib
-import os
-import shutil
-import subprocess
-import sys
-import tempfile
-import time
-import urllib.request
-from pathlib import Path
-
-DEFAULT_PROJECT = "thesanjosesource"
+SITE_SLUG = "smooth-hearth-r7kk"
 LIVE_BASE = "https://thesanjosesource.com/"
+API = "https://here.now/api/v1"
+CLIENT = "github-actions/thesanjosesource"
+# Repo-only files that are never part of the website.
+EXCLUDE_EXACT = {"README.md", "AGENTS.md", "CLAUDE.md", "build.py", "check_links.py", ".nojekyll", ".gitattributes", ".gitignore", "CNAME",
+                 "METHODOLOGY.md", "DATA_DICTIONARY.md", "CONTRIBUTING.md", "CORRECTIONS.md", ".cursorrules",
+                 "promised-vs-actual.csv"}
+EXCLUDE_PREFIX = (".github/", "content/", "tools/", "research/", "data/", "schemas/", "scripts/", "tests/", "docs/")
 
-# Repo-only files that are never part of the published website.
-EXCLUDE_EXACT = {
-    "README.md",
-    "AGENTS.md",
-    "CLAUDE.md",
-    "build.py",
-    "check_links.py",
-    ".nojekyll",
-    ".gitattributes",
-    ".gitignore",
-    "CNAME",
-    "METHODOLOGY.md",
-    "DATA_DICTIONARY.md",
-    "CONTRIBUTING.md",
-    "CORRECTIONS.md",
-    ".cursorrules",
-    "promised-vs-actual.csv",
+TYPES = {
+    ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8", ".xml": "application/xml; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg", ".ico": "image/x-icon", ".svg": "image/svg+xml",
+    ".json": "application/json; charset=utf-8", ".webp": "image/webp",
 }
-EXCLUDE_PREFIX = (
-    ".github/",
-    "content/",
-    "tools/",
-    "research/",
-    "data/",
-    "schemas/",
-    "scripts/",
-    "tests/",
-    "docs/",
-)
-# Cloudflare Pages platform config files: uploaded in the deployment bundle,
-# consumed by Cloudflare Pages, and intentionally not served over HTTP.
-PLATFORM_ONLY = {"_headers", "_redirects"}
 
-
-def site_files() -> list[str]:
+def site_files():
     out = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout
     paths = [p for p in out.decode().split("\0") if p]
-    return sorted(
-        p for p in paths if p not in EXCLUDE_EXACT and not p.startswith(EXCLUDE_PREFIX)
-    )
+    return sorted(p for p in paths if p not in EXCLUDE_EXACT and not p.startswith(EXCLUDE_PREFIX))
 
+def ctype(path):
+    ext = os.path.splitext(path)[1].lower()
+    return TYPES.get(ext) or mimetypes.guess_type(path)[0] or "application/octet-stream"
 
-def verify_files(files: list[str]) -> list[str]:
-    """Files from the manifest expected to be served byte-for-byte over HTTP."""
-    return [p for p in files if p not in PLATFORM_ONLY]
-
-
-def sha(data: bytes) -> str:
+def sha(data):
     return hashlib.sha256(data).hexdigest()
 
+def call(method, url, body=None, key=None, headers=None, raw=None):
+    h = {"X-HereNow-Client": CLIENT}
+    if key: h["Authorization"] = "Bearer " + key
+    if body is not None:
+        raw = json.dumps(body).encode(); h["Content-Type"] = "application/json"
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=raw, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            txt = r.read()
+            return json.loads(txt) if txt and r.headers.get_content_type() == "application/json" else txt
+    except urllib.error.HTTPError as e:
+        sys.exit(f"{method} {url.split('?')[0]} failed: HTTP {e.code} {e.read()[:500].decode(errors='replace')}")
 
-def stage_site(files: list[str], dest: Path) -> dict[str, bytes]:
-    """Copy every published site file into an isolated staging directory."""
-    blobs: dict[str, bytes] = {}
-    for rel in files:
-        data = Path(rel).read_bytes()
-        blobs[rel] = data
-        target = dest / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-    return blobs
+def main():
+    key = os.environ.get("HERENOW_API_KEY")
+    if not key:
+        sys.exit("HERENOW_API_KEY secret is not set in this repo (Settings > Environments > production).")
+    files = site_files()
+    blobs = {p: open(p, "rb").read() for p in files}
+    manifest = [{"path": p, "size": len(blobs[p]), "contentType": ctype(p), "hash": sha(blobs[p])} for p in files]
+    print(f"Publishing ALL {len(files)} site files at commit {os.environ.get('GITHUB_SHA', '?')[:7]}:")
+    for m in manifest: print(f"  {m['path']}  {m['size']} bytes  {m['hash'][:12]}")
 
+    res = call("PUT", f"{API}/publish/{SITE_SLUG}", {"files": manifest}, key)
+    up = res["upload"]
+    for u in up.get("uploads", []):
+        call(u.get("method", "PUT"), u["url"], raw=blobs[u["path"]],
+             headers={"Content-Type": (u.get("headers") or {}).get("Content-Type", ctype(u["path"]))})
+        print(f"  uploaded {u['path']}")
+    print(f"  unchanged (skipped): {len(up.get('skipped', []))}")
+    fin = call("POST", up["finalizeUrl"], {"versionId": up["versionId"]}, key)
+    print(f"here.now version {fin.get('currentVersionId')} (replaced {fin.get('previousVersionId')}), status {fin.get('publishStatus')}")
 
-def deploy_cloudflare_pages(stage_dir: Path, project: str) -> None:
-    cmd = [
-        "npx",
-        "--yes",
-        "wrangler@3",
-        "pages",
-        "deploy",
-        str(stage_dir),
-        "--project-name",
-        project,
-        "--branch",
-        "main",
-        "--commit-dirty=true",
-    ]
-    print(f"Deploying staged files to Cloudflare Pages project {project!r} (branch 'main')...")
-    res = subprocess.run(cmd, check=False)
-    if res.returncode != 0:
-        sys.exit(f"wrangler pages deploy failed with exit code {res.returncode}")
-
-
-def verify_live(files: list[str], blobs: dict[str, bytes], live_base: str) -> None:
-    """Verify every served file on live_base is byte-identical to the repo."""
-    checked = verify_files(files)
+    # Verify: every live file must be byte-identical to the repo.
     bust = int(time.time())
     for attempt in range(6):
         bad = []
-        for p in checked:
-            url = (
-                live_base
-                + ("" if p == "index.html" else p.removesuffix("index.html"))
-                + f"?v={bust}-{attempt}"
-            )
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "Cache-Control": "no-cache",
-                    "User-Agent": "Mozilla/5.0 (compatible; thesanjosesource-publish)",
-                },
-            )
+        for p in files:
+            url = LIVE_BASE + ("" if p == "index.html" else p.removesuffix("index.html")) + f"?v={bust}-{attempt}"
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "Mozilla/5.0 (compatible; thesanjosesource-publish)"}), timeout=60) as r:
                     live = r.read()
             except Exception as e:
-                bad.append(f"{p}: {e}")
-                continue
-            if sha(live) != sha(blobs[p]):
-                bad.append(
-                    f"{p}: live hash {sha(live)[:12]} != repo {sha(blobs[p])[:12]}"
-                )
+                bad.append(f"{p}: {e}"); continue
+            if sha(live) != sha(blobs[p]): bad.append(f"{p}: live hash {sha(live)[:12]} != repo {sha(blobs[p])[:12]}")
         if not bad:
-            print(
-                f"VERIFIED: all {len(checked)} live files on {live_base} "
-                f"are byte-identical to the repo (plus {len(files) - len(checked)} platform config file(s))."
-            )
+            print(f"VERIFIED: all {len(files)} live files on {LIVE_BASE} are byte-identical to the repo.")
             return
         print(f"Verify attempt {attempt + 1}: {len(bad)} mismatch(es); waiting for caches...")
         time.sleep(20)
     sys.exit("VERIFY FAILED:\n" + "\n".join(bad))
 
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Stage and print the deploy manifest without calling Cloudflare or verifying live.",
-    )
-    args = parser.parse_args(argv)
-
-    project = (os.environ.get("CF_PAGES_PROJECT") or DEFAULT_PROJECT).strip()
-    live_base = (os.environ.get("LIVE_BASE_OVERRIDE") or LIVE_BASE).strip()
-    if not live_base.endswith("/"):
-        live_base += "/"
-
-    if not args.dry_run:
-        missing = [
-            name
-            for name in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID")
-            if not os.environ.get(name)
-        ]
-        if missing:
-            sys.exit(
-                f"Missing required secret(s) in Settings > Environments > production: {', '.join(missing)}"
-            )
-
-    files = site_files()
-    stage_dir = Path(tempfile.mkdtemp(prefix="tsjs-cf-pages-"))
-    try:
-        blobs = stage_site(files, stage_dir)
-        print(
-            f"Publishing ALL {len(files)} site files at commit "
-            f"{os.environ.get('GITHUB_SHA', '?')[:7]} to Cloudflare Pages ({project}):"
-        )
-        for p in files:
-            tag = " [platform]" if p in PLATFORM_ONLY else ""
-            print(f"  {p}  {len(blobs[p])} bytes  {sha(blobs[p])[:12]}{tag}")
-        if args.dry_run:
-            print(
-                f"DRY RUN OK: staged {len(files)} file(s) "
-                f"({len(verify_files(files))} HTTP-verified, "
-                f"{len(files) - len(verify_files(files))} platform-only)."
-            )
-            return 0
-        deploy_cloudflare_pages(stage_dir, project)
-        verify_live(files, blobs, live_base)
-    finally:
-        shutil.rmtree(stage_dir, ignore_errors=True)
-    return 0
-
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
