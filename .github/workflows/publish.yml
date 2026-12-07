@@ -103,16 +103,19 @@ jobs:
         if: success()
         uses: lycheeverse/lychee-action@v2
         with:
-          # Same checker, accept list, retries and timeout as link-check.yml.
-          # Concurrency is capped at 4: Legistar/Granicus starts refusing
-          # requests (as 404s) when lychee's default 128 parallel requests
-          # hit it, which failed run #29 on links that are actually fine.
+          # Same checker, accept list, per-host throttle, retries and timeout
+          # as link-check.yml. Concurrency is capped at 4 overall and 2 per
+          # host, with 500 ms between requests to one host: without the
+          # per-host cap, Legistar/Granicus refused the runner and run #93
+          # (Dec 6) failed on 676 Legistar links that are fine.
           # Inputs are the live page URLs from the sitemap just published,
           # so Lychee fetches those pages and checks the links on them.
           args: >-
             --no-progress
             --accept 200..=299,403,429
             --max-concurrency 4
+            --host-concurrency 2
+            --host-request-interval 500ms
             --max-retries 3
             --retry-wait-time 5
             --timeout 30
