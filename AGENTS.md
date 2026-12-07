@@ -36,21 +36,23 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 
 ## Merging (Jay, Dec 6, 2026; replaces the Dec 4–10 trial)
 
-Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval. This is standing; it does not expire.
+Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval for new content (see "The approval gate"). This is standing; it does not expire.
 
 1. **Claude merges** any PR in this repo once all of these hold: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains; the PR is not a draft; and it carries no open decision for Jay. Use a normal merge, never `--admin`.
 2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example #94, which waits for the domain move after Dec 12), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
-4. **Jay's one step: approving the Publish site `production` deployment.** It stays his yes for the website, Substack, X and the Facebook Page. Agents never approve or cancel deployments.
+4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
 5. Other agents (Perplexity) never merge.
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
 7. Every merge gets a WORK LOG line: PR, checks passed, time.
 
 ## The approval gate (never work around it)
 
-1. Nothing goes public without Jay's yes. **Approving the Publish site `production` deployment is that yes** (Jay, Nov 19, 2026): one approval covers the website, Substack, X and the Facebook Page (added Dec 5, 2026) for that publish. No separate chat yes is required besides that click.
+1. No new content goes public without Jay's yes. Jay, Dec 7, 2026: "turn off approval rule, only leave it for release of a new online content segment not corrections or formatting adjustments." **Approving the Publish site `release-approval` step is that yes** (was the `production` deployment, Jay, Nov 19, 2026): one approval covers the website, Substack, X and the Facebook Page (added Dec 5, 2026) for that publish. No separate chat yes is required besides that click. Wherever this file still says Jay approves the `production` deployment, read it as this step.
+   - **New content** (waits for Jay): a new brief, a new Update, a new page, or a draft page going public (its `draft: true` line or noindex tag removed). `.github/scripts/classify_release.py` decides by comparing the push with the last successful publish; if it finds no earlier publish, it waits for Jay.
+   - **Publishes on merge** (no approval step): corrections to published pages, formatting and styling, tracker data, record pages (`items/`, `meetings/`) from Legistar pulls, and tooling. Corrections still need their correction notes and mirror fixes under "Changing a published page".
 2. Every change goes on a branch and into a pull request. Never push straight to `main`.
-3. Merging to `main` starts the **Publish site** workflow. It waits for Jay to approve the `production` deployment, then publishes all site files to here.now and checks live = repo byte for byte.
+3. Merging to `main` starts the **Publish site** workflow. Its `classify` job checks for new content; new content waits for Jay to approve `release-approval`. Then it publishes all site files to here.now through the `production` environment (secrets only, no required reviewer since Dec 7, 2026) and checks live = repo byte for byte.
 4. Don't approve deployments, bypass branch rules, or merge with `--admin` unless Jay asks for that exact PR in the current session.
 5. Don't touch the domain, DNS, registrar, here.now settings, Stripe, Substack payments or repo secrets.
 
@@ -170,7 +172,7 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 ## Operating rules (Jay, Nov 30, 2026)
 
 - Repo check first: knightingale408/thesanjosesource on main, every run.
-- PRs only. Claude merges under "Merging" (Jay, Dec 6, 2026); other agents never merge. No agent publishes without Jay's Publish site approval.
+- PRs only. Claude merges under "Merging" (Jay, Dec 6, 2026); other agents never merge. No agent releases new content without Jay's Publish site approval; other merges publish on merge (Jay, Dec 7, 2026).
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
