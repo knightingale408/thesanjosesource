@@ -292,7 +292,9 @@ def inline_markdown(text: str) -> str:
         placeholders.append(match.group(0))
         return f"\x00{len(placeholders) - 1}\x00"
 
-    text = re.sub(r"`([^`]+)`", lambda m: html.escape(m.group(1)), text)
+    # Code spans are stashed and escaped once on restore. Escaping them here and
+    # again with the rest of the line turned "&" into a visible "&amp;" (Dec 8, 2026).
+    text = re.sub(r"`([^`]+)`", stash, text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", stash, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
@@ -303,12 +305,15 @@ def inline_markdown(text: str) -> str:
     def restore(match: re.Match[str]) -> str:
         idx = int(match.group(1))
         link = placeholders[idx]
+        if link.startswith("`") and link.endswith("`"):
+            return html.escape(link[1:-1], quote=False)
         m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", link)
         if not m:
             return link
         label, url = m.group(1), m.group(2)
         attrs = external_link_attrs(url)
-        return f'<a href="{html.escape(url, quote=True)}"{attrs}>{html.escape(label)}</a>'
+        label_html = re.sub(r"\x00(\d+)\x00", restore, html.escape(label))
+        return f'<a href="{html.escape(url, quote=True)}"{attrs}>{label_html}</a>'
 
     text = re.sub(r"\x00(\d+)\x00", restore, text)
     return text

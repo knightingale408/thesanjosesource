@@ -88,6 +88,13 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 - Corrections go at the top of the affected page. Nothing is removed without a record.
 - A correction is not done until the mirrors match: edit the Substack post (Update, no re-send) and correct or reply to any X post that repeats the old wording, then log both in the WORK LOG.
 
+### Mirror edits (Jay, Dec 8, 2026)
+
+- **Check the live post first.** Before you act on a mirror file, a WORK LOG line or STATUS, open the live Substack post and the X thread. Those notes go out of date. On Dec 6 a mirror file listed the X reply as not yet posted when two replies already existed, and it didn't know about saved Substack drafts. When fetching with a tool, add a cache-busting query (`?v=<date>`), because cached copies showed October versions.
+- **A Substack edit is done only when Update is clicked and the live post shows it.** A saved draft is not live. On Dec 3 five edits were saved and never published, so Brief #4 showed "$50,000" until the morning of the Dec. 8 vote. Reload the public URL, confirm the title and the first note, and only then log "done".
+- **Make the copy with `python3 tools/substack_copy.py N`** (add `--edit` for a published post). It renders from `content/brief-N.md` with the site's own renderer, then you paste the rendered page, not the Markdown. Retyping Markdown dropped the comma after bold labels and turned "&" into "&amp;". Don't copy from the live site page either: its correction chips drop the comma by design.
+- **Never open X's Boost or Promote screen.** It opens with a saved card and a $1,000 default, one tap from spending money (RED tier).
+
 ## Link checks
 
 Two checkers, used for different jobs:
