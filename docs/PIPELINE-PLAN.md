@@ -18,7 +18,7 @@ The rule across every step: **capture broadly, publish narrowly.** Storing a tim
 
 Evidence for the vote gap: on 26-1183 (Nov 17), the Clerk's draft minutes record "Approved on the November 17, 2026 consent calendar, 9-0-2 (Absent: Foley, Cohen)", while Legistar's feed still showed no action name and no vote rows. Minutes PDFs are the vote source; the API is not.
 
-## Step 7: Outcomes and votes from the Clerk's minutes (first; spec step 7)
+## Step 7: Outcomes and votes from the Clerk’s minutes (built Dec 7, 2026)
 
 **Goal:** when minutes post, each item page shows what the minutes say happened, quoted, with the tally, and the same URL updates. No recap post.
 

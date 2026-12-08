@@ -309,6 +309,43 @@ def update_html(record: dict) -> str:
     )
 
 
+def minutes_html(record: dict) -> str:
+    """The Clerk's minutes for this item: the action as a quote, then the tally fields.
+
+    Every value comes from scripts/minutes_extract.py, which copies the
+    minutes word for word. The sentences here only label those fields.
+    """
+    draft = str(record.get("minutes_status") or "") != "approved"
+    kind = "draft minutes" if draft else "minutes"
+    pdf = str(record.get("minutes_pdf") or "").strip()
+    page = str(record.get("minutes_page") or "").strip()
+    where = f", page {esc(page)}" if page else ""
+    link = f" ({external(pdf, 'PDF')}{where})" if pdf else (f" (page {esc(page)})" if page else "")
+    parts = [f"<p>The City Clerk’s {kind}{link} record this action:</p>",
+             quote_html(str(record.get("minutes_action") or ""))]
+    tally = str(record.get("minutes_tally") or "").strip()
+    facts: list[str] = []
+    if tally:
+        facts.append(f"Vote as printed: {esc(tally)}.")
+    for field, label in (("minutes_noes", "Noes"), ("minutes_absent", "Absent"),
+                         ("minutes_recused", "Recused"), ("minutes_abstain", "Abstained")):
+        names = str(record.get(field) or "").strip()
+        if names:
+            facts.append(f"{label}: {esc(names)}.")
+    motion = str(record.get("minutes_motion") or "").strip()
+    second = str(record.get("minutes_second") or "").strip()
+    if motion and second:
+        if record.get("minutes_motion_scope") == "consent":
+            facts.append(f"Consent calendar motion by {esc(motion)}, seconded by {esc(second)}.")
+        else:
+            facts.append(f"Motion by {esc(motion)}, seconded by {esc(second)}.")
+    if facts:
+        parts.append(f"<p>{' '.join(facts)}</p>")
+    if draft:
+        parts.append("<p>The Council has not yet voted to accept these draft minutes.</p>")
+    return "\n          ".join(parts)
+
+
 def memo_html(record: dict) -> str:
     """Three boxes. The recommendation and fiscal text are quotes, not a rewrite."""
     memo_from = str(record.get("memo_from") or "").strip()
@@ -337,7 +374,9 @@ def memo_html(record: dict) -> str:
     else:
         recommend_body = "<p>No staff memorandum is in the public record for this file.</p>"
 
-    if state == "Recorded":
+    if state == "Recorded" and str(record.get("minutes_action") or "").strip():
+        record_body = minutes_html(record)
+    elif state == "Recorded":
         record_body = "<p>State: Recorded.</p>"
     elif as_of:
         record_body = f"<p>Not in the public record as of {esc(as_of)}.</p>"
