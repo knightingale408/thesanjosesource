@@ -109,3 +109,17 @@ python3 build.py
 ```
 
 Commit `data/capture/item-status.json` with the rebuilt item pages. Refresh it when a brief or record pull PR is made; it does not update itself yet.
+
+## Outcomes from the Clerk's minutes
+
+Legistar's data feed often has no action name and no vote rows for weeks after a meeting. The City Clerk's minutes do. After a meeting's minutes are posted (the meeting file has a `minutes_pdf`), quote each item's action and tally:
+
+```bash
+python3 -m pip install pypdf
+python3 scripts/extract_minutes.py --since 2026-11-17 --until 2026-12-01 --votes
+python3 build.py
+```
+
+Items are matched by agenda number, and the words after the number must match the item's title, so a wrong or shifted PDF matches nothing. Each matched item gets `minutes_action` (every "Action:" paragraph, word for word), `minutes_tally`, the named noes/absent/recused/abstained, the motion and second (the consent calendar's motion for consent items), the printed page, and `minutes_status` (`clerk_draft` until Legistar shows the minutes as Final). Per-member votes are derived only when the tally adds up to 11 and names every non-yes member. `--votes` adds money items to `data/votes.csv` and never overwrites an existing row; a difference is printed for a person to check.
+
+The workflow `.github/workflows/record-outcomes.yml` does all of this on Wednesdays (and on demand) and pushes the result to a `data/outcomes-<date>` branch for a pull request.
