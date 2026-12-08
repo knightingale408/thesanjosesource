@@ -97,3 +97,15 @@ python3 scripts/capture_legistar.py --verify                  # check every ledg
 - **Exit codes:** 0 ok; 2 partial (some API calls failed; what worked is kept and the failures are in `runs.error`).
 - **What an empty field means:** the `requests` table shows exactly what Legistar returned and when. An empty votes list is evidence of what the data feed showed at that time, not of what happened at the meeting. Check the minutes before writing "not posted".
 - **Schedule:** `.github/workflows/legistar-capture.yml` runs it every 6 hours and commits only the ledger to the branch `data/legistar-capture` (never `main`, so it never starts Publish site).
+
+## Capture lines on item pages (`capture_status.py`, Jay, Dec 7, 2026)
+
+Each item page has an "Our copy of the record" block: when we first saved the City's data-feed record, when a successful capture run last covered its meeting, and any differences from the first copy (attachments added, removed or renamed; title, agenda number or action changes). Copies that differ only in Legistar's housekeeping fields (row versions, last-modified times, sort and sequence numbers) are not listed. The block never says what changed inside a document.
+
+```bash
+git fetch origin data/legistar-capture
+python3 scripts/capture_status.py --ref origin/data/legistar-capture   # writes data/capture/item-status.json
+python3 build.py
+```
+
+Commit `data/capture/item-status.json` with the rebuilt item pages. Refresh it when a brief or record pull PR is made; it does not update itself yet.

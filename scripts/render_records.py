@@ -411,12 +411,64 @@ def covered_in_html(refs: list[dict[str, str]], root: str) -> str:
     )
 
 
+def capture_html(status: dict | None) -> str:
+    """Our timestamped copy of the City's data-feed record (scripts/capture_status.py)."""
+    if not status or not status.get("first_captured"):
+        return ""
+
+    def day(value: str) -> str:
+        return long_date(parse_iso_date(value)) if value else ""
+
+    lines = [
+        "          <p>The San Jose Source saves a timestamped copy of this file\u2019s record from "
+        "Legistar\u2019s public data feed several times a day, and keeps every earlier copy.</p>",
+        f"          <p><strong>First saved.</strong> {esc(day(status['first_captured']))}</p>",
+    ]
+    if status.get("last_checked"):
+        lines.append(f"          <p><strong>Last checked.</strong> {esc(day(status['last_checked']))}</p>")
+    changes = status.get("changes") or []
+    if changes:
+        rows = []
+        for change in changes:
+            what = "; ".join(str(w) for w in change.get("what") or [])
+            rows.append(f"<li>{esc(day(str(change.get('date') or '')))}: {esc(what)}</li>")
+        lines.append(
+            "          <p><strong>Differences from the first copy.</strong></p>\n"
+            "          <ul>\n            " + "\n            ".join(rows) + "\n          </ul>"
+        )
+    else:
+        lines.append("          <p><strong>Differences from the first copy.</strong> None seen.</p>")
+    lines.append(
+        "          <p>These are differences in the City\u2019s data-feed record (titles, attachment "
+        "names and the attachment list). They do not show what changed inside a document.</p>"
+    )
+    return (
+        '\n        <section class="brief-block reveal" data-reveal aria-labelledby="capture-title">\n'
+        '          <h2 id="capture-title" class="brief-block__title">Our copy of the record</h2>\n'
+        + "\n".join(lines)
+        + "\n        </section>"
+    )
+
+
+def load_capture_status(root: Path) -> dict:
+    path = root / "data" / "capture" / "item-status.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    items = data.get("items") if isinstance(data, dict) else None
+    return items if isinstance(items, dict) else {}
+
+
 def render_item(
     record: dict,
     *,
     depth: int,
     head_extras: str,
     brief_refs: list[dict[str, str]] | None = None,
+    capture: dict | None = None,
 ) -> str:
     file_number = str(record["file"])
     meeting = str(record.get("meeting") or "")
@@ -483,7 +535,7 @@ def render_item(
         <section class="brief-block reveal" data-reveal aria-labelledby="record-title">
           <h2 id="record-title" class="brief-block__title">Official record</h2>
 {facts}
-        </section>{memo_html(record)}{link_block}{coverage_block}{subscribe_cta_html(root)}
+        </section>{memo_html(record)}{link_block}{capture_html(capture)}{coverage_block}{subscribe_cta_html(root)}
         {generated_line()}
         <div class="brief__cta reveal" data-reveal>
           {back}<a class="btn btn--outline" href="{root}items/">All files</a>
@@ -824,6 +876,7 @@ def render_all(
         return 0
     by_file = item_map(items)
     refs_map = brief_refs or {}
+    capture_map = load_capture_status(root)
     count = 0
     for record in meetings:
         meeting = str(record["date"])
@@ -844,6 +897,7 @@ def render_all(
                 depth=2,
                 head_extras=head_extras,
                 brief_refs=refs_map.get(file_number),
+                capture=capture_map.get(file_number),
             ),
         )
         print(f"Wrote {out.relative_to(root)}")
