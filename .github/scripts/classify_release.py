@@ -64,6 +64,8 @@ def classify(changes, read_base, read_head):
     for status, path in changes:
         if status == "D":
             continue
+        if not (is_page_source(path) or is_public_html(path)):
+            continue  # PDFs, data and tooling are never a new content segment
         head = read_head(path)
         base = read_base(path) if status in ("M", "R") else ""
         if is_page_source(path):
@@ -84,8 +86,9 @@ def git(*args):
 
 
 def show(sha, path):
-    r = git("show", f"{sha}:{path}")
-    return r.stdout if r.returncode == 0 else ""
+    # Bytes, decoded leniently: a page with an odd byte must not crash the check.
+    r = subprocess.run(["git", "show", f"{sha}:{path}"], capture_output=True, check=False)
+    return r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else ""
 
 
 def last_published_sha(repo, token, run_id):

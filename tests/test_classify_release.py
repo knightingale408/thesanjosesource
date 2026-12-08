@@ -58,3 +58,26 @@ def test_new_hand_written_page_is_new_content():
 
 def test_readme_and_deletes_ignored():
     assert run([("A", "content/README.md"), ("D", "content/brief-9.md")], {}, {"content/README.md": BRIEF}) == []
+
+
+def test_binary_and_data_files_are_never_read():
+    def boom(path):
+        raise AssertionError(f"read {path}")
+    assert cr.classify([("A", "data/archive/sj-26-1076.pdf"), ("M", "data/sources.csv"),
+                        ("M", "public-data/projects.json")], boom, boom) == []
+
+
+def test_show_reads_a_binary_file_without_crashing(tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "x.html").write_bytes(b"<html>\xe2\x28\xa1</html>")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "x.html"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t",
+                    "commit", "-qm", "x"], check=True)
+    import os
+    cwd = os.getcwd()
+    os.chdir(tmp_path)
+    try:
+        assert "<html>" in cr.show("HEAD", "x.html")
+    finally:
+        os.chdir(cwd)
