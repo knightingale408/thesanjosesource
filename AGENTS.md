@@ -107,6 +107,8 @@ A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` 
 
 - Claim the task in the Drive Doc **WORK LOG - who is doing what** before starting; mark it DONE or STOPPED with the PR link after.
 - The GitHub Project board "The San Jose Source" is the single status page. Notion is retired.
+- One task list, one rule set (Jay, Dec 8, 2026): the GitHub Project board is the only task list; Linear, monday.com and Daily Tasks are not used for TSJS tasks. Rules live in this file; current state lives in `claude/STATUS.md` in the project files (it is not in this repo).
+- Ownership and licensing (Jay, Dec 8, 2026): all TSJS accounts are owned by knightingale408@gmail.com, with thesanjosesource@gmail.com as backup admin. Brief text is CC BY 4.0; site code and the data pipeline are all rights reserved (see `LICENSE.md`). No money from City vendors, registered lobbyists or PACs.
 
 ## Weekly operating model (adopted Nov 20, 2026; updated Nov 24, 2026)
 
