@@ -1,0 +1,11 @@
+document_id,fiscal_year,document_title,expected_release,legistar_file,source_id,archived,notes
+sj-budget-in-brief-2019-20,2019-20,Adopted Budget in Brief (Measure T baseline),2019-06,,sj-budget-in-brief,yes,Archived with SHA-256 in data/archive/sj-budget-in-brief.pdf (p. 11 verifies Fire Station 36 baseline)
+sj-annual-report-2025-26,2025-26,2025-2026 Annual Report,2026-10-20,26-1076,sj-26-1076,yes,Archived with SHA-256 in data/archive/sj-26-1076.pdf
+sj-debt-report-2025-26,2025-26,Comprehensive Annual Debt Report,2026-12-08,26-1278,,no,On Dec. 8 2026 Council agenda; download in browser from sanjoseca.gov or Legistar and archive
+sj-acfr-2025-26,2025-26,Annual Comprehensive Financial Report (Audited Financials),2026-12,, ,no,Expected late Dec. 2026; download manually (sanjoseca.gov blocks automated scripts)
+sj-midyear-review-2026-27,2026-27,2026-2027 Mid-Year Budget Review,2027-02,,,no,Expected Feb. 2027 ahead of March Mayor Budget Message
+sj-proposed-operating-2027-28,2027-28,2027-2028 Proposed Operating Budget,2027-05,,,no,Expected May 2027 ahead of June 15 2027 Budget Night
+sj-proposed-capital-2027-28,2027-28,2027-2028 Proposed Capital Budget,2027-05,,,no,Expected May 2027 ahead of June 15 2027 Budget Night
+sj-fees-charges-2027-28,2027-28,2027-2028 Fees and Charges Report,2027-05,,,no,Expected May 2027; covers resident and business fee schedules
+sj-adopted-operating-2027-28,2027-28,2027-2028 Adopted Operating Budget,2027-06-15,,,no,Budget Night (June 15 2027)
+sj-adopted-capital-2027-28,2027-28,2027-2028 Adopted Capital Budget,2027-06-15,,,no,Budget Night (June 15 2027)

@@ -48,3 +48,7 @@ jobs:
           fi
       - name: Neutrality lint on record pages
         run: python3 scripts/lint_record_pages.py
+      - name: Offline Legistar ledger link check
+        run: python3 scripts/check_ledger_links.py
+      - name: Citation check and source archive coverage (report mode)
+        run: python3 scripts/check_citations.py
