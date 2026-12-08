@@ -97,6 +97,15 @@ Two checkers, used for different jobs:
 
 A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` or `check_links.py` does not start **Publish site**. A change to `publish.yml` does, on purpose.
 
+### Publishing checks vs. auditing checks (Jay, Dec 7, 2026)
+
+City servers never decide whether a brief goes out.
+
+- **Publishing checks** (Publish site, Check build, Agent pre-flight, validate) use only things this repo controls: `build.py` runs clean, `check_links.py --offline`, the neutrality lint, the tests, `scripts/validate_data.py`, live = repo byte for byte, and our own pages returning 200. A City host being down, slow or refusing bots must never turn these red. Legistar hosts (`sanjose.legistar.com`, `legistar.granicus.com`) are excluded from Lychee in these runs (PR #122).
+- **Auditing checks** (Lychee against City sites, Legistar capture diffs, archive and SHA-256 checks) run on their own schedule and report problems in a log, issue or PR comment. They never block the Monday publish. A dead City link found by an audit is flagged and fixed in a normal PR; the citation stays.
+- **Approved for after Dec 12, 2026 (not built yet):** an offline check that compares every Legistar `LegislationDetail.aspx` and `View.ashx` ID/GUID on the site against the capture ledger (`data/capture/`), so link format and identity are verified without fetching City pages.
+- **Dec 12 cutover checklist item:** before the first publish to Cloudflare, turn OFF Scrape Shield → Email Address Obfuscation in the Cloudflare dashboard. Otherwise Cloudflare rewrites the email address in the served HTML and the live = repo check fails.
+
 ## Before you open a PR
 
 1. `python3 build.py`
