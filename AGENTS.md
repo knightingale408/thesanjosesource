@@ -36,21 +36,23 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 
 ## Merging (Jay, Dec 6, 2026; replaces the Dec 4–10 trial)
 
-Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval. This is standing; it does not expire.
+Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval for new content (see "The approval gate"). This is standing; it does not expire.
 
 1. **Claude merges** any PR in this repo once all of these hold: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains; the PR is not a draft; and it carries no open decision for Jay. Use a normal merge, never `--admin`.
 2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example #94, which waits for the domain move after Dec 12), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
-4. **Jay's one step: approving the Publish site `production` deployment.** It stays his yes for the website, Substack, X and the Facebook Page. Agents never approve or cancel deployments.
+4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
 5. Other agents (Perplexity) never merge.
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
 7. Every merge gets a WORK LOG line: PR, checks passed, time.
 
 ## The approval gate (never work around it)
 
-1. Nothing goes public without Jay's yes. **Approving the Publish site `production` deployment is that yes** (Jay, Nov 19, 2026): one approval covers the website, Substack, X and the Facebook Page (added Dec 5, 2026) for that publish. No separate chat yes is required besides that click.
+1. No new content goes public without Jay's yes. Jay, Dec 7, 2026: "turn off approval rule, only leave it for release of a new online content segment not corrections or formatting adjustments." **Approving the Publish site `release-approval` step is that yes** (was the `production` deployment, Jay, Nov 19, 2026): one approval covers the website, Substack, X and the Facebook Page (added Dec 5, 2026) for that publish. No separate chat yes is required besides that click. Wherever this file still says Jay approves the `production` deployment, read it as this step.
+   - **New content** (waits for Jay): a new brief, a new Update, a new page, or a draft page going public (its `draft: true` line or noindex tag removed). `.github/scripts/classify_release.py` decides by comparing the push with the last successful publish; if it finds no earlier publish, it waits for Jay.
+   - **Publishes on merge** (no approval step): corrections to published pages, formatting and styling, tracker data, record pages (`items/`, `meetings/`) from Legistar pulls, and tooling. Corrections still need their correction notes and mirror fixes under "Changing a published page".
 2. Every change goes on a branch and into a pull request. Never push straight to `main`.
-3. Merging to `main` starts the **Publish site** workflow. It waits for Jay to approve the `production` deployment, then publishes all site files to here.now and checks live = repo byte for byte.
+3. Merging to `main` starts the **Publish site** workflow. Its `classify` job checks for new content; new content waits for Jay to approve `release-approval`. Then it publishes all site files to here.now through the `production` environment (secrets only, no required reviewer since Dec 7, 2026) and checks live = repo byte for byte.
 4. Don't approve deployments, bypass branch rules, or merge with `--admin` unless Jay asks for that exact PR in the current session.
 5. Don't touch the domain, DNS, registrar, here.now settings, Stripe, Substack payments or repo secrets.
 
@@ -95,6 +97,15 @@ Two checkers, used for different jobs:
 
 A change that only edits `link-check.yml`, `build-check.yml`, `agenda-pull.yml` or `check_links.py` does not start **Publish site**. A change to `publish.yml` does, on purpose.
 
+### Publishing checks vs. auditing checks (Jay, Dec 7, 2026)
+
+City servers never decide whether a brief goes out.
+
+- **Publishing checks** (Publish site, Check build, Agent pre-flight, validate) use only things this repo controls: `build.py` runs clean, `check_links.py --offline`, the neutrality lint, the tests, `scripts/validate_data.py`, live = repo byte for byte, and our own pages returning 200. A City host being down, slow or refusing bots must never turn these red. Legistar hosts (`sanjose.legistar.com`, `legistar.granicus.com`) are excluded from Lychee in these runs (PR #122).
+- **Auditing checks** (Lychee against City sites, Legistar capture diffs, archive and SHA-256 checks) run on their own schedule and report problems in a log, issue or PR comment. They never block the Monday publish. A dead City link found by an audit is flagged and fixed in a normal PR; the citation stays.
+- **Approved for after Dec 12, 2026 (not built yet):** an offline check that compares every Legistar `LegislationDetail.aspx` and `View.ashx` ID/GUID on the site against the capture ledger (`data/capture/`), so link format and identity are verified without fetching City pages.
+- **Dec 12 cutover checklist item:** before the first publish to Cloudflare, turn OFF Scrape Shield → Email Address Obfuscation in the Cloudflare dashboard. Otherwise Cloudflare rewrites the email address in the served HTML and the live = repo check fails.
+
 ## Before you open a PR
 
 1. `python3 build.py`
@@ -121,24 +132,23 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 
 | When | Who | What |
 |---|---|---|
-| Thu 8:04 PM | Claude task | Agenda pull for next meeting (moved from Fri 7:52 AM; Fri 7:52 AM stays as the fallback when the agenda isn't posted yet) |
+| Thu 8:04 PM | Claude task | Agenda pull for next meeting (moved from Fri 7:52 AM). No Friday fallback since Dec 7: if the agenda wasn't posted Thursday, the Friday draft does the pull itself |
 | Fri 12:51 PM | Claude | Draft brief + fact-check file + draft PR (moved from Sat 8:51 AM) |
 | Sat 9:51 AM | Claude task | Second, independent fact-check of every claim against its source; fixes pushed to the PR |
 | Sun 10:04 AM | Claude task | Packet to Jay (moved from 3:34 PM): PR link, open items, take angles, and the week's post pack |
 | Sun by 6:00 PM | Jay (optional) | His take as a PR comment |
 | Sun 6:37 PM | Claude task | Prep: insert or remove the take, re-check the agenda for amendments, rebuild, checks; merge (see "Merging") |
 | Sun 6:45 PM – Mon 9:15 AM | Jay | Schedule the week's posts in Substack, X and Meta Business Suite |
-| Mon 8:34 AM | Claude task | Pre-flight (moved from 5:34 AM): PR merged, Publish run waiting, agenda unchanged; tells Jay "ready to approve" with the run link |
 | **Mon 9:30 AM** | **Jay** | **Approve the Publish site run: brief goes live** (Jay's choice, Dec 5) |
 | Mon 9:45 AM | Claude task | Live check: page returns 200 and matches the repo. If not live, tells Jay to move the 10:00 email |
 | Mon 10:00 AM | Substack (scheduled by Jay) | Brief email |
 | Mon 11:30 AM | X + Facebook (scheduled) | Deadline weeks: "Comments due 5 p.m. today" for this week's meeting, linking the brief that previewed it |
 | Mon 12:30 PM | Facebook (scheduled) | Brief lead |
 | Mon 2:15 PM | X + Substack Note (scheduled) | Brief lead |
-| Mon 3:04 PM | Claude task | Posting check: Substack feed shows the email; Gmail draft to Jay only if something is missing |
 | Tue 12:15 PM | X + Facebook (scheduled) | Meeting day: time, place, and the items the brief covered |
 | Wed 1:04 PM | Claude task | Results check (moved from 8:51 AM): reads the City's action record and fills the Wed post text, or "not posted as of …" |
 | Wed 3:00 PM | Jay (by hand) | Results post on X + Facebook, copied from the record; skip it if nothing is posted |
+| Wed 4:47 PM | Claude task | Review: Substack mirror check, draft corrections PR if needed (Jay decides), weekly scorecard in the WORK LOG, one proposed change |
 | Thu 9:04 AM | Claude task | Results re-check if Wednesday found nothing |
 | Thu 12:30 PM | X + Facebook + Substack Note (scheduled) | Default: "comments due Mon 5 p.m." for next meeting (G2). If the results were posted only on Thursday, those go here instead. First Thursday of the month: Promised vs. Actual item |
 | Fri–Sun | none | No public posts |
@@ -152,10 +162,11 @@ Rules every slot keeps:
 
 Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 1. Facebook: approving the Publish site `production` deployment is Jay's yes for the website, Substack, X **and the Facebook Page**, for that publish. Jay still posts and schedules on Facebook himself.
-2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry are retired. Jay schedules the posts; Claude's Mon 9:45 AM live check and Mon 3:04 PM posting check only report problems.
+2. The Mon 7:04 AM Substack + X posting task and the Mon 6 PM / Tue 7 AM retry are retired. Jay schedules the posts; Claude's Mon 9:45 AM live check only reports problems.
 3. Perplexity's independent review moves from Tuesday to **Saturday**, before the brief is merged.
 4. "San José Asked" goes to the ideas inventory first; it is not a feature yet.
 5. Still Jay's alone: the project instructions in his project settings still say "Sun night merge" and the Sunday 6–7 PM window; only he can edit them.
+6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Six scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check, plus (Jay, Dec 7: "all back") Wed 4:47 PM review: mirror check, a draft corrections PR when the City record contradicts a published brief (Jay decides; never merged by Claude), the weekly scorecard in the WORK LOG, and one proposed change. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
@@ -170,7 +181,7 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 ## Operating rules (Jay, Nov 30, 2026)
 
 - Repo check first: knightingale408/thesanjosesource on main, every run.
-- PRs only. Claude merges under "Merging" (Jay, Dec 6, 2026); other agents never merge. No agent publishes without Jay's Publish site approval.
+- PRs only. Claude merges under "Merging" (Jay, Dec 6, 2026); other agents never merge. No agent releases new content without Jay's Publish site approval; other merges publish on merge (Jay, Dec 7, 2026).
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
