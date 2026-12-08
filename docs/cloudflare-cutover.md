@@ -14,6 +14,8 @@ Facts below come from this repo and its workflow files as of `main` (`ad53fcd`, 
 
 Answer these before the cutover. The repo does not contain the answers.
 
+**Decided (Jay, Dec 8, 2026): account owner.** knightingale408@gmail.com owns every TSJS account, including the domain and Cloudflare; thesanjosesource@gmail.com is the backup admin. The Cloudflare account was opened under thesanjosesource@gmail.com, so before the domain moves Jay adds knightingale408@gmail.com to that Cloudflare account as a Super Administrator (or changes the account's login email), keeps thesanjosesource@gmail.com as a second Super Administrator, and turns on 2FA for both. The domain transfer then lands in an account knightingale408 controls. Also before Dec 12: rotate the here.now API key (update the `HERENOW_API_KEY` production secret) and trash the old key file in Drive `00 Private Keys`.
+
 1. **DNS copy.** What are the current DNS records for `thesanjosesource.com` and `www.thesanjosesource.com` (type, name, value, TTL), and who is the registrar? There is no DNS zone file in this repo. A `CNAME` path is listed in `EXCLUDE_EXACT` in `.github/scripts/publish.py`, but no `CNAME` file is in the tree.
 2. **Cloudflare product.** Which Cloudflare product receives the files (Pages, R2, Workers, or something else)? The repo has no Wrangler config, no `_headers`, no `_redirects`, and no Cloudflare upload step.
 3. **GitHub Pages vs Cloudflare.** `README.md` says the domain stays on here.now until it can be transferred (after Dec 12, 2026), and that after that it can point at GitHub Pages directly. PR 94's title says Cloudflare. Which destination is the cutover?
