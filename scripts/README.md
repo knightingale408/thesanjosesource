@@ -130,6 +130,38 @@ python3 scripts/check_citations.py             # brief dollar ledger + item quot
 python3 scripts/record_watch.py --write        # internal weekly diff report -> research/record-watch/<date>.md
 ```
 
+## Civic deadlines, vendor index & 1-page print briefs
+
+```bash
+python3 scripts/build_calendar.py --out calendar.ics                         # RFC 5545 Civic Deadlines feed
+python3 scripts/build_vendors.py --json-out public-data/vendors.json         # Vendor & contract index from item quotes
+python3 scripts/render_print_brief.py --brief 7 --pdf brief-7-print.pdf      # 1-page Big Vote print flyer + QR code
+```
+
+## Opt-in Q1 product generators (Civic Deadlines, Vendor Index, 1-Page Print Brief)
+
+```bash
+python3 scripts/build_calendar.py --out calendar.ics                                  # RFC 5545 meeting & comment-deadline feed
+python3 scripts/build_vendors.py --json-out public-data/vendors.json                  # Contract & vendor index from memo quotes
+python3 scripts/render_print_brief.py --brief 7 --pdf brief-7-print.pdf               # 1-page Big Vote print flyer + SVG QR code
+```
+
+## Civic deadlines, vendor index & 1-page print editions
+
+```bash
+python3 scripts/build_calendar.py --out calendar.ics                                  # RFC 5545 Civic Deadlines feed
+python3 scripts/build_vendors.py --json-out public-data/vendors.json --csv-out data/vendors.csv
+python3 scripts/render_print_brief.py --brief 7 --pdf brief-7-print.pdf               # 1-page verbatim flyer + QR code
+```
+
+## Civic deadlines, vendor index & 1-page print editions (opt-in tools)
+
+```bash
+python3 scripts/build_calendar.py --out calendar.ics                                  # RFC 5545 Civic Deadlines feed
+python3 scripts/build_vendors.py --json-out public-data/vendors.json                  # Contract & Vendor Index
+python3 scripts/render_print_brief.py --brief 7 --pdf brief-7-print.pdf               # 1-page Big Vote print flyer + QR
+```
+
 ## Capture lines on item pages (`capture_status.py`, Jay, Dec 7, 2026)
 
 Each item page has an "Our copy of the record" block: when we first saved the City's data-feed record, when a successful capture run last covered its meeting, and any differences from the first copy (attachments added, removed or renamed; title, agenda number or action changes). Copies that differ only in Legistar's housekeeping fields (row versions, last-modified times, sort and sequence numbers) are not listed. The block never says what changed inside a document.
