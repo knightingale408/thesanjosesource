@@ -39,3 +39,5 @@ If minutes are not posted yet, leave the file without that row (do not invent).
 ## Current rows
 
 Nov. 17, 2026 items 6.1, 6.2 and 8.1 from Brief #4, citing the draft minutes linked there (`minutes_status` = `clerk_draft`, set Dec. 2026). Money amounts for 6.1 and 6.2 are the contract figures stated in that brief (`11248000` and `16885000`); 8.1 has no posted cost estimate.
+
+Oct. 6, 2026 items 8.1 and 8.2 (added Dec. 8, 2026, experiment E2). Source: the Oct. 6 minutes, approved by Council Oct. 20, 2026 (signature block), pp. 8–11. Roll call: "Absent Councilmembers: None." Both items "carried unanimously" (10-0-1; Absent: Candelas), so yes = the other ten members. 8.1 amount is the loan commitment "of up to $5,700,000" (RES2026-318); 8.2 has no amount in the minutes.
