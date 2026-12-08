@@ -45,3 +45,7 @@ Lychee, in `.github/workflows/link-check.yml`, is the scheduled and pull-request
   `san-jose-source` repo. Every project is `review.status: "unverified"` until it's
   checked against its linked sources. Only verified facts move to
   `promised-vs-actual.csv` or a brief.
+
+## substack_copy.py (Dec 8, 2026)
+
+`python3 tools/substack_copy.py N [--edit] [--no-prefix]` writes `out/substack/brief-N.html` (ignored by git) with the Substack title, subtitle, an X post that fits 280 characters, and the body rendered from `content/brief-N.md`. Open the file, copy the article, paste it into Substack. Use `--edit` to keep the corrections list when updating a published post. This tool posts nothing. See AGENTS.md "Mirror edits".
