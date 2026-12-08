@@ -572,7 +572,7 @@ def json_ld(brief: Brief) -> str:
     crumb_label = (
         f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
         if brief.kind == "update"
-        else f"Brief #{brief.number}"
+        else brief.title
     )
     breadcrumbs = {
         "@type": "BreadcrumbList",
@@ -1065,7 +1065,7 @@ def brief_file_refs(briefs: Iterable[Brief]) -> dict[str, list[dict[str, str]]]:
         label = (
             f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
             if brief.kind == "update"
-            else f"Brief #{brief.number}"
+            else brief.title
         )
         refs.setdefault(file_no, []).append(
             {"label": label, "href": href, "timing": brief.eyebrow}

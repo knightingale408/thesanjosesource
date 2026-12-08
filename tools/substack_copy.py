@@ -4,7 +4,7 @@
 Usage:
     python3 tools/substack_copy.py 7                 # new post (no corrections list)
     python3 tools/substack_copy.py 4 --edit          # edit of a published post (keeps corrections)
-    python3 tools/substack_copy.py 7 --no-prefix     # title without "Brief #N — "
+    python3 tools/substack_copy.py 7 --prefix        # internal "Brief #N — " title (not for readers)
 
 Writes out/substack/brief-N.html. Open it in a browser, select the article
 body, copy, and paste into the Substack editor. Pasting rendered HTML keeps
@@ -48,7 +48,8 @@ def load(number: int) -> build.Brief:
     raise SystemExit(f"content/brief-{number}.md not found")
 
 
-def substack_title(brief: build.Brief, *, prefix: bool = True) -> str:
+def substack_title(brief: build.Brief, *, prefix: bool = False) -> str:
+    """Reader-facing title is the site headline (Jay, Dec 8: "Brief #" means nothing to readers)."""
     return f"Brief #{brief.number} — {brief.title}" if prefix else brief.title
 
 
@@ -125,10 +126,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("number", type=int)
     parser.add_argument("--edit", action="store_true", help="keep the corrections list (edit of a published post)")
-    parser.add_argument("--no-prefix", action="store_true", help='title without "Brief #N — "')
+    parser.add_argument("--prefix", action="store_true", help='add the internal "Brief #N — " (not for readers)')
     args = parser.parse_args(argv)
     brief = load(args.number)
-    page = render_page(brief, include_corrections=args.edit, prefix=not args.no_prefix)
+    page = render_page(brief, include_corrections=args.edit, prefix=args.prefix)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"brief-{args.number}.html"
     out.write_text(page, encoding="utf-8")
