@@ -313,7 +313,7 @@ def update_html(record: dict) -> str:
 def minutes_html(record: dict) -> str:
     """The Clerk's minutes for this item: the action as a quote, then the tally fields.
 
-    Every value comes from scripts/minutes_extract.py, which copies the
+    Every value comes from scripts/update_minutes.py, which copies the
     minutes word for word. The sentences here only label those fields.
     """
     draft = str(record.get("minutes_status") or "") != "approved"

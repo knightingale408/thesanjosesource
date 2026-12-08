@@ -205,3 +205,96 @@ def test_apply_minutes_update_updates_same_urls_and_passes_neutrality_lint(tmp_p
     pages = lint.iter_record_pages(tmp_path)
     assert pages
     assert lint.lint_files(pages) == []
+
+
+def test_apply_minutes_update_writes_votes_csv_without_overwriting_and_generates_spot_check(tmp_path: Path):
+    import csv
+
+    (tmp_path / "content" / "meetings").mkdir(parents=True)
+    (tmp_path / "content" / "items").mkdir(parents=True)
+    (tmp_path / "data").mkdir(parents=True)
+
+    # Seed existing votes.csv row for 6.1 that must NOT be overwritten
+    with (tmp_path / "data" / "votes.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["meeting_date", "item_number", "item_title", "money_amount", "outcome", *um.MEMBER_SLUGS, "minutes_status", "minutes_url", "brief_url"])
+        w.writerow(["2026-12-01", "6.1", "Existing manual row", "11248000", "approved", *(["yes"] * 11), "clerk_draft", SAMPLE_MINUTES_URL, ""])
+
+    meeting = {
+        "kind": "meeting",
+        "date": "2026-12-01",
+        "body": "City Council",
+        "state": "Outcome not posted",
+        "agenda_status": "Final",
+        "minutes_status": "Draft",
+        "legistar_url": "https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823",
+        "agenda_pdf": "https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A.pdf",
+        "minutes_pdf": "",
+        "as_of": "2026-12-03T17:45:03-08:00",
+        "amended": "",
+        "files": ["26-1195", "26-1251"],
+    }
+    items = [
+        {
+            "kind": "item",
+            "file": "26-1195",
+            "meeting": "2026-12-01",
+            "section": "Public Works",
+            "state": "Outcome not posted",
+            "agenda_number": "6.1",
+            "title": "Wastewater Plant HVAC Contract with Blocka Construction.",
+            "recommendation": "Award the $11,248,000 contract to Blocka Construction.",
+            "legistar_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8307102&GUID=8E675B70-06CB-4536-899A-9BB198C253D5",
+            "agenda_pdf": meeting["agenda_pdf"],
+            "minutes_pdf": "",
+            "as_of": meeting["as_of"],
+            "amended": "",
+            "attachments": [],
+        },
+        {
+            "kind": "item",
+            "file": "26-1251",
+            "meeting": "2026-12-01",
+            "section": "Housing",
+            "state": "Outcome not posted",
+            "agenda_number": "8.1",
+            "title": "Construction-Tax Exemption Ordinance for Affordable Housing.",
+            "recommendation": "Approve $500,000 affordable housing tax exemption ordinance.",
+            "legistar_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8323521&GUID=E7573319-D5C3-42EF-8B84-3686511EEBD6",
+            "agenda_pdf": meeting["agenda_pdf"],
+            "minutes_pdf": "",
+            "as_of": meeting["as_of"],
+            "amended": "",
+            "attachments": [],
+        },
+    ]
+    (tmp_path / "content" / "meetings" / "2026-12-01.md").write_text(lib.dump_record(meeting), encoding="utf-8")
+    for it in items:
+        (tmp_path / "content" / "items" / f"{it['file']}.md").write_text(lib.dump_record(it), encoding="utf-8")
+
+    res = um.apply_minutes_update(
+        tmp_path,
+        "2026-12-01",
+        minutes_url=SAMPLE_MINUTES_URL,
+        minutes_text=SAMPLE_MINUTES_TEXT,
+        update_date="2026-12-08",
+        as_of_stamp="2026-12-08T02:45:00-08:00",
+        apply=True,
+        write_votes=True,
+    )
+    assert any("added 2026-12-01 item 8.1" in n for n in res["vote_notes"])
+    assert any("item 6.1 differs" in n and "left as is" in n for n in res["vote_notes"])
+
+    with (tmp_path / "data" / "votes.csv").open(encoding="utf-8", newline="") as f:
+        rows = {r["item_number"]: r for r in csv.DictReader(f)}
+    # Existing 6.1 preserved untouched; new 8.1 derived with foley=absent
+    assert rows["6.1"]["item_title"] == "Existing manual row"
+    assert rows["6.1"]["foley"] == "yes"
+    assert rows["8.1"]["foley"] == "absent"
+    assert rows["8.1"]["mahan"] == "yes"
+    assert rows["8.1"]["minutes_status"] == "clerk_draft"
+
+    spot_path = tmp_path / "research" / "vote-checks" / "2026-12-01.md"
+    assert spot_path.is_file()
+    spot_text = spot_path.read_text(encoding="utf-8")
+    assert "26-1251" in spot_text and "foley: absent" in spot_text

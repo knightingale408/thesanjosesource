@@ -310,7 +310,7 @@ MEMO_QUOTE_KEYS = (
     "fiscal",
     "update",
     "update_note",
-    # Quotes from the Clerk's minutes (scripts/extract_minutes.py).
+    # Quotes from the Clerk's minutes (scripts/update_minutes.py).
     "minutes_action",
     "minutes_tally",
     "minutes_noes",

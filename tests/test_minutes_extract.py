@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import minutes_extract as mx  # noqa: E402
+import update_minutes as mx  # noqa: E402
 from lint_record_pages import lint_html  # noqa: E402
 from render_records import minutes_html  # noqa: E402
 
