@@ -188,7 +188,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -266,7 +266,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -345,7 +345,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -378,7 +378,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -456,7 +456,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -535,7 +535,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -567,7 +567,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -610,7 +610,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -622,19 +622,19 @@
       "budget_delta": {
         "delta": null,
         "percent": null,
-        "reason": "baseline record is not accepted; delta not published"
+        "reason": "baseline or current budget not reported"
       },
       "schedule_delta": {
         "months": null,
         "day_precision": false,
-        "reason": "baseline record is not accepted; delta not published"
+        "reason": "one side is year-only or not reported; delta not computed"
       },
       "review_status": "pending_review",
       "baseline": {
         "budget_usd": null,
         "budget_label": null,
-        "completion": null,
-        "completion_label": null,
+        "completion": "2024",
+        "completion_label": "FY 2023-24 (budget-document target)",
         "source_id": "sj-budget-in-brief",
         "source": {
           "source_id": "sj-budget-in-brief",
@@ -644,12 +644,12 @@
           "page_start": "11",
           "page_end": "",
           "source_document_url": "https://www.sanjoseca.gov/home/showdocument?id=48832",
-          "archived_document_url": "",
-          "retrieved_at": "2026-10-12",
-          "document_sha256": "",
+          "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-budget-in-brief.pdf",
+          "retrieved_at": "2026-12-06",
+          "document_sha256": "6e06dc4148f8e9042d61ee88cd809d5f066ab3cdd6cad7fd8a2ca6fc8a762b9b",
           "source_type": "budget_document"
         },
-        "review_status": "pending_review"
+        "review_status": "accepted_with_edits"
       },
       "position": {
         "budget": {
@@ -665,7 +665,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -708,7 +708,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },
@@ -765,7 +765,7 @@
             "page_end": "178",
             "source_document_url": "https://sanjose.legistar.com/LegislationDetail.aspx?ID=8279243&GUID=8D152870-7B18-47A8-8C9D-515B8A1D97CC",
             "archived_document_url": "https://github.com/knightingale408/thesanjosesource/blob/main/data/archive/sj-26-1076.pdf",
-            "retrieved_at": "2026-12-07",
+            "retrieved_at": "2026-12-06",
             "document_sha256": "e25d646a89913fca2289bc76b634ff4daf51f26a0bdfce553e66b6cac2d2e5e2",
             "source_type": "council_report"
           },

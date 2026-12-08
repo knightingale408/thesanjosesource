@@ -70,6 +70,16 @@ python3 build.py
 
 An item is in the running if the title, section, or recommendation matches ordinance, fee, rate, tax, budget, contract, housing entitlement, or utility, or if the recommendation or fiscal quote contains a dollar amount. The slate is the top eight. The first line of the Update is how many items are still outcome not posted, and the as-of time.
 
+## Minutes re-run (`update_minutes.py`, Step 7)
+
+After a meeting, check whether the City Clerk has posted minutes (`View.ashx?M=M&ID=...&GUID=...`) on the meeting page and update the same `/meetings/<date>/` and `/items/<file>/` files in place. If no minutes are posted yet, it leaves every state unchanged.
+
+```bash
+python3 scripts/update_minutes.py --meeting 2026-12-01           # dry-run check
+python3 scripts/update_minutes.py --meeting 2026-12-01 --apply   # write updates in place
+python3 build.py && python3 scripts/lint_record_pages.py
+```
+
 ## Lint
 
 ```bash
@@ -77,6 +87,21 @@ python3 scripts/lint_record_pages.py
 ```
 
 That checks the generated `items/` and `meetings/` pages only.
+
+## Lint-locked quote shortener (`shorten_recommendation.py`)
+
+Passing `--shorten` to `select_brief.py` (or running `python3 scripts/shorten_recommendation.py --meeting <YYYY-MM-DD>`) trims San José boilerplate from each picked recommendation quote:
+
+```bash
+python3 scripts/shorten_recommendation.py --meeting 2026-12-01
+python3 scripts/select_brief.py --meeting 2026-12-01 --shorten
+```
+
+Every shortened candidate — deterministic by default, or optional Gemini via `--use-model` when `GEMINI_API_KEY` is set — is checked by `verify_shortened()`:
+
+- Any numeric token (dollar figure, percentage, year, count) not present in the item's recommendation or fiscal extract is rejected.
+- Any neutrality-lint failure from `scripts/lint_record_pages.py` for the item's current `state` (disallowed outcome verbs when state is not `Recorded`, hard-banned words/phrases, unquoted `stakeholders`) is rejected.
+- Whenever a candidate fails either gate, the shortener falls back to the verbatim first sentence of the recommendation quote.
 
 ## Capture with history (`capture_legistar.py`)
 
