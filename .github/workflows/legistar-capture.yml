@@ -21,7 +21,7 @@ on:
       hash_documents:
         description: "Also download and hash PDFs (yes/no)"
         required: false
-        default: "no"
+        default: "yes"
 
 permissions:
   contents: write
@@ -58,12 +58,12 @@ jobs:
           UNTIL: ${{ github.event.inputs.until }}
           HASH_DOCS: ${{ github.event.inputs.hash_documents }}
         run: |
-          args=""
+          args="--body 'City Council' --body 'Planning Commission'"
           if [ -n "$SINCE" ]; then args="$args --since $SINCE"; fi
           if [ -n "$UNTIL" ]; then args="$args --until $UNTIL"; fi
-          if [ "$HASH_DOCS" = "yes" ]; then args="$args --hash-documents"; fi
+          if [ "${HASH_DOCS:-yes}" != "no" ]; then args="$args --hash-documents"; fi
           set +e
-          python3 scripts/capture_legistar.py $args
+          eval python3 scripts/capture_legistar.py $args
           code=$?
           set -e
           python3 scripts/capture_legistar.py --verify
@@ -74,7 +74,7 @@ jobs:
             cat capture-stats.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          # 2 = partial (some API calls failed); the ledger still records what worked.
+          # 0 = ok, 2 = partial (some API calls failed), 3 = total outage (fails red).
           if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
       - name: Commit the ledger to the data branch
         run: |

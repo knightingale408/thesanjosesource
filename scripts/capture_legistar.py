@@ -640,10 +640,17 @@ def main(argv: list[str] | None = None, fetch: Fetcher = http_fetch) -> int:
         run.finish("failed", error=repr(exc))
         raise
     api_failures = [f for f in run.failures if "webapi.legistar.com" in f]
-    status = "ok" if not api_failures else "partial"
+    if run.requests > 0 and run.failed >= run.requests:
+        status = "failed"
+    elif not api_failures:
+        status = "ok"
+    else:
+        status = "partial"
     summary = run.finish(status, error="; ".join(run.failures[:20]))
     print(json.dumps({k: summary[k] for k in ("run_id", "status", "requests", "failed_requests",
                                                "new_versions", "chain")}, indent=2))
+    if status == "failed":
+        return 3
     return 0 if status == "ok" else 2
 
 
