@@ -7,8 +7,8 @@ homepage_blurb: The City's revised plan for $11.7 million in 2021 federal HOME-A
 coverage_label: Before the Dec. 1 vote · Nov 23, 2026
 eyebrow: Before the Dec. 1 vote
 dek: Staff propose a City-run program for about 120 households; HUD did not approve the 2024 County-run plan. The federal money, awarded in 2021, must be spent by Sept. 30, 2030.
-meta_line: By J Gonzales · Nov. 23, 2026 · Corrected Nov. 27, 2026 · Updated Dec. 1, 2026
-date_modified: 2026-11-27
+meta_line: By J Gonzales · Nov. 23, 2026 · Corrected Nov. 27, 2026 · Updated Dec. 10, 2026
+date_modified: 2026-12-10
 ---
 
 **Update, December 1, 2026:** the Nov. 30 email deadline for this meeting has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m. The Dec. 8 Council memo reports the Planning Commission's Nov. 18 vote as 9-0-2. The original wording is under Corrections and updates.
@@ -60,7 +60,7 @@ CherryRoad Technologies runs the PeopleSoft system behind City human resources, 
 
 ## Since our last brief
 
-The Dec. 8 Council memo says the Planning Commission voted 9-0-2 on Nov. 18 (absent: Commissioners Bickford and Nguyen) to recommend the data center rules, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/). The Nov. 17 votes are in our [Nov. 20 brief](https://thesanjosesource.com/brief/4/).
+The Dec. 8 Council memo says the Planning Commission voted 9-0-2 on Nov. 18 (absent: Commissioners Bickford and Nguyen) to recommend the data center rules, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [our Dec. 8 preview](https://thesanjosesource.com/brief/6/). The Nov. 17 votes are in our [Nov. 20 brief](https://thesanjosesource.com/brief/4/).
 
 ## Coming up
 
@@ -87,9 +87,13 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
 
+### December 10, 2026: update
+
+- **Link text.** Was: "See Brief #6." Now: "See our Dec. 8 preview." Same link. Brief numbers are no longer used in text readers see. No facts, figures or sources changed.
+
 ### December 1, 2026: update
 
-- **Planning Commission.** Was: "As of Nov. 20, the City had not posted the Planning Commission's Nov. 18 recommendation on the data center rules; the minutes are listed but not yet linked." The Dec. 8 Council memo reports the vote as 9-0-2 (absent: Commissioners Bickford and Nguyen), with the change that the Commission, not the Planning Director, would make the first decision on permits (pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/).
+- **Planning Commission.** Was: "As of Nov. 20, the City had not posted the Planning Commission's Nov. 18 recommendation on the data center rules; the minutes are listed but not yet linked." The Dec. 8 Council memo reports the vote as 9-0-2 (absent: Commissioners Bickford and Nguyen), with the change that the Commission, not the Planning Director, would make the first decision on permits (pp. 20–21). See [our Dec. 8 preview](https://thesanjosesource.com/brief/6/).
 - **Nov. 30 deadline.** Was: "Email city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30" and "Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items." That deadline has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m.
 
 ### November 27, 2026: correction
