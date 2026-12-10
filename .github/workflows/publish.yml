@@ -94,6 +94,7 @@ jobs:
       (needs.release-approval.result == 'success' ||
       (needs.classify.outputs.new_content == 'false' && needs.release-approval.result == 'skipped')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: production
       url: https://thesanjosesource.com/
