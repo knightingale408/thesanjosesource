@@ -42,7 +42,7 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example #94, which waits for the domain move after Dec 12), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
 4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
-5. Other agents (Perplexity) never merge.
+5. Other agents (Perplexity, Grok bots) never merge, publish or post. On Dec 10, 2026 Jay made Claude's merging permanent: "Keep merging yes Claude is my second in command for the sjs project."
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
 7. Every merge gets a WORK LOG line: PR, checks passed, time.
 
@@ -66,6 +66,12 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 - `.github/scripts/publish.py` defines the deployment file list through `EXCLUDE_EXACT` and `EXCLUDE_PREFIX`, excluding repository-only files and directories. All other tracked files are uploaded to the public site; keep private notes, keys and drafts out of those paths.
 - `python3 build.py` rewrites `feed.xml` only when a brief item changed. The committed `lastBuildDate` stays put on a rebuild of the same briefs, so a clean `git diff` after `build.py` means the generated pages match the commit.
 - `.github/workflows/build-check.yml` runs that check on every pull request. A `content/` change that does not commit the regenerated `brief/`, `index.html`, `feed.xml` and `sitemap.xml` fails CI.
+
+## Operational conduct stays private (Jay, Dec 10, 2026)
+
+Jay: "I want all operational conduct considered secret info." Which AI tools, bots, agents, hosts, workflows and internal processes run The San Jose Source is kept off every reader-facing surface: the site, Substack, X, Facebook, print and emails. Public pages describe the reporting method (sources, fact-checking, labels, corrections), not the tooling. This replaces the Handbook rule that About pages state AI use openly.
+
+Two exceptions wait for Jay: the privacy note that names the web host's page-view counts, and past entries on /corrections/, which keep their original wording.
 
 ## Naming and labels (adopted Nov 18, 2026)
 
