@@ -2,12 +2,14 @@
 title: Council weighs Clear Channel airport ad deal to 2042
 description: A proposed 12-year extension of the airport's advertising agreement with Clear Channel Outdoor, what changed in the data center rules since our Nov. 20 brief, and the one material weakness in this year's audit.
 date: 2026-11-30
-date_modified: 2026-12-03
+date_modified: 2026-12-09
 series: Weekly brief
 homepage_blurb: The airport's advertising deal would run to 2042 with a higher guarantee; plus the data center rules and this year's audit, all on Dec. 8.
 eyebrow: Before the Dec. 8 vote
 dek: Staff estimate about $295 million for the Airport through 2042 and propose extending the current agreement rather than seeking new bids now.
 ---
+
+**Update, December 9, 2026:** the Dec. 7 email deadline for Dec. 8 items has passed. The original wording is under Corrections and updates.
 
 **Update, December 2, 2026:** the City's Dec. 8 [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4), updated Dec. 2, says items 8.1 and 10.2 (data center rules) will be heard last and not before 4:00 p.m., and that the 6 p.m. evening session is cancelled. The Council met Dec. 1; as of Dec. 2 the City had not posted its actions. The original wording is under Corrections and updates.
 
@@ -69,7 +71,7 @@ The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanj
 - Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items. That deadline has passed.
 - Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted its actions.
 - Wed., Dec. 2: the Rules Committee met.
-- Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items.
+- Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items. That deadline has passed.
 - Tue., Dec. 8, 1:30 p.m.: Council meeting. Data center items 8.1 and 10.2 are to be heard last and not before 4:00 p.m.
 
 ## Sources
@@ -84,6 +86,10 @@ The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanj
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 9, 2026: update
+
+- **What happens next.** Was: "Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items." That deadline has passed. Now the line adds "That deadline has passed." No facts, figures or sources changed.
 
 ### December 3, 2026: update
 
