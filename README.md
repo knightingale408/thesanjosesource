@@ -1,6 +1,6 @@
 > **Purpose:** Nonpartisan weekly brief on San José City Council spending — budgets, fees, promised-vs-actual tracking.
 > **Status:** Active — public at https://thesanjosesource.com
-> **Stack:** Static HTML/CSS/JS, a Python page build, GitHub Actions.
+> **Stack:** Static HTML/CSS/JS and a Python page build.
 
 ---
 
@@ -17,7 +17,7 @@ A free, nonpartisan weekly brief on San José City Council money decisions: budg
 
 ## What's in this repo
 
-This repo is the master copy of the website. Pages are static HTML, CSS and JS. Brief pages are generated from `content/brief-N.md`: run `python3 build.py` and commit the generated `brief/`, homepage, `feed.xml` and `sitemap.xml` in the same change. Rules for that live in `AGENTS.md`.
+This repo is the master copy of the website. Pages are static HTML, CSS and JS. Brief pages are generated from `content/brief-N.md`: run `python3 build.py` and commit the generated `brief/`, homepage, `feed.xml` and `sitemap.xml` in the same change.
 
 | Path | What it is |
 |---|---|
@@ -31,7 +31,7 @@ This repo is the master copy of the website. Pages are static HTML, CSS and JS. 
 | `content/`, `build.py` | Brief source and the script that builds the brief pages, homepage list, feed and sitemap |
 | `.nojekyll` | Kept so a static host serves the files as they are |
 
-The live site is https://thesanjosesource.com. This repo is not published through GitHub Pages.
+The live site is https://thesanjosesource.com.
 
 ## The data layer (repo-only, not published)
 
@@ -64,12 +64,7 @@ Working rules: updates are append-only, missing values are "not reported"
 
 ## How the site gets updated
 
-1. Change files here. One clear commit per change.
-2. Nothing goes public without Jay's explicit yes.
-3. After that yes, **all** site files from this repo are published to the live host (here.now) together, never a partial list.
-4. The live site is then checked to be byte-identical to the repo.
-
-The domain stays on here.now until it can be transferred (after Dec 12, 2026); after that it can point at GitHub Pages directly.
+Changes are reviewed before they go live. New briefs and pages are approved by the editor before publication; corrections are made openly, as described under Editorial rules below.
 
 ## Editorial rules
 
