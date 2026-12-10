@@ -744,8 +744,6 @@ def render_brief_page(brief: Brief) -> str:
           ·
           <a href="https://thesanjosesource.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
           ·
-          <a href="https://github.com/knightingale408/thesanjosesource" target="_blank" rel="noopener noreferrer">GitHub</a>
-          ·
           <a href="/corrections/">Corrections</a>
           ·
           <a href="/feed.xml">RSS</a>
