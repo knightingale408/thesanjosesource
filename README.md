@@ -78,7 +78,3 @@ The domain stays on here.now until it can be transferred (after Dec 12, 2026); a
 - **"Promised" means the City's own published targets,** not contractual commitments. Delays and budget differences are calculated only when City documents give exact dates or amounts; otherwise the cell says *not stated*.
 - **Corrections go at the top** of the affected page, and every change to a published page is listed with the original wording.
 - **Blank data fields don't prove anything.** Before saying a vote or figure was "not posted," check the meeting's minutes and attachments.
-
-## AI assistance
-
-Research, drafting and source checks are done with AI tools (Claude, Grok and others). A person reviews every claim against the linked source and approves every page before it goes live.
