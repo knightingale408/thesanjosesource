@@ -292,7 +292,9 @@ def inline_markdown(text: str) -> str:
         placeholders.append(match.group(0))
         return f"\x00{len(placeholders) - 1}\x00"
 
-    text = re.sub(r"`([^`]+)`", lambda m: html.escape(m.group(1)), text)
+    # Code spans are stashed and escaped once on restore. Escaping them here and
+    # again with the rest of the line turned "&" into a visible "&amp;" (Dec 8, 2026).
+    text = re.sub(r"`([^`]+)`", stash, text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", stash, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
@@ -303,12 +305,15 @@ def inline_markdown(text: str) -> str:
     def restore(match: re.Match[str]) -> str:
         idx = int(match.group(1))
         link = placeholders[idx]
+        if link.startswith("`") and link.endswith("`"):
+            return html.escape(link[1:-1], quote=False)
         m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", link)
         if not m:
             return link
         label, url = m.group(1), m.group(2)
         attrs = external_link_attrs(url)
-        return f'<a href="{html.escape(url, quote=True)}"{attrs}>{html.escape(label)}</a>'
+        label_html = re.sub(r"\x00(\d+)\x00", restore, html.escape(label))
+        return f'<a href="{html.escape(url, quote=True)}"{attrs}>{label_html}</a>'
 
     text = re.sub(r"\x00(\d+)\x00", restore, text)
     return text
@@ -567,7 +572,7 @@ def json_ld(brief: Brief) -> str:
     crumb_label = (
         f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
         if brief.kind == "update"
-        else f"Brief #{brief.number}"
+        else brief.title
     )
     breadcrumbs = {
         "@type": "BreadcrumbList",
@@ -726,6 +731,7 @@ def render_brief_page(brief: Brief) -> str:
       <div class="wrap footer__inner">
         <p class="footer__brand">The San Jose Source</p>
         <p class="footer__by">By J Gonzales · Nonpartisan · Record-linked</p>
+        <p class="footer__by">© 2026 J Gonzales · Brief text: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Site code and data pipeline: all rights reserved</p>
         <p class="footer__by">
           <a href="https://thesanjosesource.com/">www.TheSanJoseSource.com</a>
         </p>
@@ -1059,7 +1065,7 @@ def brief_file_refs(briefs: Iterable[Brief]) -> dict[str, list[dict[str, str]]]:
         label = (
             f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
             if brief.kind == "update"
-            else f"Brief #{brief.number}"
+            else brief.title
         )
         refs.setdefault(file_no, []).append(
             {"label": label, "href": href, "timing": brief.eyebrow}

@@ -70,6 +70,16 @@ python3 build.py
 
 An item is in the running if the title, section, or recommendation matches ordinance, fee, rate, tax, budget, contract, housing entitlement, or utility, or if the recommendation or fiscal quote contains a dollar amount. The slate is the top eight. The first line of the Update is how many items are still outcome not posted, and the as-of time.
 
+## Minutes re-run (`update_minutes.py`, Step 7)
+
+After a meeting, check whether the City Clerk has posted minutes (`View.ashx?M=M&ID=...&GUID=...`) on the meeting page and update the same `/meetings/<date>/` and `/items/<file>/` files in place. If no minutes are posted yet, it leaves every state unchanged.
+
+```bash
+python3 scripts/update_minutes.py --meeting 2026-12-01           # dry-run check
+python3 scripts/update_minutes.py --meeting 2026-12-01 --apply   # write updates in place
+python3 build.py && python3 scripts/lint_record_pages.py
+```
+
 ## Lint
 
 ```bash
@@ -77,6 +87,21 @@ python3 scripts/lint_record_pages.py
 ```
 
 That checks the generated `items/` and `meetings/` pages only.
+
+## Lint-locked quote shortener (`shorten_recommendation.py`)
+
+Passing `--shorten` to `select_brief.py` (or running `python3 scripts/shorten_recommendation.py --meeting <YYYY-MM-DD>`) trims San José boilerplate from each picked recommendation quote:
+
+```bash
+python3 scripts/shorten_recommendation.py --meeting 2026-12-01
+python3 scripts/select_brief.py --meeting 2026-12-01 --shorten
+```
+
+Every shortened candidate — deterministic by default, or optional Gemini via `--use-model` when `GEMINI_API_KEY` is set — is checked by `verify_shortened()`:
+
+- Any numeric token (dollar figure, percentage, year, count) not present in the item's recommendation or fiscal extract is rejected.
+- Any neutrality-lint failure from `scripts/lint_record_pages.py` for the item's current `state` (disallowed outcome verbs when state is not `Recorded`, hard-banned words/phrases, unquoted `stakeholders`) is rejected.
+- Whenever a candidate fails either gate, the shortener falls back to the verbatim first sentence of the recommendation quote.
 
 ## Capture with history (`capture_legistar.py`)
 
@@ -97,3 +122,29 @@ python3 scripts/capture_legistar.py --verify                  # check every ledg
 - **Exit codes:** 0 ok; 2 partial (some API calls failed; what worked is kept and the failures are in `runs.error`).
 - **What an empty field means:** the `requests` table shows exactly what Legistar returned and when. An empty votes list is evidence of what the data feed showed at that time, not of what happened at the meeting. Check the minutes before writing "not posted".
 - **Schedule:** `.github/workflows/legistar-capture.yml` runs it every 6 hours and commits only the ledger to the branch `data/legistar-capture` (never `main`, so it never starts Publish site).
+
+## Capture lines on item pages (`capture_status.py`, Jay, Dec 7, 2026)
+
+Each item page has an "Our copy of the record" block: when we first saved the City's data-feed record, when a successful capture run last covered its meeting, and any differences from the first copy (attachments added, removed or renamed; title, agenda number or action changes). Copies that differ only in Legistar's housekeeping fields (row versions, last-modified times, sort and sequence numbers) are not listed. The block never says what changed inside a document.
+
+```bash
+git fetch origin data/legistar-capture
+python3 scripts/capture_status.py --ref origin/data/legistar-capture   # writes data/capture/item-status.json
+python3 build.py
+```
+
+Commit `data/capture/item-status.json` with the rebuilt item pages. Refresh it when a brief or record pull PR is made; it does not update itself yet.
+
+## Outcomes from the Clerk's minutes
+
+Legistar's data feed often has no action name and no vote rows for weeks after a meeting. The City Clerk's minutes do. After a meeting's minutes are posted (the meeting file has a `minutes_pdf`), quote each item's action and tally:
+
+```bash
+python3 -m pip install pypdf
+python3 scripts/extract_minutes.py --since 2026-11-17 --until 2026-12-01 --votes
+python3 build.py
+```
+
+Items are matched by agenda number, and the words after the number must match the item's title, so a wrong or shifted PDF matches nothing. Each matched item gets `minutes_action` (every "Action:" paragraph, word for word), `minutes_tally`, the named noes/absent/recused/abstained, the motion and second (the consent calendar's motion for consent items), the printed page, and `minutes_status` (`clerk_draft` until Legistar shows the minutes as Final). Per-member votes are derived only when the tally adds up to 11 and names every non-yes member. `--votes` adds money items to `data/votes.csv` and never overwrites an existing row; a difference is printed for a person to check.
+
+The workflow `.github/workflows/record-outcomes.yml` does all of this on Wednesdays (and on demand) and pushes the result to a `data/outcomes-<date>` branch for a pull request.

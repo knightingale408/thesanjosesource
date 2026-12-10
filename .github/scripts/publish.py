@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Publish ALL site files from this repo to Cloudflare Pages, then verify the live site.
 
-Run by .github/workflows/publish.yml after Jay approves the `production`
-deployment. Never publishes a partial file list. Requires CLOUDFLARE_API_TOKEN
-and CLOUDFLARE_ACCOUNT_ID in the production environment secrets; secrets never
+Run by .github/workflows/publish.yml (after `classify` / `release-approval`).
+Never publishes a partial file list. Requires CLOUDFLARE_API_TOKEN and
+CLOUDFLARE_ACCOUNT_ID in the `production` environment secrets; secrets never
 leave GitHub's secret store and are never printed.
 """
 from __future__ import annotations
@@ -37,6 +37,7 @@ EXCLUDE_EXACT = {
     "DATA_DICTIONARY.md",
     "CONTRIBUTING.md",
     "CORRECTIONS.md",
+    "LICENSE.md",
     ".cursorrules",
     "promised-vs-actual.csv",
 }

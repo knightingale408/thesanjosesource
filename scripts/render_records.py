@@ -78,6 +78,7 @@ def footer() -> str:
       <div class="wrap footer__inner">
         <p class="footer__brand">The San Jose Source</p>
         <p class="footer__by">By J Gonzales · Nonpartisan · Record-linked</p>
+        <p class="footer__by">© 2026 J Gonzales · Brief text: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Site code and data pipeline: all rights reserved</p>
         <p class="footer__by">
           <a href="https://thesanjosesource.com/">www.TheSanJoseSource.com</a>
         </p>
@@ -309,6 +310,43 @@ def update_html(record: dict) -> str:
     )
 
 
+def minutes_html(record: dict) -> str:
+    """The Clerk's minutes for this item: the action as a quote, then the tally fields.
+
+    Every value comes from scripts/minutes_extract.py, which copies the
+    minutes word for word. The sentences here only label those fields.
+    """
+    draft = str(record.get("minutes_status") or "") != "approved"
+    kind = "draft minutes" if draft else "minutes"
+    pdf = str(record.get("minutes_pdf") or "").strip()
+    page = str(record.get("minutes_page") or "").strip()
+    where = f", page {esc(page)}" if page else ""
+    link = f" ({external(pdf, 'PDF')}{where})" if pdf else (f" (page {esc(page)})" if page else "")
+    parts = [f"<p>The City Clerk’s {kind}{link} record this action:</p>",
+             quote_html(str(record.get("minutes_action") or ""))]
+    tally = str(record.get("minutes_tally") or "").strip()
+    facts: list[str] = []
+    if tally:
+        facts.append(f"Vote as printed: {esc(tally)}.")
+    for field, label in (("minutes_noes", "Noes"), ("minutes_absent", "Absent"),
+                         ("minutes_recused", "Recused"), ("minutes_abstain", "Abstained")):
+        names = str(record.get(field) or "").strip()
+        if names:
+            facts.append(f"{label}: {esc(names)}.")
+    motion = str(record.get("minutes_motion") or "").strip()
+    second = str(record.get("minutes_second") or "").strip()
+    if motion and second:
+        if record.get("minutes_motion_scope") == "consent":
+            facts.append(f"Consent calendar motion by {esc(motion)}, seconded by {esc(second)}.")
+        else:
+            facts.append(f"Motion by {esc(motion)}, seconded by {esc(second)}.")
+    if facts:
+        parts.append(f"<p>{' '.join(facts)}</p>")
+    if draft:
+        parts.append("<p>The Council has not yet voted to accept these draft minutes.</p>")
+    return "\n          ".join(parts)
+
+
 def memo_html(record: dict) -> str:
     """Three boxes. The recommendation and fiscal text are quotes, not a rewrite."""
     memo_from = str(record.get("memo_from") or "").strip()
@@ -337,7 +375,9 @@ def memo_html(record: dict) -> str:
     else:
         recommend_body = "<p>No staff memorandum is in the public record for this file.</p>"
 
-    if state == "Recorded":
+    if state == "Recorded" and str(record.get("minutes_action") or "").strip():
+        record_body = minutes_html(record)
+    elif state == "Recorded":
         record_body = "<p>State: Recorded.</p>"
     elif as_of:
         record_body = f"<p>Not in the public record as of {esc(as_of)}.</p>"
@@ -411,12 +451,64 @@ def covered_in_html(refs: list[dict[str, str]], root: str) -> str:
     )
 
 
+def capture_html(status: dict | None) -> str:
+    """Our timestamped copy of the City's data-feed record (scripts/capture_status.py)."""
+    if not status or not status.get("first_captured"):
+        return ""
+
+    def day(value: str) -> str:
+        return long_date(parse_iso_date(value)) if value else ""
+
+    lines = [
+        "          <p>The San Jose Source saves a timestamped copy of this file\u2019s record from "
+        "Legistar\u2019s public data feed several times a day, and keeps every earlier copy.</p>",
+        f"          <p><strong>First saved.</strong> {esc(day(status['first_captured']))}</p>",
+    ]
+    if status.get("last_checked"):
+        lines.append(f"          <p><strong>Last checked.</strong> {esc(day(status['last_checked']))}</p>")
+    changes = status.get("changes") or []
+    if changes:
+        rows = []
+        for change in changes:
+            what = "; ".join(str(w) for w in change.get("what") or [])
+            rows.append(f"<li>{esc(day(str(change.get('date') or '')))}: {esc(what)}</li>")
+        lines.append(
+            "          <p><strong>Differences from the first copy.</strong></p>\n"
+            "          <ul>\n            " + "\n            ".join(rows) + "\n          </ul>"
+        )
+    else:
+        lines.append("          <p><strong>Differences from the first copy.</strong> None seen.</p>")
+    lines.append(
+        "          <p>These are differences in the City\u2019s data-feed record (titles, attachment "
+        "names and the attachment list). They do not show what changed inside a document.</p>"
+    )
+    return (
+        '\n        <section class="brief-block reveal" data-reveal aria-labelledby="capture-title">\n'
+        '          <h2 id="capture-title" class="brief-block__title">Our copy of the record</h2>\n'
+        + "\n".join(lines)
+        + "\n        </section>"
+    )
+
+
+def load_capture_status(root: Path) -> dict:
+    path = root / "data" / "capture" / "item-status.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    items = data.get("items") if isinstance(data, dict) else None
+    return items if isinstance(items, dict) else {}
+
+
 def render_item(
     record: dict,
     *,
     depth: int,
     head_extras: str,
     brief_refs: list[dict[str, str]] | None = None,
+    capture: dict | None = None,
 ) -> str:
     file_number = str(record["file"])
     meeting = str(record.get("meeting") or "")
@@ -483,7 +575,7 @@ def render_item(
         <section class="brief-block reveal" data-reveal aria-labelledby="record-title">
           <h2 id="record-title" class="brief-block__title">Official record</h2>
 {facts}
-        </section>{memo_html(record)}{link_block}{coverage_block}{subscribe_cta_html(root)}
+        </section>{memo_html(record)}{link_block}{capture_html(capture)}{coverage_block}{subscribe_cta_html(root)}
         {generated_line()}
         <div class="brief__cta reveal" data-reveal>
           {back}<a class="btn btn--outline" href="{root}items/">All files</a>
@@ -824,6 +916,7 @@ def render_all(
         return 0
     by_file = item_map(items)
     refs_map = brief_refs or {}
+    capture_map = load_capture_status(root)
     count = 0
     for record in meetings:
         meeting = str(record["date"])
@@ -844,6 +937,7 @@ def render_all(
                 depth=2,
                 head_extras=head_extras,
                 brief_refs=refs_map.get(file_number),
+                capture=capture_map.get(file_number),
             ),
         )
         print(f"Wrote {out.relative_to(root)}")

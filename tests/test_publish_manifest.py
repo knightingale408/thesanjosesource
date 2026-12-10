@@ -21,6 +21,7 @@ def test_site_files_excludes_repo_only_paths_and_includes_public_assets():
         "README.md",
         "AGENTS.md",
         "CLAUDE.md",
+        "LICENSE.md",
         "build.py",
         "check_links.py",
         "docs/cloudflare-cutover.md",

@@ -27,4 +27,6 @@ Notes:
 | `sj-budget-in-brief` | `https://www.sanjoseca.gov/home/showdocument?id=48832` returns HTTP 403 to automated downloads. Needs a browser download. |
 | `sj-26-1076` | The tracker cites Annual Report pp. 19, 117, 178. The 26-1076 Legistar record attaches only a 13-page presentation (`c455ea91…`), which is not the file used. The full Annual Report is on sanjoseca.gov, which blocks automated downloads. Needs a browser download. |
 
+Update, Dec. 7, 2026: `sj-26-1076` is no longer open. Jay supplied the full 380-page 2025-2026 Annual Report (City Manager's transmittal memo dated Sept. 30, 2026). It is archived at `data/archive/sj-26-1076.pdf`, SHA-256 `e25d646a…`. The pages the tracker cites match it: memo p. 19, Section IV pp. 117 and 178 (PDF pp. 23, 153, 214). The memo's p. 26 names the "2027-2029 Proposed Biennial Capital Budget" for Fire Station 36's remaining $3.5 million, and Section IV p. 178 names the "2027-2028 Proposed Capital Budget". The accepted FS 36 row quotes p. 178. Not changed.
+
 Archive copies: none of the 9 records has one yet. Saving them is a public action and needs Jay's approval.
