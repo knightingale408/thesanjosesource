@@ -60,7 +60,7 @@ Material corrections are never silent. See `CORRECTIONS.md`. Small
 typographic fixes do not need a correction note; the boundary is: if a
 reader could have relied on the old value, it gets a note.
 
-## AI-assisted extraction
+## Automated extraction
 
 Automated extraction proposes; it never publishes. Every extracted value
 carries `review_status`. Only `accepted` or `accepted_with_edits` records

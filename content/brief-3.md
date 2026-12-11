@@ -2,13 +2,13 @@
 title: San José wastewater bid comes in 15% over estimate; staff cite limited competition and a construction surge
 description: On Nov. 17 the San José City Council considers an $11,248,000 heating and cooling contract and a Black & Veatch adviser agreement of up to $16,885,000 at the Regional Wastewater Facility, and a proposal from the Mayor and four councilmembers to pause data center approvals.
 date: 2026-11-15
-date_modified: 2026-11-17
+date_modified: 2026-12-10
 series: Weekly brief
 homepage_blurb: Two wastewater plant contracts, one bid 15% over the City's estimate, and a proposed pause on data center approvals.
 coverage_label: Decided Nov. 17 · Nov 15, 2026
 eyebrow: Decided Nov. 17
 dek: Only two contractors bid on an $11,248,000 heating and cooling contract. Staff say limited competition and a local construction surge, including data center development, may have pushed bids higher.
-meta_line: By J Gonzales · Nov. 15, 2026 · Updated Dec. 1, 2026
+meta_line: By J Gonzales · Nov. 15, 2026 · Updated Dec. 10, 2026
 ---
 
 **Update, December 1, 2026:** the Nov. 17 meeting has been held. The Council awarded the heating contract and approved the adviser agreement, both 9-0-2 (Absent: Foley, Cohen), adopted Ordinance No. 31369, and approved the data center pause, 10-0-1 (Absent: Foley). The original wording is under Corrections and updates.
@@ -75,7 +75,7 @@ Replacing wastewater equipment that is 30 to 60 years old is necessary, and the 
 - Monday, Nov. 16, 1:30 p.m.: the [Council study session on affordability](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1423841&GUID=15E8A959-832D-402A-81F8-B0CF5E31AD4C&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF) was on the calendar. That date has passed. The agenda said no votes, and public comment on the agenda topic only.
 - Monday, Nov. 16, 5 p.m.: the deadline for emailed comments on the Nov. 17 items has passed.
 - Tuesday, Nov. 17, 1:30 p.m.: the [Council meeting](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427102&GUID=37A5F823-E6C9-4107-A62A-D0C631E299B3&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF) was held. The votes are in the [draft minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427102&GUID=37A5F823-E6C9-4107-A62A-D0C631E299B3&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF), which are not yet finalized, and on the [Nov. 17 meeting page](https://thesanjosesource.com/meetings/2026-11-17/).
-- Tuesday, Dec. 8: Council takes up data center standards and an urgency ordinance. The pause passed Nov. 17, 10-0-1 (Absent: Foley). See [Brief #6](https://thesanjosesource.com/brief/6/).
+- Tuesday, Dec. 8: Council takes up data center standards and an urgency ordinance. The pause passed Nov. 17, 10-0-1 (Absent: Foley). See [our Dec. 8 preview](https://thesanjosesource.com/brief/6/).
 
 ## Sources
 
@@ -92,6 +92,10 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
 
+### December 10, 2026: update
+
+- **Link text.** Was: "See Brief #6." Now: "See our Dec. 8 preview." Same link. Brief numbers are no longer used in text readers see. No facts, figures or sources changed.
+
 ### December 1, 2026: update
 
 - **Label.** Was: "Before the Nov. 17 vote." Now: "Decided Nov. 17."
@@ -100,7 +104,7 @@ We keep a public record of every change to a published brief. Original wording i
 - **Apple ordinance.** Was: "passed for publication Nov. 10 and is up for final adoption Nov. 17 as Ordinance No. 31369." Ordinance No. 31369 was adopted Nov. 17 (draft minutes, item 2.2).
 - **Oct. 20 minutes.** Was: "The Oct. 20 results below are from draft minutes, not yet formally approved." The Council approved those minutes on Nov. 17, 9-0-2 (Absent: Foley, Cohen) (draft minutes, item 2.1). The Nov. 17 minutes are not yet finalized.
 - **What happens next.** The Nov. 16 study session, the Nov. 16 email deadline, and the Nov. 17 meeting were listed as upcoming. Those dates have passed. The Nov. 17 votes are linked above.
-- **Dec. 8.** Was: "Council takes up data center standards and an urgency ordinance, if the pause proposal passes Tuesday." The pause passed Nov. 17, 10-0-1 (Absent: Foley). See [Brief #6](https://thesanjosesource.com/brief/6/).
+- **Dec. 8.** Was: "Council takes up data center standards and an urgency ordinance, if the pause proposal passes Tuesday." The pause passed Nov. 17, 10-0-1 (Absent: Foley). See [our Dec. 8 preview](https://thesanjosesource.com/brief/6/).
 - **J Gonzales's take.** Unchanged. It was written before the Nov. 17 vote.
 
 ### November 26, 2026: update (links)

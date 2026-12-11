@@ -7,8 +7,8 @@ homepage_blurb: The proposed data center rules carry two new fees and a staff re
 coverage_label: Before the Dec. 8 vote · Nov 20, 2026
 eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
-meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 3, 2026
-date_modified: 2026-12-03
+meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 10, 2026
+date_modified: 2026-12-10
 ---
 
 **Update, December 2, 2026:** the Council met Tuesday, Dec. 1. As of Dec. 2, the City had not posted minutes or actions for that meeting. The original wording is under Corrections and updates.
@@ -45,7 +45,7 @@ The staff report, dated Nov. 6, sets a Dec. 8 first vote, a Dec. 15 second vote,
 
 On Nov. 17, the Council approved a [proposal from the Mayor and four councilmembers](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8319338&GUID=36D6A965-5868-43B5-913F-38A06F3E770E) to pause approvals for "data centers or large energy use projects" and bring back an "urgency ordinance" on Dec. 8 so the rules take effect "immediately upon adoption" ([memo](https://legistar.granicus.com/sanjose/attachments/606a2feb-7963-48e4-af7d-ded74f42e041.pdf), p. 1; [draft minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427102&GUID=37A5F823-E6C9-4107-A62A-D0C631E299B3&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF), item 8.1). If the Council adopts the urgency ordinance Dec. 8, the rules take effect immediately and the February date would no longer apply.
 
-The Planning Commission reviewed the rules Nov. 18 ([agenda](https://www.sanjoseca.gov/home/showpublisheddocument/136115/639301740849900000), item 5.a). The Dec. 8 Council memo says the Commission voted 9-0-2 (absent: Commissioners Bickford and Nguyen) to recommend approval, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/).
+The Planning Commission reviewed the rules Nov. 18 ([agenda](https://www.sanjoseca.gov/home/showpublisheddocument/136115/639301740849900000), item 5.a). The Dec. 8 Council memo says the Commission voted 9-0-2 (absent: Commissioners Bickford and Nguyen) to recommend approval, with one change: the Commission, not the Planning Director, would make the first decision on permits ([memo](https://legistar.granicus.com/sanjose/attachments/1f91a012-95c1-4ffe-90af-4e20d6c6ec86.pdf), pp. 20–21). See [our Dec. 8 preview](https://thesanjosesource.com/brief/6/).
 
 ## Also from City Hall
 
@@ -96,6 +96,10 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
 
+### December 10, 2026: update
+
+- **Link text.** Was: "See Brief #6." Now: "See our Dec. 8 preview." Same link. Brief numbers are no longer used in text readers see. No facts, figures or sources changed.
+
 ### December 3, 2026: update
 
 - **Page description.** Was: "With no Council meeting Nov. 24, a look at the fees and revenue in San José's proposed data center standards, which go to the Council Dec. 8, plus the Dec. 1 agenda and how members voted Nov. 17." Now: "Fees and revenue in San José's proposed data center standards, and how members voted Nov. 17." The headline is unchanged.
@@ -108,7 +112,7 @@ We keep a public record of every change to a published brief. Original wording i
 ### December 1, 2026: update
 
 - **Headline.** Was: "San José data center rules would charge $50,000 per megawatt." The Dec. 8 Council memo sets the Energy Reliability Fee at $50,101 per megawatt (p. 2). The Planning Commission staff report's words, "initially at $50,000 per megawatt," stay in the body as the then-source.
-- **Planning Commission.** Was: "As of Nov. 20, the City has not posted the commission's recommendation; we will add it when it does." The Dec. 8 Council memo reports the Nov. 18 vote as 9-0-2 (absent: Commissioners Bickford and Nguyen), with the change that the Commission, not the Planning Director, would make the first decision on permits (pp. 20–21). See [Brief #6](https://thesanjosesource.com/brief/6/).
+- **Planning Commission.** Was: "As of Nov. 20, the City has not posted the commission's recommendation; we will add it when it does." The Dec. 8 Council memo reports the Nov. 18 vote as 9-0-2 (absent: Commissioners Bickford and Nguyen), with the change that the Commission, not the Planning Director, would make the first decision on permits (pp. 20–21). See [our Dec. 8 preview](https://thesanjosesource.com/brief/6/).
 - **Nov. 30 deadline.** Was, in the how-to note and in What happens next: "Email city.clerk@sanjoseca.gov by 5 p.m. Monday, Nov. 30" and "Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items." That deadline has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m.
 
 ### December 1, 2026: correction
