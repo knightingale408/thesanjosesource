@@ -87,7 +87,7 @@ def render_substack_embed(*, heading: bool = True) -> str:
     if heading:
         title = (
             '          <p class="substack-embed__label">'
-            "Get the free weekly brief</p>\n"
+            "Get the free brief every Council week</p>\n"
         )
     return (
         f"{title}"
