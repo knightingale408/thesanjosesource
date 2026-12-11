@@ -8,7 +8,7 @@ coverage_label: Promised vs. Actual · Oct 15, 2026
 eyebrow: Promised vs. Actual
 body_format: html
 og_title: San José fire stations and police training center
-og_description: What the City first planned for four Measure T public-safety buildings (Fire Stations 8, 32 and 36 and the Police Training and Academy Facility) and where each stands today, in the City's own words. www.TheSanJoseSource.com
+og_description: Measure T fire stations and the police training center — first targets, budgets, and where each project stands in the City record.
 page_title: San José fire stations and police training center — The San Jose Source
 meta_line: By J Gonzales · Oct. 15, 2026 · Updated Dec. 3, 2026
 date_modified: 2026-12-03
