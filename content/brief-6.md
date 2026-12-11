@@ -2,12 +2,14 @@
 title: Council weighs Clear Channel airport ad deal to 2042
 description: A proposed 12-year extension of the airport's advertising agreement with Clear Channel Outdoor, what changed in the data center rules since our Nov. 20 brief, and the one material weakness in this year's audit.
 date: 2026-11-30
-date_modified: 2026-12-09
+date_modified: 2026-12-10
 series: Weekly brief
 homepage_blurb: The airport's advertising deal would run to 2042 with a higher guarantee; plus the data center rules and this year's audit, all on Dec. 8.
 eyebrow: Before the Dec. 8 vote
 dek: Staff estimate about $295 million for the Airport through 2042 and propose extending the current agreement rather than seeking new bids now.
 ---
+
+**Update, December 10, 2026:** the Council met Tuesday, Dec. 8. As of Dec. 10, the City had not posted minutes or actions for that meeting. The original wording is under Corrections and updates.
 
 **Update, December 9, 2026:** the Dec. 7 email deadline for Dec. 8 items has passed. The original wording is under Corrections and updates.
 
@@ -15,7 +17,7 @@ dek: Staff estimate about $295 million for the Airport through 2042 and propose 
 
 **Update, December 1, 2026:** the annual-audit heading now includes item 9.1, which the Dec. 8 agenda hears with items 3.3 and 3.4. The Nov. 30 email deadline for the Dec. 1 meeting has passed. The original wording is under Corrections and updates.
 
-**How to weigh in:** The Council meets **Tuesday, Dec. 8, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Items 5.1 (airport advertising), 8.1 and 10.2 (data center rules, heard together, last and not before 4:00 p.m.) and 3.3, 3.4 and 9.1 (annual audit, heard together). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 7**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf), p. 4). As of Nov. 29, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) showed eComment as "Not available."
+**How to weigh in:** The Council met **Tuesday, Dec. 8**. As of Dec. 10, the City had not posted minutes or actions for that meeting. Its agenda listed items 5.1 (airport advertising), 8.1 and 10.2 (data center rules, heard together, last and not before 4:00 p.m.) and 3.3, 3.4 and 9.1 (annual audit, heard together). The email deadline was **5 p.m. Monday, Dec. 7**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8127_A_City_Council_26-12-08_Agenda.pdf), p. 4). That deadline has passed. As of Nov. 29, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) showed eComment as "Not available."
 
 ## What matters this week
 
@@ -72,7 +74,7 @@ The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanj
 - Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted its actions.
 - Wed., Dec. 2: the Rules Committee met.
 - Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items. That deadline has passed.
-- Tue., Dec. 8, 1:30 p.m.: Council meeting. Data center items 8.1 and 10.2 are to be heard last and not before 4:00 p.m.
+- Tue., Dec. 8: the Council met. Data center items 8.1 and 10.2 were set to be heard last and not before 4:00 p.m. As of Dec. 10, the City had not posted minutes or actions for that meeting.
 
 ## Sources
 
@@ -86,6 +88,11 @@ The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanj
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 10, 2026: update
+
+- **How to weigh in.** Was: "The Council meets Tuesday, Dec. 8, 1:30 p.m., at City Hall or by Zoom. Items 5.1 (airport advertising)…" and "Email city.clerk@sanjoseca.gov by 5 p.m. Monday, Dec. 7, with the item number in the subject line." Now: "The Council met Tuesday, Dec. 8." with a note that, as of Dec. 10, the City had not posted minutes or actions for that meeting; "Its agenda listed items 5.1…"; and "The email deadline was 5 p.m. Monday, Dec. 7… That deadline has passed."
+- **What happens next.** Was: "Tue., Dec. 8, 1:30 p.m.: Council meeting. Data center items 8.1 and 10.2 are to be heard last and not before 4:00 p.m." Now: "Tue., Dec. 8: the Council met. Data center items 8.1 and 10.2 were set to be heard last and not before 4:00 p.m." with the same note. No facts, figures or sources changed.
 
 ### December 9, 2026: update
 
