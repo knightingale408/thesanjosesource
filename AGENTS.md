@@ -121,6 +121,8 @@ City servers never decide whether a brief goes out.
 
 ## Before you open a PR
 
+**PR titles for content publishing (Jay, Dec 10, 2026; standing).** Every PR that publishes or changes reader-facing content (briefs, Updates, item and meeting pages, corrections, About, tracker, homepage) gets a title in ALL CAPS that names what it is and the intended merge and publish date and time in Pacific time. Example: `BRIEF: DATA CENTER FEES — MERGE SUN DEC 13 7 PM PT, PUBLISH MON DEC 14 9:30 AM PT`. If a PR waits on Jay, say so and give the target: `... — JAY DECIDES, TARGET MERGE SUN DEC 13 7 PM PT`. When the plan moves, rename the PR in the same step. Workflow, data-only and docs PRs keep plain titles.
+
 1. `python3 build.py`
 2. `python3 check_links.py content/brief-N.md` for any brief you touched (or `brief/N/index.html` after building)
 3. One clear commit per change, written in plain English
