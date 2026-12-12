@@ -59,11 +59,26 @@ def test_item_pages_have_descriptive_titles_json_ld_and_subscribe_cta():
 def test_meeting_pages_have_descriptive_titles_json_ld_and_subscribe_cta():
     path = ROOT / "meetings" / "2026-12-08" / "index.html"
     html = path.read_text(encoding="utf-8")
-    assert "<title>San José City Council Agenda — December 8, 2026" in html
+    assert "<title>Dec. 8, 2026 Council agenda (9 items) | The San Jose Source</title>" in html
+    assert len(re.search(r"<title>([^<]*)</title>", html).group(1)) <= 60
     assert "https://thesanjosesource.substack.com/subscribe" in html
     data = parse_json_ld(path)
     types = {node.get("@type") for node in data.get("@graph", [])}
     assert {"CollectionPage", "BreadcrumbList"}.issubset(types)
+
+
+def test_search_titles_stay_under_sixty_characters():
+  samples = [
+      ROOT / "items" / "26-1279" / "index.html",
+      ROOT / "meetings" / "2026-12-01" / "index.html",
+      ROOT / "brief" / "4" / "index.html",
+      ROOT / "brief" / "7" / "index.html",
+      ROOT / "update" / "2026-11-17" / "index.html",
+  ]
+  for path in samples:
+      html = path.read_text(encoding="utf-8")
+      title = re.search(r"<title>([^<]*)</title>", html).group(1)
+      assert len(title) <= 60, f"{path.relative_to(ROOT)} title too long: {len(title)} ({title!r})"
 
 
 def test_sitemap_includes_deterministic_lastmod_for_record_pages():
@@ -77,3 +92,4 @@ def test_sitemap_includes_deterministic_lastmod_for_record_pages():
     assert by_loc.get("https://thesanjosesource.com/items/26-1279/"), "Missing lastmod on item URL"
     assert by_loc.get("https://thesanjosesource.com/meetings/2026-12-08/"), "Missing lastmod on meeting URL"
     assert by_loc.get("https://thesanjosesource.com/brief/6/"), "Missing lastmod on brief URL"
+    assert by_loc.get("https://thesanjosesource.com/"), "Missing lastmod on homepage URL"

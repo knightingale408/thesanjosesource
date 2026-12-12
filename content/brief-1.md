@@ -9,7 +9,7 @@ eyebrow: Decided Sept. 15–Oct. 6
 meta_line: By J Gonzales · Oct. 12, 2026 · Corrected Oct. 14 · Updated Dec. 3, 2026
 body_format: html
 og_title: Council approves $6.9M fee waiver and $5.7M housing loan
-og_description: What the San José City Council decided on housing, fees and budget reports from Sept. 15 to Oct. 6, why police recruiting overtime ran $631,986 over budget, and the police auditor’s report the Council accepted Oct. 20. Corrected Oct. 14, 2026.
+og_description: Housing fee waiver, a housing loan, and police recruiting overtime over budget — what the Council decided, linked to the official record.
 page_title: Council approves $6.9M fee waiver and $5.7M housing loan — The San Jose Source
 date_modified: 2026-12-03
 dek: Also: what the Council decided on housing and homelessness from Sept. 15 to Oct. 6, and the police auditor’s year-end report, which the Council accepted Oct. 20.
