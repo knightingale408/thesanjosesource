@@ -41,3 +41,14 @@ If minutes are not posted yet, leave the file without that row (do not invent).
 Nov. 17, 2026 items 6.1, 6.2 and 8.1 from Brief #4, citing the draft minutes linked there (`minutes_status` = `clerk_draft`, set Dec. 2026). Money amounts for 6.1 and 6.2 are the contract figures stated in that brief (`11248000` and `16885000`); 8.1 has no posted cost estimate.
 
 Oct. 6, 2026 items 8.1 and 8.2 (added Dec. 8, 2026, experiment E2). Source: the Oct. 6 minutes, approved by Council Oct. 20, 2026 (signature block), pp. 8–11. Roll call: "Absent Councilmembers: None." Both items "carried unanimously" (10-0-1; Absent: Candelas), so yes = the other ten members. 8.1 amount is the loan commitment "of up to $5,700,000" (RES2026-318); 8.2 has no amount in the minutes.
+
+Sept. 15, 2026 item 8.1 (added Dec. 12, 2026, experiment E2). Source: the Sept. 15 minutes, approved by Council Oct. 20, 2026 (signature block, p. 16), item 8.1 on pp. 11–12. Regular session roll call: "Absent Councilmembers: All present." The item "carried unanimously" (10-0-1; Absent: Tordillos); the minutes record that Tordillos attended virtually and left at 4:03 p.m. So yes = the other ten members. Amount is the waiver "in an amount up to $6,934,618" (RES2026-290).
+
+Dec. 2, 2025 item 2.11 (added Dec. 12, 2026, experiment E2). Source: the Dec. 2, 2025 minutes, approved by Council Jan. 13, 2026 (signature block, p. 19), item 2.11 on p. 7. Consent calendar "carried unanimously" (10-0-1; Absent: Ortiz), so yes = the other ten members. Amount is the $900,000 appropriation increase stated in Brief #2; the same action also approved a $210,520 contingency increase (to $1,263,120), which is not in `money_amount`.
+
+Copies of both approved minutes, as Jay supplied them on Dec. 11, 2026 (Legistar refuses cloud reads, so the `minutes_url` links could not be re-opened to confirm they now serve the approved file):
+
+| File | SHA-256 |
+|---|---|
+| `data/archive/sj-minutes-2026-09-15-approved.pdf` | `015cf41059116cdfb8fc85b5b123d7b3e9b7ae624d7646be4c28b0092888a87d` |
+| `data/archive/sj-minutes-2025-12-02-approved.pdf` | `9f087ab5a34f76d41fd8bb1f3aa49474ccf2c9c0c9081b7f3e508bb36a52bc80` |
