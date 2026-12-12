@@ -7,6 +7,7 @@ series: Weekly brief
 homepage_blurb: The airport's advertising deal would run to 2042 with a higher guarantee; plus the data center rules and this year's audit, all on Dec. 8.
 eyebrow: Before the Dec. 8 vote
 dek: Staff estimate about $295 million for the Airport through 2042 and propose extending the current agreement rather than seeking new bids now.
+og_stat: about $295 million
 page_title: Council weighs Clear Channel airport ad deal to 2042 — The San Jose Source
 og_description: Clear Channel airport advertising through 2042, data center rule changes, and the annual audit — linked to the Dec. 8 Council record.
 ---

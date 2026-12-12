@@ -207,13 +207,13 @@ a:hover {
   opacity: 1;
 }
 
-/* First screen: tagline on the left, the latest brief on the right
-   (stacked on phones). The brief card is written by build.py. */
+/* First screen: tagline + signup, latest brief on the right
+   (stacked on phones: copy, signup, latest). The brief card is written by build.py. */
 .hero__inner {
   display: grid;
-  gap: 1.75rem 3rem;
+  gap: 1.25rem 3rem;
   align-items: end;
-  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2rem, 6vh, 4rem);
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 5vh, 3rem);
   width: min(100%, var(--max));
   margin: 0 auto;
 }
@@ -221,6 +221,22 @@ a:hover {
 @media (min-width: 860px) {
   .hero__inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "copy latest"
+      "subscribe subscribe";
+    align-items: end;
+  }
+
+  .hero__copy {
+    grid-area: copy;
+  }
+
+  .hero-subscribe {
+    grid-area: subscribe;
+  }
+
+  .hero__latest {
+    grid-area: latest;
   }
 }
 
@@ -309,6 +325,113 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
+}
+
+/* Above-the-fold Substack signup inside the hero */
+.hero-subscribe {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-subscribe__inner {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding: 0.95rem 1.05rem 1.05rem;
+  border: 1px solid rgba(244, 247, 248, 0.22);
+  border-radius: var(--radius-card);
+  background: rgba(8, 54, 64, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (min-width: 860px) {
+  .hero-subscribe__inner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 22rem);
+  }
+}
+
+.hero-subscribe__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hero-subscribe__lede {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: rgba(234, 240, 242, 0.88);
+  max-width: 36ch;
+}
+
+.hero-subscribe__form .substack-embed,
+.hero-subscribe__form .hero-subscribe__embed {
+  margin-top: 0;
+  max-width: none;
+}
+
+.hero-subscribe__form .substack-embed__frame {
+  max-width: none;
+  height: 7.75rem;
+  background: #fff;
+}
+
+/* Placed after .btn / .subscribe__note so these win on the dark hero card. */
+#subscribe a.btn.hero-subscribe__compact-cta {
+  display: none;
+}
+
+#subscribe .hero-subscribe__note,
+#subscribe p.subscribe__note {
+  margin: 0.45rem 0 0;
+  color: rgba(247, 249, 250, 0.92);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .hero-subscribe__embed {
+    display: none;
+  }
+
+  #subscribe a.btn.hero-subscribe__compact-cta {
+    display: inline-flex;
+  }
+
+  .hero-subscribe__lede {
+    font-size: 0.9rem;
+  }
+}
+
+.brief-subscribe-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 0 0 1.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-card);
+  background: rgba(15, 76, 92, 0.04);
+}
+
+.brief-subscribe-compact__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.brief-subscribe-compact__btn {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
 }
 
 .btn {
@@ -1255,9 +1378,9 @@ a:hover {
 
 /* —— Reader support (one-time $25 via Stripe, Oct 15, 2026) —— */
 .support {
-  margin-top: 2.75rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--mist);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .support__title {

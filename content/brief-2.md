@@ -9,6 +9,7 @@ eyebrow: Promised vs. Actual
 body_format: html
 og_title: San José fire stations and police training center
 og_description: Measure T fire stations and the police training center — first targets, budgets, and where each project stands in the City record.
+og_stat: $16.5M → $20.39M
 page_title: San José fire stations and police training center — The San Jose Source
 meta_line: By J Gonzales · Oct. 15, 2026 · Corrected Dec. 11, 2026
 date_modified: 2026-12-11
