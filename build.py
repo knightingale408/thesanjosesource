@@ -197,7 +197,12 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        meta[key.strip().lower()] = value.strip().strip('"').strip("'")
+        value = value.strip()
+        # Drop only a matching pair of wrapping quotes, so a dek that ends
+        # with a quotation keeps its closing mark (Dec. 12, 2026).
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        meta[key.strip().lower()] = value
     return meta, parts[2].lstrip("\n")
 
 
