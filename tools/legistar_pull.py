@@ -37,7 +37,7 @@ from pathlib import Path
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "TheSanJoseSource/1.0 (+https://thesanjosesource.com)"
+USER_AGENT = "Mozilla/5.0"
 
 # Category -> compiled patterns (title / matter name / type)
 CATEGORY_PATTERNS: dict[str, re.Pattern[str]] = {

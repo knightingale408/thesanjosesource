@@ -44,7 +44,7 @@ from record_lib import (  # noqa: E402
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "TheSanJoseSource/1.0 (+https://thesanjosesource.com)"
+USER_AGENT = "Mozilla/5.0"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 ROOT = Path(__file__).resolve().parent.parent
 
