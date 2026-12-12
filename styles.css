@@ -1175,6 +1175,15 @@ a:hover {
   }
 }
 
+/* Without JavaScript, nothing adds .is-in, so show every block as is. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Phone: brand on one row, the menu links on the row below.
    Each link is a full-height tap target (44px+). */
 @media (max-width: 520px) {
