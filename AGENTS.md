@@ -46,6 +46,16 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
 7. Every merge gets a WORK LOG line: PR, checks passed, time.
 
+### Fewer asks (Jay, Dec 11, 2026; standing)
+
+Jay said "yes" on Dec 11, 2026 (about 7:42 PM PT) to three standing rules, so small decisions stop reaching him one card at a time:
+
+1. **Data-only PRs merge without asking.** A PR that changes no file on the public site (for example `data/`, `docs/`, `research/`, `scripts/`, `tests/`) merges once its checks pass, under rule 1 above.
+2. **Corrections that the official record proves go ahead without a card.** If an official City record (minutes, memo, agenda, Legistar record) shows a published sentence is wrong, Claude corrects it: a dated note at the top of the page, the original wording under Corrections and updates, an entry on /corrections/, and the mirror fixes under "Changing a published page". Jay sees these in the weekly summary. A correction that needs judgment, or a source that conflicts with another source, still goes to Jay.
+3. **Sequencing is Claude's call.** Which PR merges first, merging main into a branch, and timing go ahead without asking Jay.
+
+Everything else waits for the Sunday packet. Jay's live tasks are approving Publish site on Monday and anything about money or accounts. The "Never merged by an agent" list above still applies, and checks still have to pass: these rules do not let anyone override a failed pre-flight.
+
 ## The approval gate (never work around it)
 
 1. No new content goes public without Jay's yes. Jay, Dec 7, 2026: "turn off approval rule, only leave it for release of a new online content segment not corrections or formatting adjustments." **Approving the Publish site `release-approval` step is that yes** (was the `production` deployment, Jay, Nov 19, 2026): one approval covers the website, Substack, X and the Facebook Page (added Dec 5, 2026) for that publish. No separate chat yes is required besides that click. Wherever this file still says Jay approves the `production` deployment, read it as this step.
@@ -120,6 +130,8 @@ City servers never decide whether a brief goes out.
 - **Dec 12 cutover checklist item:** before the first publish to Cloudflare, turn OFF Scrape Shield → Email Address Obfuscation in the Cloudflare dashboard. Otherwise Cloudflare rewrites the email address in the served HTML and the live = repo check fails.
 
 ## Before you open a PR
+
+**PR titles for content publishing (Jay, Dec 10, 2026; standing).** Every PR that publishes or changes reader-facing content (briefs, Updates, item and meeting pages, corrections, About, tracker, homepage) gets a title in ALL CAPS that names what it is and the intended merge and publish date and time in Pacific time. Example: `BRIEF: DATA CENTER FEES — MERGE SUN DEC 13 7 PM PT, PUBLISH MON DEC 14 9:30 AM PT`. If a PR waits on Jay, say so and give the target: `... — JAY DECIDES, TARGET MERGE SUN DEC 13 7 PM PT`. When the plan moves, rename the PR in the same step. Workflow, data-only and docs PRs keep plain titles.
 
 1. `python3 build.py`
 2. `python3 check_links.py content/brief-N.md` for any brief you touched (or `brief/N/index.html` after building)

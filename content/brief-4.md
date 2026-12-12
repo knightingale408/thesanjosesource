@@ -9,6 +9,8 @@ eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
 meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 10, 2026
 date_modified: 2026-12-10
+page_title: Data center rules: $50,101/MW fee | The San Jose Source
+og_description: Proposed San José data center standards, fees, and how members voted — every figure linked to the official Council record.
 ---
 
 **Update, December 2, 2026:** the Council met Tuesday, Dec. 1. As of Dec. 2, the City had not posted minutes or actions for that meeting. The original wording is under Corrections and updates.

@@ -47,7 +47,7 @@ from record_lib import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "TheSanJoseSource/1.0 (+https://thesanjosesource.com)"
+USER_AGENT = "Mozilla/5.0"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
 MINUTES_LINK_RE = re.compile(
