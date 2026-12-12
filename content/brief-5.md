@@ -7,9 +7,11 @@ homepage_blurb: The City's revised plan for $11.7 million in 2021 federal HOME-A
 coverage_label: Before the Dec. 1 vote · Nov 23, 2026
 eyebrow: Before the Dec. 1 vote
 dek: Staff propose a City-run program for about 120 households; HUD did not approve the 2024 County-run plan. The federal money, awarded in 2021, must be spent by Sept. 30, 2030.
-meta_line: By J Gonzales · Nov. 23, 2026 · Corrected Nov. 27, 2026 · Updated Dec. 10, 2026
-date_modified: 2026-12-10
+meta_line: By J Gonzales · Nov. 23, 2026 · Corrected Nov. 27, 2026 · Updated Dec. 11, 2026
+date_modified: 2026-12-11
 ---
+
+**Update, December 11, 2026:** on Dec. 1 the Council held the public hearing on the HOME-ARP plan (8.3) and adopted Resolution No. RES2026-388, approving the revised plan and authorizing the Housing Department to submit it to HUD for approval. The vote was 11-0-0. Source: the City Clerk's draft minutes for Dec. 1, which are not yet finalized ([minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823), p. 20). The item's [record](https://sanjose.legistar.com/LegislationDetail.aspx?ID=8323523&GUID=C33FB5CC-641A-4D7E-BCE5-5D93120093F0) does not yet list the action. Nothing else in this brief changed.
 
 **Update, December 1, 2026:** the Nov. 30 email deadline for this meeting has passed. The Council meets Tuesday, Dec. 1, at 1:30 p.m. The Dec. 8 Council memo reports the Planning Commission's Nov. 18 vote as 9-0-2. The original wording is under Corrections and updates.
 
@@ -86,6 +88,10 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 11, 2026: update
+
+- **Dec. 1 result.** Added a note at the top of this page. This brief was written before the vote and said the Council would decide whether to approve the revised HOME-ARP plan. The City Clerk's draft minutes for Dec. 1 (p. 20) record that the Council held the public hearing and adopted Resolution No. RES2026-388, 11-0-0. The item's record does not yet list the action. No other wording, facts, figures or sources changed.
 
 ### December 10, 2026: update
 

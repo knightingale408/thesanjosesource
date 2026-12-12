@@ -49,14 +49,22 @@ jobs:
           else
             git checkout -b "$DATA_BRANCH"
           fi
+      - name: Use main's scripts, not the data branch's old copy
+        # The data branch was cut from main once and only gets ledger commits,
+        # so its scripts/ folder is frozen. Without this step, fixes merged to
+        # main (like PR #161) never reach the capture. Worktree only: the
+        # commit step below adds data/capture files and nothing else.
+        run: git restore --source="$GITHUB_SHA" --worktree -- scripts
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Capture
+        id: capture
         env:
           SINCE: ${{ github.event.inputs.since }}
           UNTIL: ${{ github.event.inputs.until }}
           HASH_DOCS: ${{ github.event.inputs.hash_documents }}
+          CAPTURE_CODE_SHA: ${{ github.sha }}
         run: |
           args=""
           if [ -n "$SINCE" ]; then args="$args --since $SINCE"; fi
@@ -66,23 +74,49 @@ jobs:
           python3 scripts/capture_legistar.py $args
           code=$?
           set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
           python3 scripts/capture_legistar.py --verify
           python3 scripts/capture_legistar.py --stats > capture-stats.json
+          python3 scripts/capture_legistar.py --status > data/capture/status.json
+          state=$(python3 -c "import json;print(json.load(open('data/capture/status.json'))['state'])")
+          streak=$(python3 -c "import json;print(json.load(open('data/capture/status.json'))['failure_streak'])")
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          echo "streak=$streak" >> "$GITHUB_OUTPUT"
           {
-            echo "### Legistar capture"
+            echo "### Legistar capture: $state (failure streak: $streak)"
+            echo '```json'
+            cat data/capture/status.json
+            echo '```'
             echo '```json'
             cat capture-stats.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          # 2 = partial (some API calls failed); the ledger still records what worked.
-          if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
       - name: Commit the ledger to the data branch
+        # Runs even when the capture was not healthy, so a failed or blocked
+        # run is still recorded before the last step turns the run red.
+        if: always() && steps.capture.outcome == 'success'
         run: |
           git config user.name "tsjs-capture"
           git config user.email "tsjs-capture@users.noreply.github.com"
-          git add data/capture/ledger
+          git add data/capture/ledger data/capture/status.json
           if git diff --cached --quiet; then
-            echo "No new ledger lines." ; exit 0
+            echo "No new ledger lines."
+          else
+            git commit -m "Legistar capture $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin "HEAD:$DATA_BRANCH"
           fi
-          git commit -m "Legistar capture $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push origin "HEAD:$DATA_BRANCH"
+      - name: Fail the run unless the capture was healthy
+        # success / no_change pass. partial, blocked and failed turn the run
+        # red (GitHub emails the repo owner) after the ledger is committed.
+        if: always() && steps.capture.outcome == 'success'
+        env:
+          CODE: ${{ steps.capture.outputs.code }}
+          STATE: ${{ steps.capture.outputs.state }}
+          STREAK: ${{ steps.capture.outputs.streak }}
+        run: |
+          if [ "$CODE" = "0" ]; then
+            echo "Capture healthy: $STATE"
+            exit 0
+          fi
+          echo "::error title=Legistar capture $STATE::Capture ended '$STATE' (exit $CODE). Failure streak: $STREAK run(s). See data/capture/status.json on $DATA_BRANCH."
+          exit 1
