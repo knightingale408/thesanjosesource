@@ -23,6 +23,8 @@ from record_lib import (  # noqa: E402
 )
 
 SITE_BASE = "https://thesanjosesource.com"
+SITE_TITLE_SUFFIX = " | The San Jose Source"
+SEARCH_TITLE_MAX = 60
 FONTS = (
     "https://fonts.googleapis.com/css2?"
     "family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
@@ -122,6 +124,20 @@ def truncate_text(text: str, limit: int) -> str:
     if not cut:
         cut = cleaned[: max(1, limit - 1)]
     return cut + "…"
+
+
+def search_document_title(headline: str, *, max_len: int = SEARCH_TITLE_MAX) -> str:
+    """Browser title under ~60 characters: headline + site suffix."""
+    cleaned = " ".join(str(headline or "").split())
+    budget = max_len - len(SITE_TITLE_SUFFIX)
+    if len(cleaned) > budget:
+        cleaned = truncate_text(cleaned, budget)
+    return f"{cleaned}{SITE_TITLE_SUFFIX}"
+
+
+def agenda_short_date(meeting: str) -> str:
+    """Byline-style meeting date for compact search titles."""
+    return parse_iso_date(meeting).strftime("%b. %d, %Y").replace(" 0", " ")
 
 
 def json_ld_script(payload: dict) -> str:
@@ -580,13 +596,13 @@ def render_item(
         <div class="brief__cta reveal" data-reveal>
           {back}<a class="btn btn--outline" href="{root}items/">All files</a>
         </div>"""
-    short_title = truncate_text(official_title, 58) if official_title else ""
-    if short_title:
-        page_title = f"File {file_number}: {short_title} — San José City Council | The San Jose Source"
-        og_title = f"File {file_number}: {short_title}"
+    short_title = truncate_text(official_title, 34) if official_title else ""
+    if official_title:
+        headline = f"File {file_number}: {short_title}" if short_title else f"File {file_number}"
     else:
-        page_title = f"{heading} — The San Jose Source"
-        og_title = heading
+        headline = f"File {file_number}"
+    page_title = search_document_title(headline)
+    og_title = page_title
     context_bits = [bit for bit in (meeting_label, state_str) if bit]
     context = f" ({' · '.join(context_bits)})" if context_bits else ""
     if official_title:
@@ -712,8 +728,9 @@ def render_meeting(record: dict, items: dict[str, dict], *, depth: int, head_ext
           <a class="btn btn--outline" href="{root}meetings/">All meetings</a>
         </div>"""
     count_label = f"{item_count} item" if item_count == 1 else f"{item_count} items"
-    page_title = f"San José City Council Agenda — {meeting_label} ({count_label}) — The San Jose Source"
-    og_title = f"San José City Council Agenda — {meeting_label} ({count_label})"
+    compact_date = agenda_short_date(meeting)
+    page_title = search_document_title(f"{compact_date} Council agenda ({count_label})")
+    og_title = page_title
     description = truncate_text(
         f"All {count_label} on the San José City Council agenda for {meeting_label} ({state_raw}), "
         "with file numbers, official titles, staff recommendations, and Legistar links.",
@@ -807,9 +824,10 @@ def render_meeting_index(meetings: list[dict], *, head_extras: str) -> str:
         "isPartOf": {"@id": f"{SITE_BASE}/#website"},
         "publisher": {"@id": f"{SITE_BASE}/#organization"},
     }
+    meetings_title = search_document_title("San José City Council meetings")
     return shell(
         depth=1,
-        title="San José City Council meetings — The San Jose Source",
+        title=meetings_title,
         description=description,
         canonical_path="/meetings/",
         heading="San José City Council meetings",
@@ -819,6 +837,7 @@ def render_meeting_index(meetings: list[dict], *, head_extras: str) -> str:
         state="",
         head_extras=head_extras,
         wide=False,
+        og_title=meetings_title,
         json_ld={"@context": "https://schema.org", "@graph": [webpage, breadcrumb_node(crumbs)]},
     )
 
@@ -888,9 +907,10 @@ def render_item_index(items: list[dict], *, head_extras: str) -> str:
         "isPartOf": {"@id": f"{SITE_BASE}/#website"},
         "publisher": {"@id": f"{SITE_BASE}/#organization"},
     }
+    files_title = search_document_title("San José City Council files")
     return shell(
         depth=1,
-        title="San José City Council files — The San Jose Source",
+        title=files_title,
         description=description,
         canonical_path="/items/",
         heading="San José City Council files",
@@ -900,6 +920,7 @@ def render_item_index(items: list[dict], *, head_extras: str) -> str:
         state="",
         head_extras=head_extras,
         wide=True,
+        og_title=files_title,
         json_ld={"@context": "https://schema.org", "@graph": [webpage, breadcrumb_node(crumbs)]},
     )
 

@@ -87,7 +87,7 @@ def render_substack_embed(*, heading: bool = True) -> str:
     if heading:
         title = (
             '          <p class="substack-embed__label">'
-            "Get the free weekly brief</p>\n"
+            "Get the free brief every Council week</p>\n"
         )
     return (
         f"{title}"
@@ -525,14 +525,17 @@ def render_article_body(brief: Brief) -> str:
     return decorate_correction_tags(body)
 
 
+SITE_TITLE_SUFFIX_PIPE = " | The San Jose Source"
+SITE_TITLE_SUFFIX_EM = " — The San Jose Source"
+
+
 def document_title(brief: Brief) -> str:
     if brief.page_title:
         return brief.page_title
     base = brief.og_title or brief.title
-    suffix = " — The San Jose Source"
-    if base.endswith(suffix):
+    if base.endswith(SITE_TITLE_SUFFIX_PIPE) or base.endswith(SITE_TITLE_SUFFIX_EM):
         return base
-    return f"{base}{suffix}"
+    return f"{base}{SITE_TITLE_SUFFIX_PIPE}"
 
 
 def social_description(brief: Brief) -> str:
@@ -638,10 +641,10 @@ def render_share(brief: Brief) -> str:
 
 
 def render_brief_page(brief: Brief) -> str:
-    og_title = brief.og_title or brief.title
     page_title = document_title(brief)
-    desc_attr = attr_escape(brief.description)
-    desc_og = attr_escape(social_description(brief))
+    og_title = page_title
+    desc_attr = attr_escape(social_description(brief))
+    desc_og = desc_attr
     title_class = "brief__title brief__title--long" if len(brief.title) > 60 else "brief__title"
     dek_html = ""
     if brief.dek:
@@ -1231,6 +1234,12 @@ def main() -> int:
     write_feed(briefs)
     render_record_pages(briefs)
     lastmods = {**record_lastmods(), **brief_lastmods(briefs)}
+    if briefs:
+        newest = max((b.date_modified or b.date for b in briefs))
+        stamp = newest.strftime("%Y-%m-%d")
+        lastmods[f"{SITE_BASE}/"] = stamp
+        lastmods[f"{SITE_BASE}/tracker/"] = stamp
+        lastmods[f"{SITE_BASE}/corrections/"] = stamp
     write_sitemap(discover_brief_urls_on_disk(), lastmods)
     token = cf_analytics_token()
     print(
