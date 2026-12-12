@@ -60,7 +60,7 @@ from typing import Callable, Iterable
 
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
-USER_AGENT = "TheSanJoseSource-capture/1.0 (+https://thesanjosesource.com)"
+USER_AGENT = "Mozilla/5.0"
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIR = ROOT / "data" / "capture"
 SCHEMA_VERSION = 1
