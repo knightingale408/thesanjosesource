@@ -1,6 +1,6 @@
 > **Purpose:** Nonpartisan weekly brief on San José City Council spending — budgets, fees, promised-vs-actual tracking.
 > **Status:** Active — public at https://thesanjosesource.com
-> **Stack:** Static HTML/CSS/JS, a Python page build, GitHub Actions.
+> **Stack:** Static HTML/CSS/JS and a Python page build.
 
 ---
 
@@ -17,7 +17,7 @@ A free, nonpartisan weekly brief on San José City Council money decisions: budg
 
 ## What's in this repo
 
-This repo is the master copy of the website. Pages are static HTML, CSS and JS. Briefs, record pages (`meetings/` and `items/`), the homepage list, `feed.xml` and `sitemap.xml` are generated from `content/` by running `python3 build.py` — commit the generated files in the same change. Rules for that live in `AGENTS.md`.
+This repo is the master copy of the website. Pages are static HTML, CSS and JS. Briefs, updates, record pages (`meetings/` and `items/`), the homepage list, `feed.xml` and `sitemap.xml` are generated from `content/` by running `python3 build.py` — commit the generated files in the same change.
 
 | Path | What it is |
 |---|---|
@@ -38,11 +38,11 @@ This repo is the master copy of the website. Pages are static HTML, CSS and JS. 
 | `update/` | Off-schedule unnumbered updates (for example `update/2026-11-17/`) |
 | `styles.css`, `app.js` | Shared styles and small scroll/nav script |
 | `assets/` | Logo, icons, hero and link-preview images |
-| `sitemap.xml`, `robots.txt`, `favicon.ico`, `404.html` | Site plumbing |
+| `sitemap.xml`, `feed.xml`, `robots.txt`, `favicon.ico`, `404.html` | Site plumbing |
 | `content/`, `build.py` | Markdown source files and the static site generator |
 | `.nojekyll` | Kept so a static host serves the files as they are |
 
-The live site is https://thesanjosesource.com. This repo is not published through GitHub Pages.
+The live site is https://thesanjosesource.com.
 
 ## The data layer (repo-only, not published)
 
@@ -61,15 +61,17 @@ repo Dec. 6, 2026; its history stays in git.
 | `data/projects.csv` | Canonical project records: identity + baseline commitment |
 | `data/project-updates.csv` | Append-only updates: each reported position, with review status |
 | `data/sources.csv` | Provenance records: document, meeting, pages, retrieval, hash |
-| `data/votes.csv` | Recorded Council roll-call votes extracted from approved minutes |
+| `data/decisions.csv` | Council money-decision ledger: amounts, source pages, and recorded actions |
+| `data/votes.csv` | Recorded Council roll-call votes extracted from City Clerk draft and approved minutes |
 | `data/budget-documents.csv` | Archived City budget document catalog |
+| `data/archive/` | Archived City source PDFs (approved and draft minutes, staff memos, budget documents) |
 | `data/categories.json` | Category keys and labels |
 | `schemas/` | JSON Schemas for projects, updates, sources and brief front matter |
 | `scripts/validate_data.py` | Structural + editorial + plausibility checks; fails CI on errors |
 | `scripts/calculate_deltas.py` | Deterministic budget/schedule deltas |
 | `scripts/build_public_data.py` | Validates, then generates `public-data/projects.json` |
 | `tests/` | Unit tests with small fixtures |
-| `METHODOLOGY.md`, `DATA_DICTIONARY.md`, `CORRECTIONS.md`, `CONTRIBUTING.md` | Policy and field definitions |
+| `METHODOLOGY.md`, `DATA_DICTIONARY.md`, `CORRECTIONS.md`, `CONTRIBUTING.md`, `LICENSE.md` | Policy, field definitions, and license |
 
 Working rules: updates are append-only, missing values are "not reported"
 (never zero), only accepted records reach production, and a PR that changes
@@ -77,10 +79,7 @@ Working rules: updates are append-only, missing values are "not reported"
 
 ## How the site gets updated
 
-1. Change files on a branch and open a pull request. One clear commit per change.
-2. Nothing new goes public without Jay's explicit approval.
-3. After approval, **all** site files from this repo are published together, never a partial list.
-4. The live site is then checked to be byte-identical to the repo.
+Changes are reviewed before they go live. New briefs and pages are approved by the editor before publication; corrections are made openly, as described under Editorial rules below.
 
 ## Editorial rules
 
