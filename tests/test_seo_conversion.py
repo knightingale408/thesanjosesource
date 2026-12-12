@@ -26,7 +26,7 @@ def test_homepage_json_ld_has_organization_website_and_social_links():
     org = next(n for n in data["@graph"] if n.get("@type") == "NewsMediaOrganization")
     same_as = set(org.get("sameAs", []))
     assert "https://www.facebook.com/TheSanJoseSource/" in same_as
-    assert "https://github.com/knightingale408/thesanjosesource" in same_as
+    assert "https://github.com/knightingale408/thesanjosesource" not in same_as  # repo goes private (Jay, Dec 10, 2026)
     assert "https://thesanjosesource.substack.com/" in same_as
     assert "https://x.com/SanJoseSource" in same_as
 
