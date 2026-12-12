@@ -6,6 +6,7 @@ series: Weekly brief
 homepage_blurb: The City says it can't carry the connector's operating subsidy; plus downtown office incentives and Measure E housing money, all on Dec. 15.
 eyebrow: Before the Dec. 15 vote
 dek: Staff say the City "is unable to carry an ongoing operating subsidy" for the Diridon-to-Airport connector and propose negotiating a handoff to VTA.
+og_stat: $7.8 million
 meta_line: By J Gonzales · Dec. 7, 2026 · Updated Dec. 8, 2026
 date_modified: 2026-12-09
 page_title: Airport connector handoff to VTA | The San Jose Source

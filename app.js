@@ -49,7 +49,7 @@
         if (!status) {
           return;
         }
-        status.textContent = copied ? "Copied" : "Select the page link and copy it.";
+        status.textContent = copied ? "Copied!" : "Select the page link and copy it.";
       };
       const copyFromInput = () => {
         if (!input) {
