@@ -53,3 +53,17 @@ def test_capture_block_renders_and_passes_lint():
     assert "First saved." in html and "December 1, 2026" in html
     assert "None seen." in html
     assert render_records.capture_html(None) == ""
+
+
+def test_only_healthy_runs_count_as_checks():
+    lines = [
+        version("2026-12-01T12:00:00Z", "matter", "1", {"MatterFile": "26-1", "MatterTitle": "T"}),
+        run("2026-12-02T10:00:00Z", "2026-11-01", "2026-12-31", status="success"),
+        run("2026-12-03T10:00:00Z", "2026-11-01", "2026-12-31", status="ok"),
+        run("2026-12-04T10:00:00Z", "2026-11-01", "2026-12-31", status="no_change"),
+        run("2026-12-05T10:00:00Z", "2026-11-01", "2026-12-31", status="blocked"),
+        run("2026-12-06T10:00:00Z", "2026-11-01", "2026-12-31", status="failed"),
+        run("2026-12-07T10:00:00Z", "2026-11-01", "2026-12-31", status="partial"),
+    ]
+    out = capture_status.summarize(lines, {"26-1": "2026-12-01"})["26-1"]
+    assert out["last_checked"] == "2026-12-04"

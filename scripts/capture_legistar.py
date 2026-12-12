@@ -45,6 +45,7 @@ import argparse
 import email.utils
 import hashlib
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -61,6 +62,18 @@ from typing import Callable, Iterable
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
 USER_AGENT = "Mozilla/5.0"
+
+# Run states. Only HEALTHY ones count as a check of the record; "ok" is the
+# label runs used before Dec 12, 2026 and stays healthy so old ledger lines read
+# the same. The exit code tells the workflow what happened (it turns the
+# Actions run red for anything that is not 0).
+#   success    every call worked and at least one new version was stored
+#   no_change  every call worked and nothing new was stored
+#   partial    the meeting list came back, but some other API calls failed
+#   blocked    no meeting list came back and Legistar refused us (HTTP 401/403)
+#   failed     no meeting list came back for any other reason, or the run crashed
+HEALTHY_STATUSES = frozenset({"success", "no_change", "ok"})
+EXIT_CODES = {"success": 0, "no_change": 0, "partial": 2, "failed": 3, "blocked": 4}
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIR = ROOT / "data" / "capture"
 SCHEMA_VERSION = 1
@@ -94,6 +107,11 @@ def sha256_text(text: str) -> str:
 
 
 def git_sha() -> str:
+    # The workflow runs main's code inside a checkout of the data branch, so
+    # HEAD there is the data commit. It passes the code's commit explicitly.
+    code_sha = os.environ.get("CAPTURE_CODE_SHA", "").strip()
+    if code_sha:
+        return code_sha[:7]
     try:
         out = subprocess.run(
             ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
@@ -309,6 +327,9 @@ class Run:
     failed: int = 0
     new_versions: int = 0
     failures: list[str] = field(default_factory=list)
+    listings_tried: int = 0   # /events calls (one per body)
+    listings_ok: int = 0
+    listing_statuses: list[int] = field(default_factory=list)
 
     # one HTTP call, logged
     def get(self, url: str) -> tuple[Response, str]:
@@ -407,8 +428,11 @@ class Run:
             filt = (f"EventBodyName eq '{escaped}' and EventDate ge datetime'{since.isoformat()}' "
                     f"and EventDate le datetime'{until.isoformat()}'")
             events, resp, at = self.get_json("/events", {"$filter": filt, "$orderby": "EventDate asc"})
+            self.listings_tried += 1
             if not isinstance(events, list):
+                self.listing_statuses.append(resp.status)
                 continue
+            self.listings_ok += 1
             for event in events:
                 if not isinstance(event, dict) or not event.get("EventId"):
                     continue
@@ -538,7 +562,7 @@ def stats(store: Store) -> dict:
         "as_of": utc_now(),
         "capture_first": first, "capture_last_run": last, "capture_span_days": days,
         "runs": one("SELECT COUNT(*) FROM runs"),
-        "runs_ok": one("SELECT COUNT(*) FROM runs WHERE status='ok'"),
+        "runs_ok": one("SELECT COUNT(*) FROM runs WHERE status IN ('ok','success','no_change')"),
         "meeting_dates": {"earliest": (meetings[0] or "")[:10], "latest": (meetings[1] or "")[:10]},
         "kinds": kinds,
         "total_records": one("SELECT COUNT(*) FROM entities"),
@@ -570,6 +594,47 @@ def changes(store: Store, after: str) -> list[dict]:
     return out
 
 
+def classify(run: "Run") -> str:
+    """Name what a finished run did. See HEALTHY_STATUSES for the states."""
+    if run.listings_tried and not run.listings_ok:
+        refused = any(code in (401, 403) for code in run.listing_statuses)
+        return "blocked" if refused else "failed"
+    api_failures = [f for f in run.failures if "webapi.legistar.com" in f]
+    if api_failures:
+        return "partial"
+    return "success" if run.new_versions else "no_change"
+
+
+def run_status(store: "Store") -> dict:
+    """Latest run, last healthy run and the failure streak, read from the ledger."""
+    runs = [e for e in store.iter_ledger() if e.get("t") == "run"]
+    runs.sort(key=lambda e: str(e.get("captured_at", "")))
+
+    def brief(e: dict | None) -> dict | None:
+        if not e:
+            return None
+        return {"run_id": e.get("run_id"), "status": e.get("status"), "captured_at": e.get("captured_at"),
+                "requests": e.get("requests"), "failed_requests": e.get("failed_requests"),
+                "new_versions": e.get("new_versions"), "error": str(e.get("error") or "")[:500]}
+
+    streak = 0
+    for e in reversed(runs):
+        if e.get("status") in HEALTHY_STATUSES:
+            break
+        streak += 1
+    healthy = next((e for e in reversed(runs) if e.get("status") in HEALTHY_STATUSES), None)
+    latest = runs[-1] if runs else None
+    return {
+        "as_of": utc_now(),
+        "state": latest.get("status") if latest else "none",
+        "healthy": bool(latest) and latest.get("status") in HEALTHY_STATUSES,
+        "failure_streak": streak,
+        "latest_run": brief(latest),
+        "last_healthy_run": brief(healthy),
+        "runs_total": len(runs),
+    }
+
+
 # ---------------------------------------------------------------- CLI
 
 
@@ -586,6 +651,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--changes", action="store_true", help="print later versions with field changes and stop")
     p.add_argument("--after", default="", help="with --changes: capture time lower bound (YYYY-MM-DD)")
     p.add_argument("--verify", action="store_true", help="check every ledger hash and stop")
+    p.add_argument("--status", action="store_true",
+                   help="print the latest run state, last healthy run and failure streak as JSON and stop")
     p.add_argument("--rebuild", action="store_true", help="remake the SQLite file from the ledger and stop")
     return p.parse_args(argv)
 
@@ -615,6 +682,9 @@ def main(argv: list[str] | None = None, fetch: Fetcher = http_fetch) -> int:
     if args.stats:
         print(json.dumps(stats(store), indent=2))
         return 0
+    if args.status:
+        print(json.dumps(run_status(store), indent=2))
+        return 0
     if args.changes:
         print(json.dumps(changes(store, args.after), indent=2, ensure_ascii=False))
         return 0
@@ -639,12 +709,13 @@ def main(argv: list[str] | None = None, fetch: Fetcher = http_fetch) -> int:
     except Exception as exc:  # noqa: BLE001  record the failure, keep what was captured
         run.finish("failed", error=repr(exc))
         raise
-    api_failures = [f for f in run.failures if "webapi.legistar.com" in f]
-    status = "ok" if not api_failures else "partial"
+    status = classify(run)
     summary = run.finish(status, error="; ".join(run.failures[:20]))
     print(json.dumps({k: summary[k] for k in ("run_id", "status", "requests", "failed_requests",
                                                "new_versions", "chain")}, indent=2))
-    return 0 if status == "ok" else 2
+    if status not in HEALTHY_STATUSES:
+        print(f"capture {status}: {summary['error'][:500]}", file=sys.stderr)
+    return EXIT_CODES[status]
 
 
 if __name__ == "__main__":
