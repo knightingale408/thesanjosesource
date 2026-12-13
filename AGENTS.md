@@ -42,9 +42,19 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example #94, which waits for the domain move after Dec 12), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
 4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
-5. Other agents (Perplexity) never merge.
+5. Other agents (Perplexity, Grok bots) never merge, publish or post. On Dec 10, 2026 Jay made Claude's merging permanent: "Keep merging yes Claude is my second in command for the sjs project."
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
 7. Every merge gets a WORK LOG line: PR, checks passed, time.
+
+### Fewer asks (Jay, Dec 11, 2026; standing)
+
+Jay said "yes" on Dec 11, 2026 (about 7:42 PM PT) to three standing rules, so small decisions stop reaching him one card at a time:
+
+1. **Data-only PRs merge without asking.** A PR that changes no file on the public site (for example `data/`, `docs/`, `research/`, `scripts/`, `tests/`) merges once its checks pass, under rule 1 above.
+2. **Corrections that the official record proves go ahead without a card.** If an official City record (minutes, memo, agenda, Legistar record) shows a published sentence is wrong, Claude corrects it: a dated note at the top of the page, the original wording under Corrections and updates, an entry on /corrections/, and the mirror fixes under "Changing a published page". Jay sees these in the weekly summary. A correction that needs judgment, or a source that conflicts with another source, still goes to Jay.
+3. **Sequencing is Claude's call.** Which PR merges first, merging main into a branch, and timing go ahead without asking Jay.
+
+Everything else waits for the Sunday packet. Jay's live tasks are approving Publish site on Monday and anything about money or accounts. The "Never merged by an agent" list above still applies, and checks still have to pass: these rules do not let anyone override a failed pre-flight.
 
 ## The approval gate (never work around it)
 
@@ -67,6 +77,12 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 - `python3 build.py` rewrites `feed.xml` only when a brief item changed. The committed `lastBuildDate` stays put on a rebuild of the same briefs, so a clean `git diff` after `build.py` means the generated pages match the commit.
 - `.github/workflows/build-check.yml` runs that check on every pull request. A `content/` change that does not commit the regenerated `brief/`, `index.html`, `feed.xml` and `sitemap.xml` fails CI.
 
+## Operational conduct stays private (Jay, Dec 10, 2026)
+
+Jay: "I want all operational conduct considered secret info." Which AI tools, bots, agents, hosts, workflows and internal processes run The San Jose Source is kept off every reader-facing surface: the site, Substack, X, Facebook, print and emails. Public pages describe the reporting method (sources, fact-checking, labels, corrections), not the tooling. This replaces the Handbook rule that About pages state AI use openly.
+
+Two exceptions wait for Jay: the privacy note that names the web host's page-view counts, and past entries on /corrections/, which keep their original wording.
+
 ## Naming and labels (adopted Nov 18, 2026)
 
 - Label above the headline: timing only, specific to that piece, e.g. `Before the Nov. 17 vote`, `Decided Sept. 15–Oct. 6`, `Promised vs. Actual`. The headline names the topics; the publish date goes in the byline (`meta_line`). Never a generic label like "Council Preview." Full rules in `content/README.md`.
@@ -88,6 +104,13 @@ Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging run
 - Corrections go at the top of the affected page. Nothing is removed without a record.
 - A correction is not done until the mirrors match: edit the Substack post (Update, no re-send) and correct or reply to any X post that repeats the old wording, then log both in the WORK LOG.
 
+### Mirror edits (Jay, Dec 8, 2026)
+
+- **Check the live post first.** Before you act on a mirror file, a WORK LOG line or STATUS, open the live Substack post and the X thread. Those notes go out of date. On Dec 6 a mirror file listed the X reply as not yet posted when two replies already existed, and it didn't know about saved Substack drafts. When fetching with a tool, add a cache-busting query (`?v=<date>`), because cached copies showed October versions.
+- **A Substack edit is done only when Update is clicked and the live post shows it.** A saved draft is not live. On Dec 3 five edits were saved and never published, so Brief #4 showed "$50,000" until the morning of the Dec. 8 vote. Reload the public URL, confirm the title and the first note, and only then log "done".
+- **Make the copy with `python3 tools/substack_copy.py N`** (add `--edit` for a published post). It renders from `content/brief-N.md` with the site's own renderer, then you paste the rendered page, not the Markdown. Retyping Markdown dropped the comma after bold labels and turned "&" into "&amp;". Don't copy from the live site page either: its correction chips drop the comma by design.
+- **Never open X's Boost or Promote screen.** It opens with a saved card and a $1,000 default, one tap from spending money (RED tier).
+
 ## Link checks
 
 Two checkers, used for different jobs:
@@ -107,6 +130,8 @@ City servers never decide whether a brief goes out.
 - **Dec 12 cutover checklist item:** before the first publish to Cloudflare, turn OFF Scrape Shield → Email Address Obfuscation in the Cloudflare dashboard. Otherwise Cloudflare rewrites the email address in the served HTML and the live = repo check fails.
 
 ## Before you open a PR
+
+**PR titles for content publishing (Jay, Dec 10, 2026; standing).** Every PR that publishes or changes reader-facing content (briefs, Updates, item and meeting pages, corrections, About, tracker, homepage) gets a title in ALL CAPS that names what it is and the intended merge and publish date and time in Pacific time. Example: `BRIEF: DATA CENTER FEES — MERGE SUN DEC 13 7 PM PT, PUBLISH MON DEC 14 9:30 AM PT`. If a PR waits on Jay, say so and give the target: `... — JAY DECIDES, TARGET MERGE SUN DEC 13 7 PM PT`. When the plan moves, rename the PR in the same step. Workflow, data-only and docs PRs keep plain titles.
 
 1. `python3 build.py`
 2. `python3 check_links.py content/brief-N.md` for any brief you touched (or `brief/N/index.html` after building)

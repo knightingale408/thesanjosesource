@@ -24,6 +24,7 @@ permissions:
 jobs:
   pull:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5

@@ -135,3 +135,56 @@ def test_api_failure_is_partial_not_silent(tmp_path):
     status, failed = store.db.execute("SELECT status, failed_requests FROM runs").fetchone()
     assert status == "partial"
     assert failed == 2
+
+
+def test_run_states_success_then_no_change(tmp_path):
+    fake = FakeLegistar()
+    assert run(tmp_path, fake) == 0
+    assert run(tmp_path, fake) == 0
+    store = cap.Store(tmp_path)
+    states = [r[0] for r in store.db.execute("SELECT status FROM runs ORDER BY started_at")]
+    assert states == ["success", "no_change"]
+    assert stats(tmp_path)["runs_ok"] == 2
+
+
+def test_refused_meeting_list_is_blocked(tmp_path):
+    def refused(url):
+        return cap.Response(status=403, body=b"", error="HTTP 403")
+
+    assert run(tmp_path, refused) == cap.EXIT_CODES["blocked"] != 0
+    status = cap.Store(tmp_path).db.execute("SELECT status FROM runs").fetchone()[0]
+    assert status == "blocked"
+
+
+def test_unreachable_meeting_list_is_failed(tmp_path):
+    def down(url):
+        return cap.Response(status=500, body=b"", error="HTTP 500")
+
+    assert run(tmp_path, down) == cap.EXIT_CODES["failed"] != 0
+    status = cap.Store(tmp_path).db.execute("SELECT status FROM runs").fetchone()[0]
+    assert status == "failed"
+
+
+def test_status_reports_streak_and_last_healthy(tmp_path):
+    assert run(tmp_path, FakeLegistar()) == 0
+
+    def refused(url):
+        return cap.Response(status=403, body=b"", error="HTTP 403")
+
+    run(tmp_path, refused)
+    run(tmp_path, refused)
+    st = cap.run_status(cap.Store(tmp_path))
+    assert st["state"] == "blocked"
+    assert st["healthy"] is False
+    assert st["failure_streak"] == 2
+    assert st["last_healthy_run"]["status"] == "success"
+    assert "HTTP 403" in st["latest_run"]["error"]
+
+    assert run(tmp_path, FakeLegistar()) == 0
+    st = cap.run_status(cap.Store(tmp_path))
+    assert st["state"] == "no_change" and st["failure_streak"] == 0 and st["healthy"] is True
+
+
+def test_legacy_ok_counts_as_healthy():
+    assert "ok" in cap.HEALTHY_STATUSES
+    assert not {"partial", "blocked", "failed"} & cap.HEALTHY_STATUSES

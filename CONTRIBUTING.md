@@ -5,7 +5,9 @@ human or tool. Short version:
 
 1. Every change goes on a branch and into a pull request. Never push to
    `main`.
-2. Nothing goes public without Jay's explicit yes on that specific change.
+2. New content (a new brief, Update or page) goes public only with Jay's
+   yes. Corrections and formatting fixes publish on merge, with their
+   correction notes.
 3. One clear commit per change, written in plain English.
 
 ## Working with the data layer

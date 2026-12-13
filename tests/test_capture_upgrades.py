@@ -22,7 +22,7 @@ ledger_links = _load("check_ledger_links", "scripts/check_ledger_links.py")
 record_watch = _load("record_watch", "scripts/record_watch.py")
 
 
-def test_total_api_outage_returns_exit_code_3_and_failed_status(tmp_path: Path):
+def test_total_api_outage_returns_exit_code_4_and_blocked_status(tmp_path: Path):
     def blocked(_url: str):
         return cap.Response(status=403, body=b"", error="HTTP 403")
 
@@ -30,12 +30,12 @@ def test_total_api_outage_returns_exit_code_3_and_failed_status(tmp_path: Path):
         ["--dir", str(tmp_path), "--since", "2026-12-01", "--until", "2026-12-31"],
         fetch=blocked,
     )
-    assert rc == 3
+    assert rc == 4
     store = cap.Store(tmp_path)
     status, reqs, failed = store.db.execute(
         "SELECT status, requests, failed_requests FROM runs"
     ).fetchone()
-    assert status == "failed"
+    assert status == "blocked"
     assert reqs > 0 and failed == reqs
 
 

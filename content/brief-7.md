@@ -6,9 +6,17 @@ series: Weekly brief
 homepage_blurb: The City says it can't carry the connector's operating subsidy; plus downtown office incentives and Measure E housing money, all on Dec. 15.
 eyebrow: Before the Dec. 15 vote
 dek: Staff say the City "is unable to carry an ongoing operating subsidy" for the Diridon-to-Airport connector and propose negotiating a handoff to VTA.
+meta_line: By J Gonzales · Dec. 7, 2026 · Updated Dec. 8, 2026
+date_modified: 2026-12-09
+page_title: Airport connector handoff to VTA | The San Jose Source
+og_description: VTA may take the Diridon–airport connector; plus a downtown office incentive extension and Measure E housing money on the Council agenda.
 ---
 
-**How to weigh in:** The Council meets **Tuesday, Dec. 15, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 14**, with the item number in the subject line ([agenda](https://sanjose.legistar.com/View.ashx?M=A&ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48), p. 4). As of Dec. 5, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48) showed eComment as "Not available."
+**Update, December 9, 2026:** the City's [eComment page](https://sanjose.granicusideas.com/meetings/5984-city-council) now accepts written comments on Dec. 15 agenda items until 1:10 p.m. Dec. 15. On Dec. 5 the meeting page showed eComment as "Not available." The original wording is under Corrections and updates.
+
+**Update, December 8, 2026:** the Dec. 7 email deadline for Dec. 8 items has passed. The original wording is under Corrections and updates.
+
+**How to weigh in:** The Council meets **Tuesday, Dec. 15, 1:30 p.m.**, at City Hall or by [Zoom](https://sanjoseca.zoom.us/j/98221474336). Email city.clerk@sanjoseca.gov by **5 p.m. Monday, Dec. 14**, with the item number in the subject line ([agenda](https://sanjose.legistar.com/View.ashx?M=A&ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48), p. 4). Or comment in writing on an agenda item through the City's [eComment page](https://sanjose.granicusideas.com/meetings/5984-city-council), which as of Dec. 9 showed comments closing at **1:10 p.m. Tuesday, Dec. 15**. (As of Dec. 5, the [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48) showed eComment as "Not available.")
 
 ## What matters this week
 
@@ -44,9 +52,10 @@ The money would move out of the Measure E reserve for extremely low-income house
 
 ## What happens next
 
-- Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items (see our [Nov. 30 brief](https://thesanjosesource.com/brief/6/)).
+- Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items (see our [Nov. 30 brief](https://thesanjosesource.com/brief/6/)). That deadline has passed.
 - Tue., Dec. 8, 1:30 p.m.: Council meeting.
 - Mon., Dec. 14, 5 p.m.: email deadline for Dec. 15 items.
+- Tue., Dec. 15, 1:10 p.m.: eComment closes for Dec. 15 items.
 - Tue., Dec. 15, 1:30 p.m.: Council meeting.
 
 ## Sources
@@ -57,3 +66,16 @@ The money would move out of the Measure E reserve for extremely low-income house
 - [Dec. 15, 2026 Council agenda](https://sanjose.legistar.com/View.ashx?M=A&ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48) and [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48)
 
 Every figure links to a City record. Spot an error? [Corrections](https://thesanjosesource.com/corrections/) · Check any project: [Promised vs. Actual](https://thesanjosesource.com/tracker/) · Free every week: [Subscribe](https://thesanjosesource.substack.com)
+
+## Corrections and updates
+
+We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 9, 2026: update
+
+- **How to weigh in.** Was: "As of Dec. 5, the meeting page showed eComment as “Not available.”" Now it adds the City's [eComment page](https://sanjose.granicusideas.com/meetings/5984-city-council), which on Dec. 9 showed comments on Dec. 15 items closing at 1:10 p.m. Tuesday, Dec. 15. The email deadline (5 p.m. Monday, Dec. 14) is unchanged.
+- **What happens next.** Added "Tue., Dec. 15, 1:10 p.m.: eComment closes for Dec. 15 items." No facts, figures or other sources changed.
+
+### December 8, 2026: update
+
+- **What happens next.** Was: "Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items (see our Nov. 30 brief)." That deadline has passed. Now the line adds "That deadline has passed." No facts, figures or sources changed.

@@ -87,7 +87,7 @@ def render_substack_embed(*, heading: bool = True) -> str:
     if heading:
         title = (
             '          <p class="substack-embed__label">'
-            "Get the free weekly brief</p>\n"
+            "Get the free brief every Council week</p>\n"
         )
     return (
         f"{title}"
@@ -292,7 +292,9 @@ def inline_markdown(text: str) -> str:
         placeholders.append(match.group(0))
         return f"\x00{len(placeholders) - 1}\x00"
 
-    text = re.sub(r"`([^`]+)`", lambda m: html.escape(m.group(1)), text)
+    # Code spans are stashed and escaped once on restore. Escaping them here and
+    # again with the rest of the line turned "&" into a visible "&amp;" (Dec 8, 2026).
+    text = re.sub(r"`([^`]+)`", stash, text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", stash, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
@@ -303,12 +305,15 @@ def inline_markdown(text: str) -> str:
     def restore(match: re.Match[str]) -> str:
         idx = int(match.group(1))
         link = placeholders[idx]
+        if link.startswith("`") and link.endswith("`"):
+            return html.escape(link[1:-1], quote=False)
         m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", link)
         if not m:
             return link
         label, url = m.group(1), m.group(2)
         attrs = external_link_attrs(url)
-        return f'<a href="{html.escape(url, quote=True)}"{attrs}>{html.escape(label)}</a>'
+        label_html = re.sub(r"\x00(\d+)\x00", restore, html.escape(label))
+        return f'<a href="{html.escape(url, quote=True)}"{attrs}>{label_html}</a>'
 
     text = re.sub(r"\x00(\d+)\x00", restore, text)
     return text
@@ -520,14 +525,17 @@ def render_article_body(brief: Brief) -> str:
     return decorate_correction_tags(body)
 
 
+SITE_TITLE_SUFFIX_PIPE = " | The San Jose Source"
+SITE_TITLE_SUFFIX_EM = " — The San Jose Source"
+
+
 def document_title(brief: Brief) -> str:
     if brief.page_title:
         return brief.page_title
     base = brief.og_title or brief.title
-    suffix = " — The San Jose Source"
-    if base.endswith(suffix):
+    if base.endswith(SITE_TITLE_SUFFIX_PIPE) or base.endswith(SITE_TITLE_SUFFIX_EM):
         return base
-    return f"{base}{suffix}"
+    return f"{base}{SITE_TITLE_SUFFIX_PIPE}"
 
 
 def social_description(brief: Brief) -> str:
@@ -567,7 +575,7 @@ def json_ld(brief: Brief) -> str:
     crumb_label = (
         f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
         if brief.kind == "update"
-        else f"Brief #{brief.number}"
+        else brief.title
     )
     breadcrumbs = {
         "@type": "BreadcrumbList",
@@ -633,10 +641,10 @@ def render_share(brief: Brief) -> str:
 
 
 def render_brief_page(brief: Brief) -> str:
-    og_title = brief.og_title or brief.title
     page_title = document_title(brief)
-    desc_attr = attr_escape(brief.description)
-    desc_og = attr_escape(social_description(brief))
+    og_title = page_title
+    desc_attr = attr_escape(social_description(brief))
+    desc_og = desc_attr
     title_class = "brief__title brief__title--long" if len(brief.title) > 60 else "brief__title"
     dek_html = ""
     if brief.dek:
@@ -1060,7 +1068,7 @@ def brief_file_refs(briefs: Iterable[Brief]) -> dict[str, list[dict[str, str]]]:
         label = (
             f"Update ({brief.date.strftime('%b. %d, %Y').replace(' 0', ' ')})"
             if brief.kind == "update"
-            else f"Brief #{brief.number}"
+            else brief.title
         )
         refs.setdefault(file_no, []).append(
             {"label": label, "href": href, "timing": brief.eyebrow}
@@ -1226,6 +1234,12 @@ def main() -> int:
     write_feed(briefs)
     render_record_pages(briefs)
     lastmods = {**record_lastmods(), **brief_lastmods(briefs)}
+    if briefs:
+        newest = max((b.date_modified or b.date for b in briefs))
+        stamp = newest.strftime("%Y-%m-%d")
+        lastmods[f"{SITE_BASE}/"] = stamp
+        lastmods[f"{SITE_BASE}/tracker/"] = stamp
+        lastmods[f"{SITE_BASE}/corrections/"] = stamp
     write_sitemap(discover_brief_urls_on_disk(), lastmods)
     token = cf_analytics_token()
     print(
