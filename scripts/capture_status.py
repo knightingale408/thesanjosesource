@@ -35,6 +35,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "capture" / "item-status.json"
+# Run states that count as a check of the record (see capture_legistar.py).
+# "ok" is the pre-Dec 12, 2026 label; partial, blocked and failed never count.
+HEALTHY = frozenset({"success", "no_change", "ok"})
 ITEMS = ROOT / "content" / "items"
 
 # Pacific time without a tz database: PST is UTC-8, PDT is UTC-7.
@@ -181,7 +184,7 @@ def summarize(lines: list[str], meetings: dict[str, str]) -> dict:
 
     ok_runs = []
     for run in runs:
-        if run.get("status") != "ok":
+        if run.get("status") not in HEALTHY:
             continue
         args = run.get("args") or {}
         if isinstance(args, str):
