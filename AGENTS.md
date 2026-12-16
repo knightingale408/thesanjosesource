@@ -110,6 +110,12 @@ Two exceptions wait for Jay: the privacy note that names the web host's page-vie
 - **Evergreen eComment wording:** Do not hardcode volatile minute-level eComment cutoffs (e.g., `1:10 p.m.` vs. `12:56 p.m.`) in briefs or social posts. Link directly to the City's eComment page for the current cutoff time, and cite the agenda's 5 p.m. Monday email rule.
 - **Immutable dispatches:** `thesanjosesource.com` is the living record. Substack emails and social posts are dated dispatches—only edit a published Substack post or reply on X for a **factual error/correction** or a posted **official Council outcome/vote**, not routine calendar passage.
 
+### Physical print mirrors digital (Jay, Dec. 16, 2026; standing)
+
+- **Digital is always hierarchically higher than physical print.** `thesanjosesource.com` (compiled from `content/` on `main`) is the undisputed source of truth for sourcing, figures, dates, and corrections.
+- **Print mirrors `content/` verbatim going forward.** Any physical print PDF (single issue or compiled binder) must be generated directly from the verified `content/brief-N.md` and `content/update-*.md` source files—never rewritten separately and never containing standalone claims, figures, or sidebars that are not already verified and published on `thesanjosesource.com`.
+- **Every physical print PDF cites its digital master URL** so readers can verify live source links and any subsequent corrections on `thesanjosesource.com`.
+
 ### Mirror edits (Jay, Dec 8, 2026)
 
 - **Check the live post first.** Before you act on a mirror file, a WORK LOG line or STATUS, open the live Substack post and the X thread. Those notes go out of date. On Dec 6 a mirror file listed the X reply as not yet posted when two replies already existed, and it didn't know about saved Substack drafts. When fetching with a tool, add a cache-busting query (`?v=<date>`), because cached copies showed October versions.
