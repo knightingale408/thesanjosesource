@@ -104,6 +104,12 @@ Two exceptions wait for Jay: the privacy note that names the web host's page-vie
 - Corrections go at the top of the affected page. Nothing is removed without a record.
 - A correction is not done until the mirrors match: edit the Substack post (Update, no re-send) and correct or reply to any X post that repeats the old wording, then log both in the WORK LOG.
 
+### Time passing vs. factual errors (decided Dec. 16, 2026)
+
+- **Routine date/deadline passage is automated, not a manual PR.** New briefs set `meeting_date` (and optional `meeting_url`) in front matter so the page automatically switches its top status banner from `Upcoming` to `Meeting day` to `Meeting held` in Pacific Time. Do **not** open PRs or edit Substack/X posts solely to state that a comment deadline or meeting date has passed.
+- **Evergreen eComment wording:** Do not hardcode volatile minute-level eComment cutoffs (e.g., `1:10 p.m.` vs. `12:56 p.m.`) in briefs or social posts. Link directly to the City's eComment page for the current cutoff time, and cite the agenda's 5 p.m. Monday email rule.
+- **Immutable dispatches:** `thesanjosesource.com` is the living record. Substack emails and social posts are dated dispatches—only edit a published Substack post or reply on X for a **factual error/correction** or a posted **official Council outcome/vote**, not routine calendar passage.
+
 ### Mirror edits (Jay, Dec 8, 2026)
 
 - **Check the live post first.** Before you act on a mirror file, a WORK LOG line or STATUS, open the live Substack post and the X thread. Those notes go out of date. On Dec 6 a mirror file listed the X reply as not yet posted when two replies already existed, and it didn't know about saved Substack drafts. When fetching with a tool, add a cache-busting query (`?v=<date>`), because cached copies showed October versions.
