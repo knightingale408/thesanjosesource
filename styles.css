@@ -969,6 +969,26 @@ a:hover {
   border-radius: 0 var(--radius-card) var(--radius-card) 0;
 }
 
+.brief-block--meeting-status {
+  border-top: none;
+  border-left: 4px solid #0f4c5c;
+  background: rgba(15, 76, 92, 0.06);
+  padding: 0.9rem 1.1rem 0.95rem;
+  margin: 0 0 1.5rem;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+
+.brief-block--meeting-status--past {
+  border-left-color: var(--ink-muted, #5a646e);
+  background: rgba(20, 20, 20, 0.045);
+}
+
+.brief-block--meeting-status p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
 /* Shared with corrections/index.html — Correction / Update tags on brief notes */
 .corr-tag {
   display: inline-block;
