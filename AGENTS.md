@@ -211,13 +211,19 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 - **Claude merges** (Jay, Dec 6, 2026; replaced "no agent merges" from Nov 24). See "Merging" above.
 - **Jay's weekly actions, all in his Sunday 6–7 PM session:** an optional take as a PR comment by 6:30 PM. Claude merges the brief PR. He approves the Publish site production deployment Monday at 9:30 AM (Jay, Dec 5, 2026; was Sunday). Since Dec 5, 2026 his steps are no longer limited to the Sunday hour; see "Weekly schedule" above. That approval is his yes for the website, Substack and X. No tool writes his take.
 
+## Canonical domain (Jay, Dec 16, 2026; standing)
+
+- The canonical address is the bare domain **https://thesanjosesource.com**, not www. Canonical tags, `sitemap.xml`, `feed.xml`, `robots.txt`, `og:url`, JSON-LD, in-site links, Substack/X/Facebook links, `LIVE_BASE` and the `production` environment url all use it.
+- At the Cloudflare cutover, `www.thesanjosesource.com` gets one 301 Redirect Rule to the same path on the bare domain. Jay sets that rule; agents never touch DNS, the registrar, or Cloudflare settings.
+- Do not reopen or recreate PR #94 (www canonicals). It is closed and superseded by this decision.
+
 ## Operating rules (Jay, Nov 30, 2026)
 
 - Repo check first: knightingale408/thesanjosesource on main, every run.
 - PRs only. Claude merges under "Merging" (Jay, Dec 6, 2026); other agents never merge. No agent releases new content without Jay's Publish site approval; other merges publish on merge (Jay, Dec 7, 2026).
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
-- Public byline is "J Gonzales". Canonical stays https://thesanjosesource.com until the host redirects the bare domain to https://www.thesanjosesource.com. No subscriber, follower, or traffic claims.
+- Public byline is "J Gonzales". Canonical is the bare domain https://thesanjosesource.com (see "Canonical domain", Jay, Dec 16, 2026). No subscriber, follower, or traffic claims.
 - Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
 - The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each deploy and publish.
 - Stacked PRs: state merge order in the PR description.

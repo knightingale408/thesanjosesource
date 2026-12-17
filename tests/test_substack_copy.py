@@ -52,4 +52,4 @@ def test_x_post_fits_and_links_www():
     for number in (4, 7):
         post = substack_copy.x_post(substack_copy.load(number))
         assert substack_copy.x_length(post) <= 280
-        assert post.endswith(f"https://www.thesanjosesource.com/brief/{number}/")
+        assert post.endswith(f"https://thesanjosesource.com/brief/{number}/")
