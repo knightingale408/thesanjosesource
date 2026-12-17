@@ -17,7 +17,7 @@ Step-by-step guide for moving **thesanjosesource.com** from **here.now** (`smoot
 - **`.github/scripts/publish.py`:** Stages ONLY published site files (preserving `EXCLUDE_EXACT` including `LICENSE.md` and `EXCLUDE_PREFIX`), deploys them atomically to Cloudflare Pages via `wrangler pages deploy`, and verifies every served file on `LIVE_BASE` is SHA-256 byte-identical to the repo (skipping Cloudflare platform-only files `_headers` / `_redirects` during the HTTP fetch loop).
 - **`.github/workflows/publish.yml`:** Preserves `on-current-main`, `classify` (`classify_release.py`), `release-approval` (new-content gate for `knightingale408`), `production` secrets environment, and the post-publish Lychee live-sitemap check (with Legistar hosts excluded); swaps `HERENOW_API_KEY` for `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ optional `CF_PAGES_PROJECT` variable, default `thesanjosesource`), adds Node 20 for Wrangler, and adds `docs/**` to `paths-ignore`.
 - **`_headers`:** Adds Cloudflare Pages security and cache headers (`Strict-Transport-Security`, `Content-Security-Policy`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, and sensible `Cache-Control` rules for static assets vs. HTML).
-- **Canonical URL stays bare (`https://thesanjosesource.com`) in this PR:** Per `AGENTS.md`, canonicals and `LIVE_BASE` stay on the bare host until the bare → `www` redirect is live on Cloudflare.
+- **Canonical URL is the bare domain (`https://thesanjosesource.com`), permanently (Jay, Dec. 16, 2026; `AGENTS.md` "Canonical domain"):** canonicals, sitemap, feed and `LIVE_BASE` stay on the bare host. `www` redirects to it.
 
 ---
 
@@ -68,8 +68,10 @@ In GitHub: **Settings → Environments → `production`**:
      `VERIFIED: all N live files on https://thesanjosesource.com/ are byte-identical to the repo`
    - Confirm the follow-on Lychee live link check passes.
    - Verify headers on `https://thesanjosesource.com/` show `strict-transport-security`, `content-security-policy`, and `permissions-policy: camera=(), microphone=(), geolocation=(), interest-cohort=()`.
-4. **Optional later step — bare → `www` redirect & canonicals:**
-   - Only after step 3 is green: add a Cloudflare 301 Redirect Rule from `thesanjosesource.com` → `www.thesanjosesource.com`, verify no redirect loops, and then regenerate `www` canonicals cleanly against current `main` (do not merge stale PR #94).
+4. **Redirect `www` to the bare domain (Jay, Dec. 16, 2026):**
+   - Only after step 3 is green: add one Cloudflare 301 Redirect Rule from `www.thesanjosesource.com/*` to `https://thesanjosesource.com/${1}` (keep the path and query string).
+   - Check: `https://www.thesanjosesource.com/brief/1/` lands on `https://thesanjosesource.com/brief/1/` with a 301, and `https://thesanjosesource.com/` returns 200 with no redirect (no loop).
+   - Canonicals do not change. Do not reopen PR #94 (www canonicals); it is superseded.
 
 ---
 
