@@ -2,7 +2,7 @@
 title: Council weighs Clear Channel airport ad deal to 2042
 description: A proposed 12-year extension of the airport's advertising agreement with Clear Channel Outdoor, what changed in the data center rules since our Nov. 20 brief, and the one material weakness in this year's audit.
 date: 2026-11-30
-date_modified: 2026-12-09
+date_modified: 2026-12-16
 series: Weekly brief
 homepage_blurb: The airport's advertising deal would run to 2042 with a higher guarantee; plus the data center rules and this year's audit, all on Dec. 8.
 eyebrow: Before the Dec. 8 vote
@@ -10,6 +10,8 @@ dek: Staff estimate about $295 million for the Airport through 2042 and propose 
 page_title: Council weighs Clear Channel airport ad deal to 2042 — The San Jose Source
 og_description: Clear Channel airport advertising through 2042, data center rule changes, and the annual audit — linked to the Dec. 8 Council record.
 ---
+
+**Update, December 16, 2026:** on Dec. 1 the Council held the public hearing on the HOME-ARP rental assistance plan (8.3) and adopted Resolution No. RES2026-388, approving the revised plan, 11-0-0. Source: the City Clerk's draft minutes for Dec. 1, which are not yet finalized ([minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823), p. 20). The original wording is under Corrections and updates.
 
 **Update, December 9, 2026:** the Dec. 7 email deadline for Dec. 8 items has passed. The original wording is under Corrections and updates.
 
@@ -64,14 +66,14 @@ The auditor's separate report identifies one material weakness ([memo](https://l
 
 ## Coming up
 
-The email deadline for the Dec. 1 meeting, including the HOME-ARP rental assistance plan, was **5 p.m. Monday, Nov. 30**. That deadline has passed. The Council met Tuesday, Dec. 1; as of Dec. 2, the City had not posted its actions. See our [Nov. 23 brief](https://thesanjosesource.com/brief/5/).
+The email deadline for the Dec. 1 meeting, including the HOME-ARP rental assistance plan, was **5 p.m. Monday, Nov. 30**. That deadline has passed. The Council met Tuesday, Dec. 1, held the hearing and adopted Resolution No. RES2026-388, approving the revised HOME-ARP plan, 11-0-0 ([draft minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823), p. 20). See our [Nov. 23 brief](https://thesanjosesource.com/brief/5/).
 
 The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427149&GUID=6B6749C6-B90C-49DE-A068-0BEAA16A5471)). The same day, the Dec. 8 [meeting page](https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427105&GUID=DFD42017-207F-4305-9C6E-00DE7EBC3BC4) was updated: items 8.1 and 10.2 are to be heard last and not before 4:00 p.m., and the 6 p.m. evening session is cancelled. The PDF agenda (p. 4) still says the evening session is recommended for cancellation.
 
 ## What happens next
 
 - Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items. That deadline has passed.
-- Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted its actions.
+- Tue., Dec. 1: the Council met. It adopted the HOME-ARP plan resolution, 11-0-0 (draft minutes, p. 20).
 - Wed., Dec. 2: the Rules Committee met.
 - Mon., Dec. 7, 5 p.m.: email deadline for Dec. 8 items. That deadline has passed.
 - Tue., Dec. 8, 1:30 p.m.: Council meeting. Data center items 8.1 and 10.2 are to be heard last and not before 4:00 p.m.
@@ -88,6 +90,14 @@ The Council's Rules Committee met Wednesday, Dec. 2 ([meeting page](https://sanj
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 16, 2026: update
+
+- **Dec. 1 result.** Added a note at the top of this page. The City Clerk's draft minutes for Dec. 1, which are not yet finalized, record that the Council held the HOME-ARP public hearing (8.3) and adopted Resolution No. RES2026-388, 11-0-0 (p. 20).
+- **Coming up.** Was: "The Council met Tuesday, Dec. 1; as of Dec. 2, the City had not posted its actions." Now it gives the HOME-ARP result, with a link to the draft minutes.
+- **What happens next.** Was: "Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted its actions." Now: "Tue., Dec. 1: the Council met. It adopted the HOME-ARP plan resolution, 11-0-0 (draft minutes, p. 20)."
+
+No other facts, figures or sources changed.
 
 ### December 9, 2026: update
 
