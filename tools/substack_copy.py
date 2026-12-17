@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT))
 
 import build  # noqa: E402
 
-WEB_BASE = "https://www.thesanjosesource.com"
+WEB_BASE = "https://thesanjosesource.com"
 OUT_DIR = ROOT / "out" / "substack"
 X_LIMIT = 280
 X_LINK_LENGTH = 23  # X counts every link as 23 characters.

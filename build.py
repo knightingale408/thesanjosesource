@@ -124,6 +124,8 @@ class Brief:
     body_format: str = "markdown"
     kind: str = "brief"
     slug: str = ""
+    meeting_date: str = ""
+    meeting_url: str = ""
 
     def public_path(self) -> str:
         if self.kind == "update":
@@ -197,7 +199,12 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        meta[key.strip().lower()] = value.strip().strip('"').strip("'")
+        value = value.strip()
+        # Drop only a matching pair of wrapping quotes, so a dek that ends
+        # with a quotation keeps its closing mark (Dec. 12, 2026).
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        meta[key.strip().lower()] = value
     return meta, parts[2].lstrip("\n")
 
 
@@ -221,6 +228,11 @@ def load_post(path: Path, *, kind: str, number: int, slug: str) -> Brief:
     date_modified = None
     if meta.get("date_modified", "").strip():
         date_modified = parse_date(meta["date_modified"].strip(), "date_modified")
+    meeting_date_raw = meta.get("meeting_date", "").strip()
+    meeting_date = ""
+    if meeting_date_raw:
+        meeting_date = parse_date(meeting_date_raw, "meeting_date").strftime("%Y-%m-%d")
+    meeting_url = meta.get("meeting_url", "").strip()
     default_series = "Update" if kind == "update" else "Weekly brief"
     return Brief(
         number=number,
@@ -243,6 +255,8 @@ def load_post(path: Path, *, kind: str, number: int, slug: str) -> Brief:
         body_format=meta.get("body_format", "markdown").strip().lower() or "markdown",
         kind=kind,
         slug=slug,
+        meeting_date=meeting_date,
+        meeting_url=meeting_url,
     )
 
 
@@ -640,6 +654,31 @@ def render_share(brief: Brief) -> str:
         </section>"""
 
 
+def render_meeting_status(brief: Brief) -> str:
+    """Progressive-enhancement meeting schedule banner driven by meeting_date."""
+    if not brief.meeting_date:
+        return ""
+    parsed = parse_date(brief.meeting_date, "meeting_date")
+    label = Brief.formatted_byline_date(parsed)
+    url_attr = ""
+    link_tail = "Check the City's official meeting and eComment pages for current public comment cutoffs and posted minutes."
+    if brief.meeting_url:
+        url_attr = f' data-meeting-url="{attr_escape(brief.meeting_url)}"'
+        attrs = external_link_attrs(brief.meeting_url)
+        link_tail = (
+            f'Check the City\'s <a href="{attr_escape(brief.meeting_url)}"{attrs}>official meeting page</a> '
+            "and eComment portal for current public comment cutoffs and posted minutes."
+        )
+    return (
+        f'\n        <aside class="brief-block brief-block--meeting-status reveal" data-reveal '
+        f'data-meeting-date="{brief.meeting_date}" data-meeting-label="{attr_escape(label)}"{url_attr} '
+        f'aria-live="polite">\n'
+        f'          <p><span class="corr-tag" data-meeting-tag>Upcoming</span> '
+        f'Scheduled for <strong>{html.escape(label)}</strong>. {link_tail}</p>\n'
+        f"        </aside>"
+    )
+
+
 def render_brief_page(brief: Brief) -> str:
     page_title = document_title(brief)
     og_title = page_title
@@ -649,6 +688,7 @@ def render_brief_page(brief: Brief) -> str:
     dek_html = ""
     if brief.dek:
         dek_html = f'\n        <p class="brief__dek reveal" data-reveal>{inline_markdown(brief.dek)}</p>'
+    meeting_status_html = render_meeting_status(brief)
     body_html = render_article_body(brief)
     byline = brief.default_meta_line()
     return f"""<!DOCTYPE html>
@@ -717,7 +757,7 @@ def render_brief_page(brief: Brief) -> str:
       <article class="wrap wrap--reading wrap--wide">
         <p class="eyebrow reveal" data-reveal>{html.escape(brief.default_eyebrow())}</p>
         <h1 class="{title_class} reveal" data-reveal>{html.escape(brief.title)}</h1>{dek_html}
-        <p class="brief__meta reveal" data-reveal>{html.escape(byline)}</p>
+        <p class="brief__meta reveal" data-reveal>{html.escape(byline)}</p>{meeting_status_html}
 
         {body_html}
 
