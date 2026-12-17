@@ -7,11 +7,13 @@ homepage_blurb: The proposed data center rules carry two new fees and a staff re
 coverage_label: Before the Dec. 8 vote · Nov 20, 2026
 eyebrow: Before the Dec. 8 vote
 dek: The rules would apply to data centers drawing 20 megawatts or more, and add two fees on top of the taxes staff expect them to pay.
-meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 10, 2026
-date_modified: 2026-12-10
+meta_line: By J Gonzales · Nov. 20, 2026 · Corrected Dec. 1, 2026 · Updated Dec. 16, 2026
+date_modified: 2026-12-16
 page_title: Data center rules: $50,101/MW fee | The San Jose Source
 og_description: Proposed San José data center standards, fees, and how members voted — every figure linked to the official Council record.
 ---
+
+**Update, December 16, 2026:** the City Clerk has posted draft minutes for the Dec. 1 meeting, which are not yet finalized ([minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823)). The Council adopted every Dec. 1 item listed under Coming up, each 11-0-0: the Ava Community Energy trade (6.1, pp. 16–17), the Guadalupe interim housing grant (2.18, p. 11), the Sacred Heart eviction diversion amendment (2.19, p. 11), the HomeFirst outreach grant (2.20, p. 12), the County homelessness prevention amendment (7.1, p. 17) and the Allied Universal security amendment (2.17, p. 10). The original wording is under Corrections and updates.
 
 **Update, December 2, 2026:** the Council met Tuesday, Dec. 1. As of Dec. 2, the City had not posted minutes or actions for that meeting. The original wording is under Corrections and updates.
 
@@ -23,7 +25,7 @@ og_description: Proposed San José data center standards, fees, and how members 
 
 **Update, November 20, 2026:** we added J Gonzales's take, which is opinion. No facts, figures or sources in the news sections changed.
 
-**How to weigh in:** There was no Council meeting Tuesday, Nov. 24. The Council met **Tuesday, Dec. 1**. As of Dec. 2, the City had not posted minutes or actions for that meeting. The email deadline was **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). That deadline has passed. The data center rules come up **Tuesday, Dec. 8**.
+**How to weigh in:** There was no Council meeting Tuesday, Nov. 24. The Council met **Tuesday, Dec. 1**. The City Clerk's draft minutes for that meeting are posted ([minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823)); the results are in the note at the top of this page. The email deadline was **5 p.m. Monday, Nov. 30**, with the item number in the subject line ([agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/8126_A_City_Council_26-12-01_Agenda.pdf), p. 4). That deadline has passed. The data center rules come up **Tuesday, Dec. 8**.
 
 ## What matters this week
 
@@ -80,7 +82,7 @@ From the [Dec. 1 agenda](https://legistar.granicus.com/sanjose/meetings/2026/12/
 ## What happens next
 
 - Mon., Nov. 30, 5 p.m.: email deadline for Dec. 1 items. That deadline has passed.
-- Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted minutes or actions for that meeting.
+- Tue., Dec. 1: the Council met and adopted each Dec. 1 item listed under Coming up, 11-0-0 ([draft minutes](https://sanjose.legistar.com/View.ashx?M=M&ID=1427104&GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823), pp. 10–17).
 - Tue., Dec. 8: data center standards, fees and the urgency ordinance.
 - Tue., Dec. 15: tentative second vote on the data center ordinances.
 
@@ -97,6 +99,14 @@ Every figure links to a City record. Spot an error? [Corrections](https://thesan
 ## Corrections and updates
 
 We keep a public record of every change to a published brief. Original wording is quoted so readers can see exactly what changed.
+
+### December 16, 2026: update
+
+- **Dec. 1 results.** Added a note at the top of this page. The City Clerk's draft minutes for Dec. 1, which are not yet finalized, record that the Council adopted items 6.1, 2.17, 2.18, 2.19, 2.20 and 7.1, each 11-0-0 (pp. 10–17).
+- **How to weigh in.** Was: "The Council met Tuesday, Dec. 1. As of Dec. 2, the City had not posted minutes or actions for that meeting." Now: the draft minutes are posted, with a link, and the results are in the top note.
+- **What happens next.** Was: "Tue., Dec. 1: the Council met. As of Dec. 2, the City had not posted minutes or actions for that meeting." Now: "Tue., Dec. 1: the Council met and adopted each Dec. 1 item listed under Coming up, 11-0-0," with a link to the draft minutes.
+
+No other facts, figures or sources changed. The take is opinion written before the vote and is unchanged.
 
 ### December 10, 2026: update
 

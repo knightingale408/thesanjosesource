@@ -1,6 +1,6 @@
 ---
 title: San José fire stations and police training center
-description: What the City first planned for four Measure T public-safety buildings (Fire Stations 8, 32 and 36 and the Police Training and Academy Facility) and where each stands today, in the City's own words. www.TheSanJoseSource.com
+description: What the City first planned for four Measure T public-safety buildings (Fire Stations 8, 32 and 36 and the Police Training and Academy Facility) and where each stands today, in the City's own words.
 date: 2026-10-15
 series: Promised vs. Actual
 homepage_blurb: What the City first planned for three Measure T fire stations and the police training center, and where each stands today.
@@ -11,7 +11,7 @@ og_title: San José fire stations and police training center
 og_description: Measure T fire stations and the police training center — first targets, budgets, and where each project stands in the City record.
 page_title: San José fire stations and police training center — The San Jose Source
 meta_line: By J Gonzales · Oct. 15, 2026 · Corrected Dec. 11, 2026
-date_modified: 2026-12-11
+date_modified: 2026-12-16
 ---
 
 <section class="brief-block reveal" data-reveal>
@@ -111,6 +111,7 @@ date_modified: 2026-12-11
 <p><em>About the money.</em> Budget figures are from the oversight committee's FY 2024-25 table. Other City reports use different bases. Costs grew as scope expanded and construction prices rose. For example, Station 32 was expanded from a one-company to a two-company station, which took an extra $3 million, and the training center moved to a full build-out. (<a href="https://legistar.granicus.com/sanjose/attachments/08e24e60-3a38-42d7-b142-57aed33f5b7a.pdf" target="_blank" rel="noopener noreferrer">Mar 3, 2025 report, file 25-282</a> | <a href="https://legistar.granicus.com/sanjose/attachments/5b6bb516-30bd-4458-bb22-ddbf5e0ddc01.pdf" target="_blank" rel="noopener noreferrer">Sept 25, 2023 report, file 23-1379</a>)</p>
 <p><em>Spot an error? Email <a href="mailto:thesanjosesource@gmail.com">thesanjosesource@gmail.com</a>. We’ll fix it and note the correction at the top of this page.</em></p>
 <p><em><strong>Correction, December 11, 2026:</strong> the Fire Station 8 section said “The minutes have not yet been formally approved by the Council.” That was wrong: the Council approved the Dec. 2, 2025 minutes on Jan. 13, 2026 (approved minutes, p. 19). The sentence now reads “The Council approved those minutes on Jan. 13, 2026.” The vote, the $900,000 figure and the sources are unchanged.</em></p>
+<p><em><strong>Update, December 16, 2026:</strong> removed the site address “www.TheSanJoseSource.com” from the end of the page description (the text search engines and link previews show). The rest of the description is unchanged. No facts, figures or sources changed.</em></p>
 <p><em><strong>Update, October 17, 2026:</strong> changed the headline (previously “Planned vs. Actual: four public-safety buildings”), added a line explaining the Promised vs. Actual series, and replaced “Reply or leave a comment” with our email address. No facts, figures or sources changed. Also fixed three links to the City Manager’s Annual Report (file 26-1076) that pointed to the wrong Legistar record.</em></p>
 <p><em><strong>Update, October 18, 2026:</strong> the October 17 link change above was a mistake. The original Annual Report links were correct, and the replacements did not open. All three links again go to the City’s page for file 26-1076. No facts, figures or wording changed.</em></p>
 <p><em><strong>Update, December 3, 2026:</strong> the headline was “San José’s fire stations and police training center: target dates, budgets and opening plans.” It is now “San José fire stations and police training center.” No facts, figures or sources changed.</em></p>
