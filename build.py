@@ -831,7 +831,7 @@ def render_brief_page(brief: Brief) -> str:
           ·
           <a href="/feed.xml">RSS</a>
           ·
-          <a href="https://buy.stripe.com/3cIfZi93P9ledEieEhasg00" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href="https://buy.stripe.com/aFa5kEgwhbtm0Rwcw9asg01" target="_blank" rel="noopener noreferrer">Support</a>
           ·
           <a href="https://sanjose.legistar.com/Calendar.aspx" target="_blank" rel="noopener noreferrer">Legistar</a>
         </p>
