@@ -6,6 +6,7 @@ Usage:
     python3 tools/substack_copy.py 4 --edit          # edit of a published post (keeps corrections)
     python3 tools/substack_copy.py 7 --prefix        # internal "Brief #N — " title (not for readers)
     python3 tools/substack_copy.py 7 --ack "Jay OK'd keeping the Dec. 15 time (chat, Dec. 18)"
+    python3 tools/substack_copy.py 2026-12-21        # an unnumbered Update (content/update-<date>.md)
 
 Substack holds nothing that may need updating later (Jay, Dec 17, 2026).
 Published Substack posts can't be edited automatically, so a new post drops
@@ -16,7 +17,7 @@ Any other deadline, clock time or "as of" wording left in the body stops
 the script. Keeping it is Jay's exception: pass --ack with his
 acknowledgment, and the copy page shows it.
 
-Writes out/substack/brief-N.html. Open it in a browser, select the article
+Writes out/substack/brief-N.html (or update-<date>.html). Open it in a browser, select the article
 body, copy, and paste into the Substack editor. Pasting rendered HTML keeps
 bold labels with their punctuation ("Update, December 1, 2026:") and shows
 "&" in links and code as "&". Retyping Markdown by hand dropped the comma
@@ -61,20 +62,40 @@ _VOLATILE_TEXT_RE = re.compile(
 )
 
 
-def brief_url(number: int) -> str:
-    return f"{WEB_BASE}/brief/{number}/"
+_UPDATE_SLUG_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def load(number: int) -> build.Brief:
+def brief_url(brief: build.Brief | int) -> str:
+    if isinstance(brief, int):
+        return f"{WEB_BASE}/brief/{brief}/"
+    return f"{WEB_BASE}{brief.public_path()}"
+
+
+def load(which: int | str) -> build.Brief:
+    """A brief by number (7 or "7") or an unnumbered Update by date ("2026-12-21")."""
+    key = str(which).strip()
+    if _UPDATE_SLUG_RE.match(key):
+        for brief in build.discover_briefs():
+            if brief.kind == "update" and brief.slug == key:
+                return brief
+        raise SystemExit(f"content/update-{key}.md not found")
+    if not key.isdigit():
+        raise SystemExit(f"Expected a brief number or an Update date (YYYY-MM-DD), got {which!r}")
     for brief in build.discover_briefs():
-        if brief.kind == "brief" and brief.number == number:
+        if brief.kind == "brief" and brief.number == int(key):
             return brief
-    raise SystemExit(f"content/brief-{number}.md not found")
+    raise SystemExit(f"content/brief-{key}.md not found")
+
+
+def out_name(brief: build.Brief) -> str:
+    return f"update-{brief.slug}.html" if brief.kind == "update" else f"brief-{brief.number}.html"
 
 
 def substack_title(brief: build.Brief, *, prefix: bool = False) -> str:
     """Reader-facing title is the site headline (Jay, Dec 8: "Brief #" means nothing to readers)."""
-    return f"Brief #{brief.number} — {brief.title}" if prefix else brief.title
+    if prefix and brief.kind == "brief":
+        return f"Brief #{brief.number} — {brief.title}"
+    return brief.title
 
 
 def body_html(brief: build.Brief, *, include_corrections: bool) -> str:
@@ -121,7 +142,7 @@ def volatile_hits(body: str) -> list[str]:
 
 def x_post(brief: build.Brief) -> str:
     """Eyebrow, headline and dek from the front matter, then the link."""
-    url = brief_url(brief.number)
+    url = brief_url(brief)
     lead = f"{brief.eyebrow}: {brief.title}." if brief.eyebrow else f"{brief.title}."
     with_dek = f"{lead} {brief.dek}".strip()
     for text in (with_dek, lead):
@@ -142,10 +163,11 @@ def render_page(
     brief: build.Brief, *, include_corrections: bool, prefix: bool, ack: str = ""
 ) -> str:
     title = substack_title(brief, prefix=prefix)
-    url = brief_url(brief.number)
+    url = brief_url(brief)
     post = x_post(brief)
     link = f'<a href="{html.escape(url)}">{html.escape(url)}</a>'
-    first_line = f"<p>This brief is also on the web, with every source linked: {link}</p>"
+    noun = "update" if brief.kind == "update" else "brief"
+    first_line = f"<p>This {noun} is also on the web, with every source linked: {link}</p>"
     last_line = (
         ""
         if include_corrections
@@ -180,7 +202,7 @@ Then reload the live post and check the title and first note.</p>
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("number", type=int)
+    parser.add_argument("number", help="brief number, or an Update's date (YYYY-MM-DD)")
     parser.add_argument("--edit", action="store_true", help="keep the corrections list (edit of a published post)")
     parser.add_argument("--prefix", action="store_true", help='add the internal "Brief #N — " (not for readers)')
     parser.add_argument(
@@ -204,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     page = render_page(brief, include_corrections=args.edit, prefix=args.prefix, ack=args.ack)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"brief-{args.number}.html"
+    out = OUT_DIR / out_name(brief)
     out.write_text(page, encoding="utf-8")
     print(f"Wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
     print(f"X post ({x_length(x_post(brief))} chars): {x_post(brief)}")
