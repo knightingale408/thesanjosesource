@@ -39,7 +39,7 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval for new content (see "The approval gate"). This is standing; it does not expire.
 
 1. **Claude merges** any PR in this repo once all of these hold: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains; the PR is not a draft; and it carries no open decision for Jay. Use a normal merge, never `--admin`.
-2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example #94, which waits for the domain move after Dec 12), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
+2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example draft #169, the Cloudflare cutover), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
 4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
 5. Other agents (Perplexity, Grok bots) never merge, publish or post. On Dec 10, 2026 Jay made Claude's merging permanent: "Keep merging yes Claude is my second in command for the sjs project."
@@ -86,7 +86,7 @@ Two exceptions wait for Jay: the privacy note that names the web host's page-vie
 ## Naming and labels (adopted Nov 18, 2026)
 
 - Label above the headline: timing only, specific to that piece, e.g. `Before the Nov. 17 vote`, `Decided Sept. 15–Oct. 6`, `Promised vs. Actual`. The headline names the topics; the publish date goes in the byline (`meta_line`). Never a generic label like "Council Preview." Full rules in `content/README.md`.
-- Public numbering is "Brief #N" in publish order (labels, buttons, link text, Substack subjects). Updated Nov 30, 2026. The earlier sentence said no brief numbers in anything readers see.
+- No brief numbers in anything readers see (Jay, Dec 10, 2026: "Brief # out of public"). Labels, buttons, link text and Substack subjects use the timing label or the topic. This replaces the Nov 30, 2026 "Brief #N" rule. The number stays internal: file name, `/brief/N/` address and working notes.
 - Numbers follow publish order, set the file and address (`content/brief-4.md` → `/brief/4/`), and are never reassigned. Never change an existing `/brief/N/` address.
 - Off-schedule posts are unnumbered "Updates". Updated Nov 30, 2026. The earlier example was `Update · Nov. 20`.
 
@@ -234,7 +234,7 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 - Every material claim links to the official record: San José Legistar first, then City Clerk.
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical is the bare domain https://thesanjosesource.com (see "Canonical domain", Jay, Dec 16, 2026). No subscriber, follower, or traffic claims.
-- Public numbering is "Brief #N" in publish order; off-schedule posts are unnumbered "Updates".
+- No brief numbers in reader-facing text (Jay, Dec 10, 2026); off-schedule posts are "Updates". See "Naming and labels".
 - The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each deploy and publish.
 - Stacked PRs: state merge order in the PR description.
 - End every run with a handoff note: PRs opened, merge order, items held and why.
