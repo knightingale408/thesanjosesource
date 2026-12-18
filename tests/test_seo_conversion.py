@@ -62,6 +62,14 @@ def test_item_pages_have_descriptive_titles_json_ld_and_subscribe_cta():
     assert {"WebPage", "BreadcrumbList"}.issubset(types)
 
 
+def test_meetings_index_search_title_names_agendas_only_in_title():
+    html = (ROOT / "meetings" / "index.html").read_text(encoding="utf-8")
+    assert "<title>San José City Council meeting agendas | The San Jose Source</title>" in html
+    # Dec 18, 2026 title test: heading and share titles stay unchanged.
+    assert '<h1 class="brief__title reveal" data-reveal>San José City Council meetings</h1>' in html
+    assert '<meta property="og:title" content="San José City Council meetings | The San Jose Source" />' in html
+
+
 def test_meeting_pages_have_descriptive_titles_json_ld_and_subscribe_cta():
     path = ROOT / "meetings" / "2026-12-08" / "index.html"
     html = path.read_text(encoding="utf-8")
