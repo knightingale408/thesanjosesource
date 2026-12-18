@@ -82,6 +82,10 @@ Publishing it is a new content segment (Jay's release approval) and was a pendin
 
 The spec says no video summaries. If ever wanted: store official caption text with timestamps as a source and quote it; never summarize. First check whether San José publishes caption files at all. Revisit at the May 18, 2027 review gate.
 
+## Brief claim check (added Dec 18, 2026)
+
+Jay asked on Dec 17, 2026 for a claim check that runs on every brief before his approval, stays silent when it passes, and tells him only when a claim isn't backed by its sources (with the corrected sentence and the source) or when the check couldn't run. It never blocks the brief. The rules are in `AGENTS.md`, "Claim check before Jay's approval". It runs in the Sat 9:51 AM task, after the second fact-check; the Sunday packet or prep runs it once if Saturday's result line is missing. Step 8 (citation check) is the build-time version for figures; this one reads whole sentences.
+
 ## Order and dates
 
 | # | Step | PR target | Jay's time |
