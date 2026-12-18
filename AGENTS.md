@@ -39,13 +39,13 @@ The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on
 Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." On Dec 18, 2026 he dropped his PR review: "I'm tired of reviewing the pull requests. They're good. Just push them through." He keeps the Publish site approval for new content (see "The approval gate"). This is standing; it does not expire.
 
 1. **Claude merges every PR** in this repo once its checks pass, without waiting for Jay's review. That includes workflow, tooling, rules and content PRs, PRs from other agents, and PRs that earlier said "Jay decides". The checks: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE" placeholder or "Needs check" verification flag remains. Claude marks its own draft PRs ready when they are done. Use a normal merge, never `--admin`.
-1a. **Independent review before every merge (Jay, Dec 18, 2026: "a less biased agent do a cross critique").** Before Claude merges, a fresh reviewer that did not write the change (a new subagent or session) reads only the PR diff, this file and the sources the diff cites. It checks source claims, figures, dates, votes and links against those records and against these rules, not style. Claude merges only if it reports no blocking issue. If it does, Claude stops and tells Jay in one line, with the PR link. GitHub Copilot's PR review is an optional second reviewer when Jay's quota allows; never wait on it. Record the reviewer's verdict in the PR (description or comment) and in the WORK LOG merge line.
+1a. **Cross-check before merge (Jay, Dec 18, 2026).** A fresh reviewer that did not write the change (a new subagent or session) critiques the diff: source claims, figures and links. Claude fixes what it finds, then merges. This is not a stop: nothing here sends a PR back to Jay. Copilot's PR review is optional.
 2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, hosting (here.now or Cloudflare settings), payments or secrets, and the parked drafts #169 (Cloudflare cutover) and #146 (private-repo prep). Claude tells Jay when those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
 4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
 5. Other agents (Perplexity, Grok bots) never merge, publish or post. On Dec 10, 2026 Jay made Claude's merging permanent: "Keep merging yes Claude is my second in command for the sjs project."
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
-7. Every merge gets a WORK LOG line: PR, checks passed, reviewer verdict, time.
+7. Every merge gets a WORK LOG line: PR, checks passed, time.
 
 ### Fewer asks (Jay, Dec 11, 2026; standing)
 
@@ -165,7 +165,7 @@ City servers never decide whether a brief goes out.
 
 ## Weekly operating model (adopted Nov 20, 2026; updated Nov 24, 2026)
 
-- **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here. Claude may merge their open PRs once checks pass (see "Merging").
+- **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here, except that Copilot's PR review may run as the optional second reviewer in "Merging" 1a. Claude may merge their open PRs once checks pass (see "Merging").
 - **Claude** runs the week (times below are the Nov 24 plan; the "Weekly schedule" section above replaces them once Jay retimes the tasks): Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes, then merges under "Merging"), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
 - **Perplexity** is the independent reviewer (Saturdays since Dec 5, 2026; was Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes. Claude merges its PRs once checks pass (Jay, Dec 18, 2026).
 - **Grok (Alfred, Webby):** retired Nov 26, 2026. Its weekly leads routine is paused; Claude's Friday agenda pull covers research leads.
@@ -192,7 +192,7 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 | Tue 12:15 PM | X + Facebook (scheduled) | Meeting day: time, place, and the items the brief covered |
 | Wed 1:04 PM | Claude task | Results check (moved from 8:51 AM): reads the City's action record and fills the Wed post text, or "not posted as of …" |
 | Wed 3:00 PM | Jay (by hand) | Results post on X + Facebook, copied from the record; skip it if nothing is posted |
-| Wed 4:47 PM | Claude task | Review: Substack mirror check, draft corrections PR if needed (Jay decides), weekly scorecard in the WORK LOG, one proposed change |
+| Wed 4:47 PM | Claude task | Review: Substack mirror check, corrections PR if needed (merged under "Merging"), weekly scorecard in the WORK LOG, one proposed change |
 | Thu 9:04 AM | Claude task | Results re-check if Wednesday found nothing |
 | Thu 12:30 PM | X + Facebook (scheduled); Substack Note only for content that stays true (no deadline Notes, Jay Dec 17) | Default: "comments due Mon 5 p.m." for next meeting (G2). If the results were posted only on Thursday, those go here instead. First Thursday of the month: Promised vs. Actual item |
 | Fri–Sun | none | No public posts |
@@ -220,12 +220,12 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 3. Perplexity's independent review moves from Tuesday to **Saturday**, before the brief is merged.
 4. "San José Asked" goes to the ideas inventory first; it is not a feature yet.
 5. Still Jay's alone: the project instructions in his project settings still say "Sun night merge" and the Sunday 6–7 PM window; only he can edit them.
-6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Six scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check, plus (Jay, Dec 7: "all back") Wed 4:47 PM review: mirror check, a draft corrections PR when the City record contradicts a published brief (Jay decides; never merged by Claude), the weekly scorecard in the WORK LOG, and one proposed change. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
+6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Six scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check, plus (Jay, Dec 7: "all back") Wed 4:47 PM review: mirror check, a draft corrections PR when the City record contradicts a published brief (merged under "Merging" since Dec 18, 2026), the weekly scorecard in the WORK LOG, and one proposed change. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
 1. **One brief PR a week.** The only routine PR is the weekly brief. Every other change (fixes, features, tooling, rules) waits for **one batched maintenance PR on the first Sunday of each month**. Exception: a correction to a published brief (AGENTS.md corrections rules) can go anytime.
-2. **The feature freeze ended Dec 1, 2026 at 5:28 AM PT.** Claude merges under "Merging" (Dec 6, 2026); Jay still approves each deploy and publish.
+2. **The feature freeze ended Dec 1, 2026 at 5:28 AM PT.** Claude merges under "Merging" (Dec 6, 2026; widened Dec 18); Jay approves Publish site for new content.
 3. **One place for Jay to read:** the Sunday packet email. Other Claude tasks write to the WORK LOG and email Jay only when they stop or need him.
 4. **One status file:** `claude/STATUS.md` in the claude.ai Project. The Drive WORK LOG is an automatic log Jay doesn't need to read; the Drive STATUS LOG is retired.
 5. **Ideas wait:** new ideas go in the Drive doc "TSJS — Data and ideas inventory" and are reviewed once a month, in Jay's first Sunday session of the month.
@@ -246,6 +246,6 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 - Promised vs. Actual tracker is accepted-only: values not yet source-checked stay off the public tracker.
 - Public byline is "J Gonzales". Canonical is the bare domain https://thesanjosesource.com (see "Canonical domain", Jay, Dec 16, 2026). No subscriber, follower, or traffic claims.
 - No brief numbers in reader-facing text (Jay, Dec 10, 2026); off-schedule posts are "Updates". See "Naming and labels".
-- The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay still approves each deploy and publish.
+- The feature freeze ended Dec 1, 2026 at 5:28 AM PT. Jay approves Publish site for new content (see "Merging").
 - Stacked PRs: state merge order in the PR description.
 - End every run with a handoff note: PRs opened, merge order, items held and why.
