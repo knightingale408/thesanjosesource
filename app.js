@@ -40,6 +40,92 @@
     initTracker(trackerApp);
   }
 
+  initMeetingStatus();
+
+  function initMeetingStatus() {
+    const banners = document.querySelectorAll("[data-meeting-date]");
+    if (!banners.length) {
+      return;
+    }
+    let todayIso = "";
+    try {
+      todayIso = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Los_Angeles",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+    } catch {
+      const now = new Date();
+      todayIso = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(todayIso)) {
+      return;
+    }
+    banners.forEach((banner) => {
+      const meetingDate = banner.getAttribute("data-meeting-date") || "";
+      const label = banner.getAttribute("data-meeting-label") || meetingDate;
+      const meetingUrl = banner.getAttribute("data-meeting-url") || "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(meetingDate) || todayIso < meetingDate) {
+        return;
+      }
+      const p = document.createElement("p");
+      const tag = document.createElement("span");
+      tag.className = "corr-tag";
+      tag.setAttribute("data-meeting-tag", "");
+      if (todayIso === meetingDate) {
+        tag.textContent = "Meeting day";
+        p.appendChild(tag);
+        p.appendChild(document.createTextNode(" Scheduled for today, "));
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(". Check the City's "));
+        if (meetingUrl) {
+          const a = document.createElement("a");
+          a.href = meetingUrl;
+          if (/^https?:\/\//.test(meetingUrl) && !meetingUrl.includes("thesanjosesource.com")) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          a.textContent = "official meeting page";
+          p.appendChild(a);
+          p.appendChild(document.createTextNode(" and eComment portal for current comment cutoffs."));
+        } else {
+          p.appendChild(document.createTextNode("official meeting and eComment pages for current comment cutoffs."));
+        }
+      } else {
+        banner.classList.add("brief-block--meeting-status--past");
+        tag.textContent = "Meeting held";
+        p.appendChild(tag);
+        p.appendChild(document.createTextNode(" This meeting took place on "));
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(". Public comment for this meeting has closed. Official outcomes appear on the "));
+        if (meetingUrl) {
+          const a = document.createElement("a");
+          a.href = meetingUrl;
+          if (/^https?:\/\//.test(meetingUrl) && !meetingUrl.includes("thesanjosesource.com")) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          a.textContent = "official meeting record";
+          p.appendChild(a);
+          p.appendChild(document.createTextNode(" once City Clerk minutes post."));
+        } else {
+          p.appendChild(document.createTextNode("official City record once City Clerk minutes post."));
+        }
+      }
+      banner.textContent = "";
+      banner.appendChild(p);
+    });
+  }
+
   document.querySelectorAll("[data-copy-url]").forEach((button) => {
     const status = button.parentElement.querySelector(".share__status");
     const input = document.getElementById("share-url");

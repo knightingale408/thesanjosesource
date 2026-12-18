@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thesanjosesource.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/about/</loc>
@@ -12,11 +12,11 @@
   </url>
   <url>
     <loc>https://thesanjosesource.com/corrections/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/items/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/items/26-1183/</loc>
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://thesanjosesource.com/items/26-1274/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/items/26-1276/</loc>
@@ -276,19 +276,23 @@
   </url>
   <url>
     <loc>https://thesanjosesource.com/tracker/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/update/2026-11-17/</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
   <url>
+    <loc>https://thesanjosesource.com/update/2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://thesanjosesource.com/brief/1/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/brief/2/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/brief/3/</loc>
@@ -296,7 +300,7 @@
   </url>
   <url>
     <loc>https://thesanjosesource.com/brief/4/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/brief/5/</loc>
@@ -304,10 +308,10 @@
   </url>
   <url>
     <loc>https://thesanjosesource.com/brief/6/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://thesanjosesource.com/brief/7/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>

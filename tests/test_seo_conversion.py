@@ -39,6 +39,12 @@ def test_tracker_has_dataset_json_ld_and_subscribe_cta():
     dataset = next(n for n in data["@graph"] if n.get("@type") == "Dataset")
     urls = [d.get("contentUrl") for d in dataset.get("distribution", [])]
     assert "https://thesanjosesource.com/public-data/projects.json" in urls
+    publisher = dataset.get("publisher", {})
+    assert publisher.get("@type") in {"Organization", "NewsMediaOrganization"}
+    assert publisher.get("name") == "The San Jose Source"
+    assert dataset.get("license") == "https://thesanjosesource.com/about/#reuse"
+    about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
+    assert 'id="reuse"' in about
     html = path.read_text(encoding="utf-8")
     assert "https://thesanjosesource.substack.com/subscribe" in html
 

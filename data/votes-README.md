@@ -52,3 +52,16 @@ Copies of both approved minutes, as Jay supplied them on Dec. 11, 2026 (Legistar
 |---|---|
 | `data/archive/sj-minutes-2026-09-15-approved.pdf` | `015cf41059116cdfb8fc85b5b123d7b3e9b7ae624d7646be4c28b0092888a87d` |
 | `data/archive/sj-minutes-2025-12-02-approved.pdf` | `9f087ab5a34f76d41fd8bb1f3aa49474ccf2c9c0c9081b7f3e508bb36a52bc80` |
+
+## Draft minutes copies (added Dec. 12, 2026)
+
+Jay supplied these on Dec. 12, 2026. Both are **City Clerk drafts**: the Council or committee has not approved them, so their page numbers and votes can still change. Re-check them against the approved versions once those are posted.
+
+| File | Meeting | Status | SHA-256 |
+|---|---|---|---|
+| `data/archive/sj-minutes-2026-12-01-draft.pdf` | City Council, Dec. 1, 2026 (24 pp.) | Draft ("Approved at Council on:" blank) | `678fb4826ebd0c3620a5262d4f60ca02a97f155746d66db3029f0b43b4224168` |
+| `data/archive/sj-rogc-cow-minutes-2026-12-02-draft.pdf` | Rules and Open Government Committee / Committee of the Whole, Dec. 2, 2026 (3 pp.) | Draft | `535824b8d12b327cee7e9eedc75db90265d6c81bc20093987379c51f6dcafe6b` |
+
+Dec. 1 check: the three `clerk_draft` rows for 2026-12-01 (items 2.15, 8.1, 8.3) match this draft. Each action reads (11-0-0): 2.15 on p. 10 (RES2026-377), 8.1 on p. 19 (Ordinance No. 31417 passed for publication), and 8.3 on p. 21 (RES2026-388). No row changed.
+
+Dec. 2 committee: it approved the Dec. 8, 2026 final agenda, with items 8.1 and 10.2 heard last and not before 4:00 p.m., and the Dec. 15, 2026 draft agenda. Both votes were 3-0-2 (Absent: Cohen, Kamei). This is a committee meeting, not a Council vote, so it gets no `votes.csv` row.
