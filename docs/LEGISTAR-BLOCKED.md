@@ -37,6 +37,14 @@ curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0" "https://webapi.legist
 - **401, or a message that a token is required:** the City has turned on API tokens. Legistar's own help says some clients require a token and to ask that client for its token policy (the Examples page on the Web API's own help site, `webapi.legistar.com/Home/Examples`). Ask the Clerk (step 4). A token goes in the URL as `?token=...`. Keep it out of the repo; store it as a repository secret.
 - **403 here too:** both routes refuse scripts. Use step 3 for this week and write to the City (step 4).
 
+## 2b. Legistar's RSS feeds (an alert, not a way around a block)
+
+Legistar's calendar and item pages have RSS buttons (`Feed.ashx?M=...`). Jay suggested using a feed as a trigger. What we know as of Dec 18, 2026:
+
+- The feeds are served by `sanjose.legistar.com`, the same host as the website. If that host blocks scripts, expect the feed to be blocked for scripts too. Not tested yet: this repo's cloud machines can't reach City hosts, so whether a GitHub runner can read the feed is unknown.
+- A feed reader that you open yourself (in your browser or email) is still a good **alert**: it tells you a new agenda or minutes posted even while our scheduled runs are blocked. To get the URL, click the RSS button on the [Legistar calendar](https://sanjose.legistar.com/Calendar.aspx) in your browser and copy the address.
+- If the feed proves readable from a runner, it can become a trigger for the agenda pull. It must go through `scripts/city_http.py` like every other City request.
+
 ## 3. Browser fallback (manual download)
 
 Your browser is a normal reader of a public site, so this is always allowed. Save files outside the repo unless the step says otherwise.
