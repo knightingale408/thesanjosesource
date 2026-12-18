@@ -223,13 +223,14 @@ Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 5. Still Jay's alone: the project instructions in his project settings still say "Sun night merge" and the Sunday 6–7 PM window; only he can edit them.
 6. Scheduled-task cleanup (Jay, Dec 7, 2026: "Apply all as proposed"): the Fri 7:52 AM agenda-pull fallback and the Mon 3:04 PM posting check are switched off, and the Mon 8:34 AM pre-flight and all OLD/RETIRED tasks are deleted (prompts backed up in the project files, `scheduled-tasks/deleted-task-prompts-2026-12-07.md`). Six scheduled tasks run each week: Thu 8:04 PM agenda pull, Sat 9:51 AM second fact-check, Mon 9:45 AM live check, Wed 1:04 PM results, Thu 9:04 AM results re-check, plus (Jay, Dec 7: "all back") Wed 4:47 PM review: mirror check, a draft corrections PR when the City record contradicts a published brief (merged under "Merging" since Dec 18, 2026), the weekly scorecard in the WORK LOG, and one proposed change. The Fri draft, Sun 10:04 AM packet and Sun 6:37 PM prep tasks stay paused; project threads do that work until Jay turns them back on (their prompts need a rewrite first). The monthly Promised vs. Actual task stays paused until about Jan 5, 2027.
 
-## Usage handoff (Jay, Dec 18, 2026; every Claude run)
+## Usage handoff (Jay, Dec 18, 2026; 92% log, 95% handoff; every Claude run)
 
 So a run cut off by Claude's usage limit leaves a trail:
 
 1. At the start of each run and before each long step, read whatever Claude usage figure is available. If none is, put "usage reading not available" in the run's WORK LOG line.
-2. At 95% or more: add a one-line WORK LOG entry saying where the run stands, and save a handoff note to Drive "00 Control/AI Inboxes/Antigravity" (folder id 1XayrZAw4fQ3_BGk3Vtyio1Ih38f1aEP5), named `YYYY-MM-DD__from-claude__<topic>.md`: what was being done, what is finished, what is left, links, and the exact next step. Then stop cleanly. A usage stop is not a stop for Jay: no email, no card.
-3. Nothing alerts at an exact percentage, so every multi-step run also ends with a short handoff note there.
+2. From 92% on, every usage check adds a quick WORK LOG line (the Drive Doc) saying where the run stands. This is mandatory.
+3. Near the top (95% or more): save a handoff note to Drive "00 Control/AI Inboxes/Antigravity" (folder id 1XayrZAw4fQ3_BGk3Vtyio1Ih38f1aEP5), named `YYYY-MM-DD__from-claude__<topic>.md`: what was being done, what is finished, what is left, links, and the exact next step. Then stop cleanly. A usage stop is not a stop for Jay: no email, no card.
+4. Nothing alerts at an exact percentage, so every multi-step run also ends with a short handoff note there.
 
 ## Keep it simple (Jay, Nov 26, 2026)
 
