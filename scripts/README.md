@@ -16,7 +16,7 @@ python3 build.py
 
 ## When Legistar refuses us
 
-Every script that reads Legistar opens URLs through `city_http.py`: one set of headers, one polite retry after 30 seconds on HTTP 401/403, then a stop with one `BLOCKED:` line naming the host, status and headers sent. What to do next: `docs/LEGISTAR-BLOCKED.md`. Change headers only in `city_http.py`; `tests/test_city_http.py` fails if a script sets its own.
+Every script in `scripts/` and `tools/` that reads Legistar opens URLs through `city_http.py`: one set of headers, one polite retry after 30 seconds on HTTP 401/403, then a stop with one `BLOCKED:` line naming the host, status and headers sent. What to do next: `docs/LEGISTAR-BLOCKED.md`. Change headers only in `city_http.py`; `tests/test_city_http.py` fails if a script sets its own.
 
 ## Date window
 

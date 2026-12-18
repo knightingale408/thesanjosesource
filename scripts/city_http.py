@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """One place for how our scripts ask the City's Legistar hosts for pages and data.
 
-Every script that fetches from webapi.legistar.com, sanjose.legistar.com or
-legistar.granicus.com opens URLs through `urlopen()` here, so the headers live
+Every script in scripts/ and tools/ that fetches from webapi.legistar.com,
+sanjose.legistar.com or legistar.granicus.com opens URLs through `urlopen()` here
+(the link checker, check_links.py, keeps its own User-Agent and counts 403 as
+reachable), so the headers live
 in one place (`USER_AGENT`, `headers()`).
 
 When a host refuses us (HTTP 401 or 403; the CDN's "Access Denied" page is a 403):
@@ -53,9 +55,10 @@ def describe_headers(sent: dict[str, str]) -> str:
 def block_line(url: str, status: int, sent: dict[str, str], retried: bool = True) -> str:
     host = urllib.parse.urlsplit(url).hostname or url
     when = f"twice, {BLOCK_RETRY_DELAY} s apart" if retried else "earlier in this run"
+    reason = "Access Denied" if status == 403 else "Unauthorized" if status == 401 else "refused"
     return (
-        f"BLOCKED: {host} answered HTTP {status} (Access Denied) {when}, for {url}. "
-        f"Headers sent: {describe_headers(sent)}. The run stopped; nothing after this was fetched. "
+        f"BLOCKED: {host} answered HTTP {status} ({reason}) {when}, for {url}. "
+        f"Headers sent: {describe_headers(sent)}. No more requests went to this host in this run. "
         f"What to do: {RUNBOOK}"
     )
 

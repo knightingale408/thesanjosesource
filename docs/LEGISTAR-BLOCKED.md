@@ -3,7 +3,7 @@
 A run stopped with a line like this:
 
 ```
-BLOCKED: sanjose.legistar.com answered HTTP 403 (Access Denied) twice, 30 s apart, for https://.... Headers sent: User-Agent: Mozilla/5.0. The run stopped; nothing after this was fetched. What to do: docs/LEGISTAR-BLOCKED.md
+BLOCKED: sanjose.legistar.com answered HTTP 403 (Access Denied) twice, 30 s apart, for https://.... Headers sent: User-Agent: Mozilla/5.0. No more requests went to this host in this run. What to do: docs/LEGISTAR-BLOCKED.md
 ```
 
 That line names the **host** that refused, the **status**, and the **headers we sent**. Our scripts already waited 30 seconds and asked once more with the same headers. They do not try other browser identities, proxies or other tricks to get past a block, and neither should anyone working on this repo. The City decides who can read its servers. If it blocks us, we use the official routes below.
@@ -22,6 +22,7 @@ Open the same URL in your own browser.
 
 - **The browser fails too:** the City's site is down or blocking everyone. Wait. Scheduled runs try again on their own (the capture every 6 hours). Nothing to fix.
 - **The browser works:** the City is refusing automated requests from where the script ran. Go on to step 2.
+- **Only that one file fails, in the browser too** (a removed or restricted PDF): it's not a block of us. Note it; the run will keep reporting it until the City fixes or removes the file.
 
 Where it ran matters. GitHub's runners and some cloud machines are refused more often than a home connection. If a scheduled run is blocked, try the same command once from your own computer before deciding the City blocked us everywhere.
 
@@ -82,13 +83,13 @@ Keep the email about access. Don't name the tools we use (AGENTS.md, "Operationa
 
 ## 5. After it's fixed
 
-- If the City gives a token or asks for a specific User-Agent or contact header, change it in **one place**: `scripts/city_http.py`. Every fetching script reads its headers from there; a test fails if a script sets its own.
+- If the City gives a token or asks for a specific User-Agent or contact header, change it in **one place**: `scripts/city_http.py`. Every Legistar script in `scripts/` and `tools/` reads its headers from there; a test fails if one sets its own. (`check_links.py`, the link checker, keeps its own User-Agent and counts 403 as reachable.)
 - Run `python3 scripts/capture_legistar.py --status` (or check `data/capture/status.json` on the data branch) and confirm the next run is `success` or `no_change`.
 - Note the dates of the block in the WORK LOG, so a gap in the capture ledger has an explanation.
 
 ## How the stop works
 
-- `scripts/city_http.py` treats HTTP 401 and 403 as a block (the CDN's "Access Denied" page is a 403).
-- One retry after 30 seconds with the same headers, then the BLOCKED line and a stop (exit status 1). After a host refuses twice, later requests to it in the same run stop at once without asking again.
+- `scripts/city_http.py` treats HTTP 401 and 403 as a block. It doesn't read the page body; the CDN's "Access Denied" page we saw in December came with a 403.
+- One retry after 30 seconds with the same headers, then the BLOCKED line and a stop (exit status 1). After a host refuses twice, later requests to it in the same run stop at once without asking again. The capture is the exception: it keeps going on other hosts, logs each skipped call, and still ends `blocked`.
 - The block is a `SystemExit`, so loops that catch ordinary errors can't turn it into a quiet partial result.
 - The capture keeps what it already saved, records the run as `blocked` (exit 4) whenever any call was refused, and the workflow turns red with the BLOCKED line as its error. A blocked run never counts as a check of the record.

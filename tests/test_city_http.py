@@ -73,7 +73,7 @@ def test_block_twice_stops_with_one_plain_line(monkeypatch, quiet):
     assert isinstance(exc, city_http.CityBlocked)
     line = str(exc.code)
     assert "\n" not in line
-    assert line.startswith("BLOCKED: sanjose.legistar.com answered HTTP 403")
+    assert line.startswith("BLOCKED: sanjose.legistar.com answered HTTP 403 (Access Denied)")
     assert "User-Agent: Mozilla/5.0; Accept: application/json" in line
     assert city_http.RUNBOOK in line
     assert len(fake.calls) == 2
