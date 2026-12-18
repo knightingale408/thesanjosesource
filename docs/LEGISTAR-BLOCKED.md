@@ -38,6 +38,8 @@ curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0" "https://webapi.legist
 - **401, or a message that a token is required:** the City has turned on API tokens. Legistar's own help says some clients require a token and to ask that client for its token policy (the Examples page on the Web API's own help site, `webapi.legistar.com/Home/Examples`). Ask the Clerk (step 4). A token goes in the URL as `?token=...`. Keep it out of the repo; store it as a repository secret.
 - **403 here too:** both routes refuse scripts. Use step 3 for this week and write to the City (step 4).
 
+Evidence for this route (Dec 13–14, 2026): two verification notes in the Drive AI inbox archive record live Web API reads: `2026-12-13__from-antigravity__cc-26-126-psfss-memo-verification.md` ("live fetch via Legistar Web API + Granicus attachment URLs", Dec 13, about 2 AM PT) and `2026-12-14__from-antigravity__cc-26-127-q1-memo-verification.md` ("live Legistar Web API status check", Dec 14, about 12:45 AM PT). Neither note mentions a token. That suggests the official API was open to plain scripted reads then; the notes don't say where the reads ran, so they don't show whether GitHub's runners are allowed.
+
 ## 2b. Legistar's RSS feeds (an alert, not a way around a block)
 
 Legistar's calendar and item pages have RSS buttons (`Feed.ashx?M=...`). Jay suggested using a feed as a trigger. What we know as of Dec 18, 2026:
