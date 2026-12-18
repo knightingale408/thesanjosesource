@@ -40,7 +40,8 @@ def test_tracker_has_dataset_json_ld_and_subscribe_cta():
     urls = [d.get("contentUrl") for d in dataset.get("distribution", [])]
     assert "https://thesanjosesource.com/public-data/projects.json" in urls
     publisher = dataset.get("publisher", {})
-    assert publisher.get("@type") in {"Organization", "NewsMediaOrganization"}
+    # Plain Organization, as in Google's Dataset docs; Search Console still flagged the NewsMediaOrganization subtype (Dec 18, 2026).
+    assert publisher.get("@type") == "Organization"
     assert publisher.get("name") == "The San Jose Source"
     assert dataset.get("license") == "https://thesanjosesource.com/about/#reuse"
     about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
