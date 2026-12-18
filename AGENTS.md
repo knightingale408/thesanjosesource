@@ -34,17 +34,18 @@ Full spec, in Jay's words: `docs/RECORD-SITE.md`. How to run a pull: `scripts/RE
 
 The master copy of **thesanjosesource.com**, a free, nonpartisan weekly brief on San José City Council money decisions. Substack and X mirror the website. The owner and only approver is **Jay** (byline **J Gonzales**; use no other name for him anywhere).
 
-## Merging (Jay, Dec 6, 2026; replaces the Dec 4–10 trial)
+## Merging (Jay, Dec 6, 2026; widened Dec 18, 2026)
 
-Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." He keeps the Publish site approval for new content (see "The approval gate"). This is standing; it does not expire.
+Jay assigned merging to Claude on Dec 6, 2026: "i want to assign you merging runs from now on." On Dec 18, 2026 he dropped his PR review: "I'm tired of reviewing the pull requests. They're good. Just push them through." He keeps the Publish site approval for new content (see "The approval gate"). This is standing; it does not expire.
 
-1. **Claude merges** any PR in this repo once all of these hold: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE", "DRAFT" or "Needs check" text remains; the PR is not a draft; and it carries no open decision for Jay. Use a normal merge, never `--admin`.
-2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, here.now settings, payments or secrets (for example draft #169, the Cloudflare cutover), and a PR whose description says Jay decides it. Claude tells Jay those are ready instead.
+1. **Claude merges every PR** in this repo once its checks pass, without waiting for Jay's review. That includes workflow, tooling, rules and content PRs, PRs from other agents, and PRs that earlier said "Jay decides". The checks: the required checks pass (Check build, Agent pre-flight, validate); `tools/preflight.py` passes; no "[JAY TO WRITE" placeholder or "Needs check" verification flag remains. Claude marks its own draft PRs ready when they are done. Use a normal merge, never `--admin`.
+1a. **Independent review before every merge (Jay, Dec 18, 2026: "a less biased agent do a cross critique").** Before Claude merges, a fresh reviewer that did not write the change (a new subagent or session) reads only the PR diff, this file and the sources the diff cites. It checks source claims, figures, dates, votes and links against those records and against these rules, not style. Claude merges only if it reports no blocking issue. If it does, Claude stops and tells Jay in one line, with the PR link. GitHub Copilot's PR review is an optional second reviewer when Jay's quota allows; never wait on it. Record the reviewer's verdict in the PR (description or comment) and in the WORK LOG merge line.
+2. **Never merged by an agent:** a PR that touches the domain, DNS, registrar, hosting (here.now or Cloudflare settings), payments or secrets, and the parked drafts #169 (Cloudflare cutover) and #146 (private-repo prep). Claude tells Jay when those are ready instead.
 3. **Merge order:** when two PRs both wait to publish, merge them back to back so one Publish run carries both. Tell Jay which run is the newest; older waiting runs are his to cancel.
 4. **Jay's one step: approving the Publish site `release-approval` step when a merge releases new content.** It stays his yes for the website, Substack, X and the Facebook Page. Other merges publish without it. Agents never approve or cancel deployments.
 5. Other agents (Perplexity, Grok bots) never merge, publish or post. On Dec 10, 2026 Jay made Claude's merging permanent: "Keep merging yes Claude is my second in command for the sjs project."
 6. If Jay does something himself, he tells Claude, and Claude logs it in the WORK LOG.
-7. Every merge gets a WORK LOG line: PR, checks passed, time.
+7. Every merge gets a WORK LOG line: PR, checks passed, reviewer verdict, time.
 
 ### Fewer asks (Jay, Dec 11, 2026; standing)
 
@@ -147,7 +148,7 @@ City servers never decide whether a brief goes out.
 
 ## Before you open a PR
 
-**PR titles for content publishing (Jay, Dec 10, 2026; standing).** Every PR that publishes or changes reader-facing content (briefs, Updates, item and meeting pages, corrections, About, tracker, homepage) gets a title in ALL CAPS that names what it is and the intended merge and publish date and time in Pacific time. Example: `BRIEF: DATA CENTER FEES — MERGE SUN DEC 13 7 PM PT, PUBLISH MON DEC 14 9:30 AM PT`. If a PR waits on Jay, say so and give the target: `... — JAY DECIDES, TARGET MERGE SUN DEC 13 7 PM PT`. When the plan moves, rename the PR in the same step. Workflow, data-only and docs PRs keep plain titles.
+**PR titles for content publishing (Jay, Dec 10, 2026; standing).** Every PR that publishes or changes reader-facing content (briefs, Updates, item and meeting pages, corrections, About, tracker, homepage) gets a title in ALL CAPS that names what it is and the intended merge and publish date and time in Pacific time. Example: `BRIEF: DATA CENTER FEES — MERGE SUN DEC 13 7 PM PT, PUBLISH MON DEC 14 9:30 AM PT`. Only PRs on the "Never merged by an agent" list wait on Jay; say so in the title: `... — JAY DECIDES, TARGET MERGE SUN DEC 13 7 PM PT`. When the plan moves, rename the PR in the same step. Workflow, data-only and docs PRs keep plain titles.
 
 1. `python3 build.py`
 2. `python3 check_links.py content/brief-N.md` for any brief you touched (or `brief/N/index.html` after building)
@@ -164,9 +165,9 @@ City servers never decide whether a brief goes out.
 
 ## Weekly operating model (adopted Nov 20, 2026; updated Nov 24, 2026)
 
-- **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here. Their open PRs stay for Jay to merge or close.
+- **Workers:** Claude and Perplexity only. **Grok, Cursor and Copilot are retired for this repo as of Nov 26, 2026** (Jay moved the date up from Dec 13). They don't open PRs, push branches or comment here. Claude may merge their open PRs once checks pass (see "Merging").
 - **Claude** runs the week (times below are the Nov 24 plan; the "Weekly schedule" section above replaces them once Jay retimes the tasks): Fri agenda pull, Sat draft + fact-check + PR, Sun 3:34 PM packet (asks Jay for his take on the PR), Sun 6:37 PM prep (inserts Jay's take or removes the placeholder, rebuilds, pushes, then merges under "Merging"), Mon 5:34 AM pre-flight, Mon 7:04 AM Substack + X posting of a brief Jay already approved, Wed results check. Claude works on branches and opens PRs itself.
-- **Perplexity** is the independent reviewer (Saturdays since Dec 5, 2026; was Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes, and Jay reviews every PR.
+- **Perplexity** is the independent reviewer (Saturdays since Dec 5, 2026; was Tuesdays) and researches on request. It may open PRs (Jay, Nov 24, 2026); it never merges or publishes. Claude merges its PRs once checks pass (Jay, Dec 18, 2026).
 - **Grok (Alfred, Webby):** retired Nov 26, 2026. Its weekly leads routine is paused; Claude's Friday agenda pull covers research leads.
 
 ## Weekly schedule (Jay, Dec 5, 2026; optimized; trial for four Council-meeting weeks)
