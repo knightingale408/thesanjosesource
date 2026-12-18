@@ -45,7 +45,37 @@ def test_new_post_drops_corrections_list():
     body = substack_copy.body_html(brief, include_corrections=False)
     assert "Corrections and updates</h2>" not in body
     assert "What matters this week" in _text(body)
-    assert "Update, December 1, 2026:" in _text(body)  # top notes stay
+    assert "Update, December 1, 2026:" not in _text(body)  # top notes go stale (Dec 17)
+
+
+def test_new_post_drops_parts_that_go_stale():
+    """Jay, Dec 17, 2026: Substack holds nothing that may need updating later."""
+    body = substack_copy.body_html(substack_copy.load(7), include_corrections=False)
+    text = _text(body)
+    for gone in ("What happens next", "How to weigh in", "eComment", "12:56 p.m.", "Update, December"):
+        assert gone not in text
+    assert "Sources" in text
+    assert substack_copy.volatile_hits(body) == []
+
+
+def test_new_post_points_to_web_page_for_current_details():
+    page = substack_copy.render_page(substack_copy.load(7), include_corrections=False, prefix=False)
+    assert "kept current on the web page" in page
+    assert "Jay's exception" not in page
+
+
+def test_leftover_stale_wording_stops_without_jays_ack(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(substack_copy, "OUT_DIR", tmp_path)
+    assert substack_copy.main(["1"]) == 2  # Brief 1 names a 1:30 p.m. committee time
+    assert "1:30 p.m." in capsys.readouterr().err
+    assert not (tmp_path / "brief-1.html").exists()
+    assert substack_copy.main(["1", "--ack", "Jay OK the meeting time"]) == 0
+    assert "Jay's exception:</strong> Jay OK the meeting time" in (tmp_path / "brief-1.html").read_text()
+
+
+def test_edit_mode_keeps_notes_and_corrections():
+    body = substack_copy.body_html(substack_copy.load(7), include_corrections=True)
+    assert "What happens next" in _text(body)
 
 
 def test_x_post_fits_and_links_www():

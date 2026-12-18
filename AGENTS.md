@@ -102,19 +102,29 @@ Two exceptions wait for Jay: the privacy note that names the web host's page-vie
 
 - Every change to a published page gets an entry in that page's "Corrections and updates" list **and** on `corrections/index.html`, quoting the original wording and dating the change.
 - Corrections go at the top of the affected page. Nothing is removed without a record.
-- A correction is not done until the mirrors match: edit the Substack post (Update, no re-send) and correct or reply to any X post that repeats the old wording, then log both in the WORK LOG.
+- A correction is not done until the mirrors match: correct or reply to any X post that repeats the old wording, then log it in the WORK LOG. Substack posts are not edited any more (see "Substack holds nothing that changes" below) unless Jay acknowledges that one edit first.
 
 ### Time passing vs. factual errors (decided Dec. 16, 2026)
 
 - **Routine date/deadline passage is automated, not a manual PR.** New briefs set `meeting_date` (and optional `meeting_url`) in front matter so the page automatically switches its top status banner from `Upcoming` to `Meeting day` to `Meeting held` in Pacific Time. Do **not** open PRs or edit Substack/X posts solely to state that a comment deadline or meeting date has passed.
 - **Evergreen eComment wording:** Do not hardcode volatile minute-level eComment cutoffs (e.g., `1:10 p.m.` vs. `12:56 p.m.`) in briefs or social posts. Link directly to the City's eComment page for the current cutoff time, and cite the agenda's 5 p.m. Monday email rule.
-- **Immutable dispatches:** `thesanjosesource.com` is the living record. Substack emails and social posts are dated dispatches—only edit a published Substack post or reply on X for a **factual error/correction** or a posted **official Council outcome/vote**, not routine calendar passage.
+- **Immutable dispatches:** `thesanjosesource.com` is the living record. Substack emails and social posts are dated dispatches. Reply on X only for a **factual error/correction** or a posted **official Council outcome/vote**, not routine calendar passage. Substack: see the next section.
+
+### Substack holds nothing that changes (Jay, Dec 17, 2026; a speed bump, not a ban)
+
+Jay: "anything that we can't automate, we want to try to avoid presenting" and "let's not present any information that needs altering or updating in the future." Published Substack posts can't be edited automatically, so:
+
+- **The Briefs 4 and 6 Substack fix (Dec 16, 2026) is the last Substack edit.** After it, published Substack posts stay as sent. Outcomes, passed deadlines and corrections go on the site page and `/corrections/` only.
+- **New Substack posts carry only what stays true after the send:** the headline, deck, the story, figures with their sources, and the take. Leave out top `Update`/`Correction` notes, "How to weigh in", "What happens next", "Coming up", clock times, comment deadlines, eComment cutoffs and "not posted yet" status lines. One closing line sends readers to the web page, which keeps deadlines, meeting times, the vote and corrections current.
+- `python3 tools/substack_copy.py N` does this: it drops those parts and **stops** if other wording that may need updating is left in the body (clock times, "deadline", "eComment", "comments due", "has passed", "not posted", and similar).
+- **Exceptions need Jay's acknowledgment, each time.** If something changeable has to go on Substack (or a published Substack post has to be edited), ask Jay first, then run the script with `--ack "<Jay's words and date>"`; the copy page shows it, and the WORK LOG line quotes it. A rule change later is Jay's to make; until then, ask.
+- Substack Notes follow the same rule: no deadline or "comments due" Notes.
 
 ### Mirror edits (Jay, Dec 8, 2026)
 
 - **Check the live post first.** Before you act on a mirror file, a WORK LOG line or STATUS, open the live Substack post and the X thread. Those notes go out of date. On Dec 6 a mirror file listed the X reply as not yet posted when two replies already existed, and it didn't know about saved Substack drafts. When fetching with a tool, add a cache-busting query (`?v=<date>`), because cached copies showed October versions.
 - **A Substack edit is done only when Update is clicked and the live post shows it.** A saved draft is not live. On Dec 3 five edits were saved and never published, so Brief #4 showed "$50,000" until the morning of the Dec. 8 vote. Reload the public URL, confirm the title and the first note, and only then log "done".
-- **Make the copy with `python3 tools/substack_copy.py N`** (add `--edit` for a published post). It renders from `content/brief-N.md` with the site's own renderer, then you paste the rendered page, not the Markdown. Retyping Markdown dropped the comma after bold labels and turned "&" into "&amp;". Don't copy from the live site page either: its correction chips drop the comma by design.
+- **Make the copy with `python3 tools/substack_copy.py N`** (add `--edit` for a published post, only after Jay acknowledges that edit). It renders from `content/brief-N.md` with the site's own renderer, then you paste the rendered page, not the Markdown. Retyping Markdown dropped the comma after bold labels and turned "&" into "&amp;". Don't copy from the live site page either: its correction chips drop the comma by design.
 - **Never open X's Boost or Promote screen.** It opens with a saved card and a $1,000 default, one tap from spending money (RED tier).
 
 ## Link checks
@@ -183,7 +193,7 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 | Wed 3:00 PM | Jay (by hand) | Results post on X + Facebook, copied from the record; skip it if nothing is posted |
 | Wed 4:47 PM | Claude task | Review: Substack mirror check, draft corrections PR if needed (Jay decides), weekly scorecard in the WORK LOG, one proposed change |
 | Thu 9:04 AM | Claude task | Results re-check if Wednesday found nothing |
-| Thu 12:30 PM | X + Facebook + Substack Note (scheduled) | Default: "comments due Mon 5 p.m." for next meeting (G2). If the results were posted only on Thursday, those go here instead. First Thursday of the month: Promised vs. Actual item |
+| Thu 12:30 PM | X + Facebook (scheduled); Substack Note only for content that stays true (no deadline Notes, Jay Dec 17) | Default: "comments due Mon 5 p.m." for next meeting (G2). If the results were posted only on Thursday, those go here instead. First Thursday of the month: Promised vs. Actual item |
 | Fri–Sun | none | No public posts |
 
 Rules every slot keeps:

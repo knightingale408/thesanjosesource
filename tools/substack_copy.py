@@ -5,6 +5,16 @@ Usage:
     python3 tools/substack_copy.py 7                 # new post (no corrections list)
     python3 tools/substack_copy.py 4 --edit          # edit of a published post (keeps corrections)
     python3 tools/substack_copy.py 7 --prefix        # internal "Brief #N — " title (not for readers)
+    python3 tools/substack_copy.py 7 --ack "Jay OK'd keeping the Dec. 15 time (chat, Dec. 18)"
+
+Substack holds nothing that may need updating later (Jay, Dec 17, 2026).
+Published Substack posts can't be edited automatically, so a new post drops
+the parts that go stale: top "Update, <date>:" notes, "How to weigh in",
+"What happens next" and "Coming up". In their place one line sends readers
+to the web page, which keeps deadlines, meeting times and outcomes current.
+Any other deadline, clock time or "as of" wording left in the body stops
+the script. Keeping it is Jay's exception: pass --ack with his
+acknowledgment, and the copy page shows it.
 
 Writes out/substack/brief-N.html. Open it in a browser, select the article
 body, copy, and paste into the Substack editor. Pasting rendered HTML keeps
@@ -35,6 +45,20 @@ X_LIMIT = 280
 X_LINK_LENGTH = 23  # X counts every link as 23 characters.
 
 _SECTION_RE = re.compile(r"\s*<section\b[^>]*>.*?</section>", re.S)
+
+# Parts of a brief that change after the send (Jay, Dec 17, 2026).
+VOLATILE_HEADINGS = ("What happens next", "Coming up")
+_VOLATILE_PARA_RE = re.compile(
+    r"\s*<p><strong>(?:Update, [^<]*|Correction, [^<]*|How to weigh in):</strong>.*?</p>",
+    re.S,
+)
+# A speed bump, not a proof: wording that usually changes after the send.
+_VOLATILE_TEXT_RE = re.compile(
+    r"\b\d{1,2}(?::\d{2})?\s?[ap]\.m\.|\bdeadline|\beComment|\bcomments? (?:are )?(?:due|close)"
+    r"|\bhas passed\b|\bnext week\b|\btomorrow\b|\bnot (?:yet )?(?:been )?posted\b"
+    r"|\bwe have not confirmed\b|\bwe'll (?:preview|update|report)\b",
+    re.I,
+)
 
 
 def brief_url(number: int) -> str:
@@ -69,7 +93,30 @@ def body_html(brief: build.Brief, *, include_corrections: bool) -> str:
         )
     body = re.sub(r'\s(class|id|data-reveal|aria-labelledby|style)(="[^"]*")?', "", body)
     body = re.sub(r"<(/?)(section|aside)>", "", body)
+    if not include_corrections:
+        body = drop_volatile(body)
     return body.strip()
+
+
+def drop_volatile(body: str) -> str:
+    """Remove the parts of a new post that go stale after the send."""
+    body = _VOLATILE_PARA_RE.sub("", body)
+    for heading in VOLATILE_HEADINGS:
+        body = re.sub(
+            rf"\s*<h2>{re.escape(heading)}</h2>.*?(?=<h2>|\Z)", "\n", body, flags=re.S
+        )
+    return body
+
+
+def volatile_hits(body: str) -> list[str]:
+    """Sentences left in the body that may need updating later."""
+    hits = []
+    for block in re.findall(r"<(p|li|h[2-4])>(.*?)</\1>", body, re.S):
+        text = visible_text(block[1]).strip()
+        match = _VOLATILE_TEXT_RE.search(text)
+        if match:
+            hits.append(f'"{match.group(0)}" in: {text}')
+    return hits
 
 
 def x_post(brief: build.Brief) -> str:
@@ -91,14 +138,21 @@ def visible_text(fragment: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", fragment))
 
 
-def render_page(brief: build.Brief, *, include_corrections: bool, prefix: bool) -> str:
+def render_page(
+    brief: build.Brief, *, include_corrections: bool, prefix: bool, ack: str = ""
+) -> str:
     title = substack_title(brief, prefix=prefix)
     url = brief_url(brief.number)
     post = x_post(brief)
-    first_line = (
-        f'<p>This brief is also on the web, with every source linked: '
-        f'<a href="{html.escape(url)}">{html.escape(url)}</a></p>'
+    link = f'<a href="{html.escape(url)}">{html.escape(url)}</a>'
+    first_line = f"<p>This brief is also on the web, with every source linked: {link}</p>"
+    last_line = (
+        ""
+        if include_corrections
+        else "<p>Deadlines, meeting times, how to comment, the Council's vote and any "
+        f"corrections are kept current on the web page: {link}</p>"
     )
+    ack_line = f"<p><strong>Jay's exception:</strong> {html.escape(ack)}</p>" if ack else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Substack copy: {html.escape(title)}</title>
@@ -111,11 +165,13 @@ def render_page(brief: build.Brief, *, include_corrections: bool, prefix: bool) 
 <p><strong>X post</strong> ({x_length(post)} of {X_LIMIT}): <code>{html.escape(post)}</code></p>
 <p>Copy everything below the line into the Substack editor. {"Edit: click Update, don't resend." if include_corrections else "New post."}
 Then reload the live post and check the title and first note.</p>
+{ack_line}
 </div>
 <hr>
 <article>
 {first_line}
 {body_html(brief, include_corrections=include_corrections)}
+{last_line}
 <p>— J Gonzales</p>
 </article>
 </body></html>
@@ -127,13 +183,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("number", type=int)
     parser.add_argument("--edit", action="store_true", help="keep the corrections list (edit of a published post)")
     parser.add_argument("--prefix", action="store_true", help='add the internal "Brief #N — " (not for readers)')
+    parser.add_argument(
+        "--ack",
+        default="",
+        help="Jay's acknowledgment for keeping wording that may need updating later",
+    )
     args = parser.parse_args(argv)
     brief = load(args.number)
-    page = render_page(brief, include_corrections=args.edit, prefix=args.prefix)
+    if not args.edit:
+        hits = volatile_hits(body_html(brief, include_corrections=False))
+        if hits and not args.ack:
+            print(
+                "Stopped: this wording may need updating after the send, and published "
+                "Substack posts aren't edited (AGENTS.md). Reword it, or ask Jay and "
+                "pass --ack with his OK:",
+                file=sys.stderr,
+            )
+            for hit in hits:
+                print(f"  - {hit}", file=sys.stderr)
+            return 2
+    page = render_page(brief, include_corrections=args.edit, prefix=args.prefix, ack=args.ack)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"brief-{args.number}.html"
     out.write_text(page, encoding="utf-8")
-    print(f"Wrote {out.relative_to(ROOT)}")
+    print(f"Wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
     print(f"X post ({x_length(x_post(brief))} chars): {x_post(brief)}")
     return 0
 
