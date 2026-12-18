@@ -16,16 +16,15 @@ import sys
 import tempfile
 import time
 import urllib.error
-import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import city_http  # noqa: E402
 from memo_extract import pdf_to_text, slice_memo  # noqa: E402
 from record_lib import dump_record, load_record  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-USER_AGENT = "Mozilla/5.0"
 UPDATE = "2026-11-25"
 UPDATE_NOTE = (
     "Added the staff memorandum’s recommendation and fiscal or cost section as quotes. "
@@ -52,9 +51,8 @@ def memorandum_url(record: dict) -> str:
 def download(url: str, dest: Path) -> None:
     last_error: Exception | None = None
     for attempt in range(3):
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with city_http.urlopen(url, timeout=90) as resp:
                 dest.write_bytes(resp.read())
                 return
         except urllib.error.HTTPError as exc:

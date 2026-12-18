@@ -34,10 +34,12 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import city_http  # noqa: E402  (shared City headers and block handling)
+
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "Mozilla/5.0"
 
 # Category -> compiled patterns (title / matter name / type)
 CATEGORY_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -124,9 +126,8 @@ def api_get(path: str, params: dict | None = None) -> object:
     url = API_BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params, safe="$,()'")
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with city_http.urlopen(url, accept="application/json", timeout=90) as resp:
             return json.load(resp)
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")[:300]
@@ -241,9 +242,8 @@ def resolve_legislation_url(matter_id: int, cache: dict[int, tuple[str, bool]]) 
         return cache[matter_id]
     gw = gateway_url(matter_id)
     result = (gw, False)
-    req = urllib.request.Request(gw, headers={"User-Agent": USER_AGENT})
     try:
-        _NO_REDIRECT.open(req, timeout=60)
+        city_http.urlopen(gw, timeout=60, opener=_NO_REDIRECT)
     except urllib.error.HTTPError as exc:
         location = exc.headers.get("Location") or ""
         if exc.code in (301, 302, 303, 307, 308) and location:

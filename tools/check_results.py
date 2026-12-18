@@ -24,21 +24,22 @@ import json
 import sys
 import urllib.error
 import urllib.parse
-import urllib.request
+from pathlib import Path
 from datetime import date
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import city_http  # noqa: E402  (shared City headers and block handling)
 
 API_BASE = "https://webapi.legistar.com/v1/sanjose"
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "Mozilla/5.0"
 
 
 def api_get(path: str, params: dict | None = None) -> object:
     url = API_BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params, safe="$,()'")
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with city_http.urlopen(url, accept="application/json", timeout=90) as resp:
             return json.load(resp)
     except (urllib.error.HTTPError, urllib.error.URLError) as exc:
         raise SystemExit(f"Legistar API error for {url}: {exc}") from exc

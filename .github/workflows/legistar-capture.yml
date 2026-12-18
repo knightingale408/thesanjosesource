@@ -118,5 +118,10 @@ jobs:
             echo "Capture healthy: $STATE"
             exit 0
           fi
+          if [ "$STATE" = "blocked" ]; then
+            # The one plain BLOCKED line (host, status, headers sent, runbook).
+            line=$(python3 -c "import json;print(str(json.load(open('data/capture/status.json'))['latest_run']['error']).split(' | ')[0])")
+            echo "::error title=Legistar blocked us::$line"
+          fi
           echo "::error title=Legistar capture $STATE::Capture ended '$STATE' (exit $CODE). Failure streak: $STREAK run(s). See data/capture/status.json on $DATA_BRANCH."
           exit 1

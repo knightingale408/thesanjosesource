@@ -52,16 +52,18 @@ import sys
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 import uuid
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Iterable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import city_http  # noqa: E402  (shared City headers and block handling)
+
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
-USER_AGENT = "Mozilla/5.0"
+ACCEPT = "application/json, */*"
 
 # Run states. Only HEALTHY ones count as a check of the record; "ok" is the
 # label runs used before Dec 12, 2026 and stays healthy so old ledger lines read
@@ -70,7 +72,8 @@ USER_AGENT = "Mozilla/5.0"
 #   success    every call worked and at least one new version was stored
 #   no_change  every call worked and nothing new was stored
 #   partial    the meeting list came back, but some other API calls failed
-#   blocked    no meeting list came back and Legistar refused us (HTTP 401/403)
+#   blocked    a Legistar host refused us (HTTP 401/403) on any call, even after
+#              city_http's one polite retry. Never reported as a success.
 #   failed     no meeting list came back for any other reason, or the run crashed
 HEALTHY_STATUSES = frozenset({"success", "no_change", "ok"})
 EXIT_CODES = {"success": 0, "no_change": 0, "partial": 2, "failed": 3, "blocked": 4}
@@ -136,15 +139,17 @@ Fetcher = Callable[[str], Response]
 
 
 def http_fetch(url: str, *, attempts: int = 4, timeout: int = 90, pause: float = 0.2) -> Response:
-    """GET with retries on 429, 5xx and network errors. Never raises."""
+    """GET with retries on 429, 5xx and network errors. Never raises.
+
+    Headers and the one polite retry on a block come from city_http. A block
+    comes back as its 401/403 status and is not retried again here."""
     last = Response(status=0, body=b"", error="not attempted")
     for attempt in range(attempts):
         if attempt:
             time.sleep(2 ** attempt)
         started = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json, */*"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with city_http.urlopen(url, accept=ACCEPT, timeout=timeout) as resp:
                 body = resp.read()
                 last = Response(
                     status=resp.status,
@@ -155,6 +160,9 @@ def http_fetch(url: str, *, attempts: int = 4, timeout: int = 90, pause: float =
                 )
                 time.sleep(pause)
                 return last
+        except city_http.CityBlocked as exc:
+            return Response(status=exc.status, body=b"", error=f"HTTP {exc.status} blocked",
+                            elapsed_ms=int((time.monotonic() - started) * 1000))
         except urllib.error.HTTPError as exc:
             last = Response(
                 status=exc.code,
@@ -330,6 +338,7 @@ class Run:
     listings_tried: int = 0   # /events calls (one per body)
     listings_ok: int = 0
     listing_statuses: list[int] = field(default_factory=list)
+    refused: list[tuple[int, str]] = field(default_factory=list)  # (status, url) for 401/403
 
     # one HTTP call, logged
     def get(self, url: str) -> tuple[Response, str]:
@@ -340,6 +349,8 @@ class Run:
         if resp.error or resp.status != 200:
             self.failed += 1
             self.failures.append(f"{resp.error or resp.status} {url}")
+        if resp.status in city_http.BLOCK_STATUSES:
+            self.refused.append((resp.status, url))
         self.store.db.execute(
             "INSERT INTO requests (run_id, captured_at, server_date, url, status, sha256, bytes, elapsed_ms, error)"
             " VALUES (?,?,?,?,?,?,?,?,?)",
@@ -596,6 +607,8 @@ def changes(store: Store, after: str) -> list[dict]:
 
 def classify(run: "Run") -> str:
     """Name what a finished run did. See HEALTHY_STATUSES for the states."""
+    if run.refused:
+        return "blocked"
     if run.listings_tried and not run.listings_ok:
         refused = any(code in (401, 403) for code in run.listing_statuses)
         return "blocked" if refused else "failed"
@@ -710,9 +723,17 @@ def main(argv: list[str] | None = None, fetch: Fetcher = http_fetch) -> int:
         run.finish("failed", error=repr(exc))
         raise
     status = classify(run)
-    summary = run.finish(status, error="; ".join(run.failures[:20]))
+    error = "; ".join(run.failures[:20])
+    block = ""
+    if status == "blocked":
+        code, url = run.refused[0]
+        block = city_http.block_line(url, code, city_http.headers(ACCEPT))
+        error = f"{block} | {error}"
+    summary = run.finish(status, error=error)
     print(json.dumps({k: summary[k] for k in ("run_id", "status", "requests", "failed_requests",
                                                "new_versions", "chain")}, indent=2))
+    if block:
+        print(block, file=sys.stderr)
     if status not in HEALTHY_STATUSES:
         print(f"capture {status}: {summary['error'][:500]}", file=sys.stderr)
     return EXIT_CODES[status]
