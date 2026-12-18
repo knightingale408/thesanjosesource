@@ -98,3 +98,9 @@ def test_update_by_date_uses_update_url(tmp_path, monkeypatch):
 
 def test_brief_number_as_string_still_loads():
     assert substack_copy.load("7").number == 7
+
+
+def test_stale_wording_in_dek_stops(tmp_path, monkeypatch, capsys):
+    brief = substack_copy.load("2026-12-21")
+    brief.dek = "Comments due 5 p.m. Monday."
+    assert substack_copy.header_hits(brief)

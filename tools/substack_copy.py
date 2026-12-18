@@ -13,8 +13,8 @@ Published Substack posts can't be edited automatically, so a new post drops
 the parts that go stale: top "Update, <date>:" notes, "How to weigh in",
 "What happens next" and "Coming up". In their place one line sends readers
 to the web page, which keeps deadlines, meeting times and outcomes current.
-Any other deadline, clock time or "as of" wording left in the body stops
-the script. Keeping it is Jay's exception: pass --ack with his
+Any other deadline, clock time or status wording left in the body, title or
+subtitle (dek) stops the script. Keeping it is Jay's exception: pass --ack with his
 acknowledgment, and the copy page shows it.
 
 Writes out/substack/brief-N.html (or update-<date>.html). Open it in a browser, select the article
@@ -140,6 +140,16 @@ def volatile_hits(body: str) -> list[str]:
     return hits
 
 
+def header_hits(brief: build.Brief) -> list[str]:
+    """The title and dek go out as the Substack title and subtitle and in the X post."""
+    hits = []
+    for label, text in (("title", brief.title), ("subtitle", brief.dek)):
+        match = _VOLATILE_TEXT_RE.search(text or "")
+        if match:
+            hits.append(f'"{match.group(0)}" in the {label}: {text}')
+    return hits
+
+
 def x_post(brief: build.Brief) -> str:
     """Eyebrow, headline and dek from the front matter, then the link."""
     url = brief_url(brief)
@@ -213,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     brief = load(args.number)
     if not args.edit:
-        hits = volatile_hits(body_html(brief, include_corrections=False))
+        hits = header_hits(brief) + volatile_hits(body_html(brief, include_corrections=False))
         if hits and not args.ack:
             print(
                 "Stopped: this wording may need updating after the send, and published "
