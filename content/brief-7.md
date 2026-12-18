@@ -11,6 +11,7 @@ date_modified: 2026-12-12
 meeting_date: 2026-12-15
 meeting_url: https://sanjose.legistar.com/MeetingDetail.aspx?ID=1427106&GUID=A02918C1-4B7D-4B88-9F21-582D80561D48
 page_title: Airport connector handoff to VTA | The San Jose Source
+og_stat: $7.8 million
 og_description: VTA may take the Diridon–airport connector; plus a downtown office incentive extension and Measure E housing money on the Council agenda.
 ---
 
