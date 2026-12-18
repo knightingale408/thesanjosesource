@@ -14,6 +14,10 @@ Then render the pages:
 python3 build.py
 ```
 
+## When Legistar refuses us
+
+Every script in `scripts/` and `tools/` that reads Legistar opens URLs through `city_http.py`: one set of headers, one polite retry after 30 seconds on HTTP 401/403, then a stop with one `BLOCKED:` line naming the host, status and headers sent. What to do next: `docs/LEGISTAR-BLOCKED.md`. Change headers only in `city_http.py`; `tests/test_city_http.py` fails if a script sets its own.
+
 ## Date window
 
 `--since` and `--until` are both required. Both dates are included. The body filter is an exact match on `City Council`, so a separate `City Council Closed Session` body is not included.

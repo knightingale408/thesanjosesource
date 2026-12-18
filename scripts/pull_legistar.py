@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import city_http  # noqa: E402
 from record_lib import (  # noqa: E402
     agenda_timestamp_changed,
     boilerplate_match,
@@ -44,7 +45,6 @@ from record_lib import (  # noqa: E402
 CLIENT = "sanjose"
 API_BASE = f"https://webapi.legistar.com/v1/{CLIENT}"
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "Mozilla/5.0"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -74,12 +74,8 @@ def api_get(path: str, params: dict | None = None) -> object:
     url = API_BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params, safe="$,()'")
-    req = urllib.request.Request(
-        url,
-        headers={"Accept": "application/json", "User-Agent": USER_AGENT},
-    )
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with city_http.urlopen(url, accept="application/json", timeout=90) as resp:
             return json.load(resp)
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")[:300]
@@ -133,13 +129,9 @@ def resolve_legislation_url(matter_id: int, cache: dict[int, str]) -> str:
     """Website LegislationDetail URL (ID + GUID), not the API MatterId."""
     if matter_id in cache:
         return cache[matter_id]
-    req = urllib.request.Request(
-        gateway_url(matter_id),
-        headers={"User-Agent": USER_AGENT},
-    )
     location = ""
     try:
-        _NO_REDIRECT.open(req, timeout=60)
+        city_http.urlopen(gateway_url(matter_id), timeout=60, opener=_NO_REDIRECT)
     except urllib.error.HTTPError as exc:
         location = exc.headers.get("Location") or ""
         if exc.code in (301, 302, 303, 307, 308) and location:
@@ -203,12 +195,8 @@ def fetch_website_attachments(
         return []
     if legistar_url in cache:
         return cache[legistar_url]
-    req = urllib.request.Request(
-        legistar_url,
-        headers={"User-Agent": USER_AGENT},
-    )
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with city_http.urlopen(legistar_url, timeout=60) as resp:
             body = resp.read().decode("utf-8", errors="replace")
     except (urllib.error.HTTPError, urllib.error.URLError) as exc:
         raise SystemExit(

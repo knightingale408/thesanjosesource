@@ -28,13 +28,13 @@ import sys
 import tempfile
 import urllib.error
 import urllib.parse
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import city_http  # noqa: E402
 from memo_extract import pdf_to_text  # noqa: E402
 from record_lib import (  # noqa: E402
     STATE_RECORDED,
@@ -47,7 +47,6 @@ from record_lib import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_BASE = "https://sanjose.legistar.com"
-USER_AGENT = "Mozilla/5.0"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
 MINUTES_LINK_RE = re.compile(
@@ -85,9 +84,8 @@ def fetch_minutes_url(meeting_url: str) -> str:
     """Fetch MeetingDetail.aspx and extract the minutes View.ashx link if posted."""
     if not meeting_url:
         return ""
-    req = urllib.request.Request(meeting_url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with city_http.urlopen(meeting_url, timeout=45) as resp:
             body = resp.read().decode("utf-8", errors="replace")
     except (urllib.error.HTTPError, urllib.error.URLError, OSError) as exc:
         raise SystemExit(f"Could not fetch meeting page {meeting_url}: {exc}") from exc
@@ -95,9 +93,8 @@ def fetch_minutes_url(meeting_url: str) -> str:
 
 
 def download_pdf(url: str, dest: Path) -> None:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with city_http.urlopen(url, timeout=90) as resp:
             data = resp.read()
     except (urllib.error.HTTPError, urllib.error.URLError, OSError) as exc:
         raise SystemExit(f"Could not download minutes PDF {url}: {exc}") from exc
