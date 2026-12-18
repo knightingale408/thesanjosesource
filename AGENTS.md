@@ -177,7 +177,7 @@ Jay asked on Dec 5, 2026 for the whole week to be planned for reader reach and q
 |---|---|---|
 | Thu 8:04 PM | Claude task | Agenda pull for next meeting (moved from Fri 7:52 AM). No Friday fallback since Dec 7: if the agenda wasn't posted Thursday, the Friday draft does the pull itself |
 | Fri 12:51 PM | Claude | Draft brief + fact-check file + draft PR (moved from Sat 8:51 AM) |
-| Sat 9:51 AM | Claude task | Second, independent fact-check of every claim against its source; fixes pushed to the PR |
+| Sat 9:51 AM | Claude task | Second, independent fact-check of every claim against its source; fixes pushed to the PR. Then the silent claim check (see "Claim check before Jay's approval") |
 | Sun 10:04 AM | Claude task | Packet to Jay (moved from 3:34 PM): PR link, open items, take angles, and the week's post pack |
 | Sun by 6:00 PM | Jay (optional) | His take as a PR comment |
 | Sun 6:37 PM | Claude task | Prep: insert or remove the take, re-check the agenda for amendments, rebuild, checks; merge (see "Merging") |
@@ -202,6 +202,16 @@ Rules every slot keeps:
 - Agents never post, schedule or approve in Jay's accounts; Jay does those by hand.
 - Weeks without a meeting (Dec 21 – Jan 3; other cancelled weeks): no deadline, meeting-day or results posts, and they don't count toward the four trial weeks. Off-Mondays get the unnumbered Update in the 9:30 slot.
 - After four meeting weeks, compare each slot and keep the best one.
+
+### Claim check before Jay's approval (Jay, Dec 17, 2026; standing)
+
+Jay: "I want it to run. I want to be known when it fails. And if it works, I want to forget about it because I don't even know it's there."
+
+1. **When:** on every brief and Update, after the draft and fact-check and before the brief reaches Jay (the Sunday packet and his Publish site approval). The Sat 9:51 AM task runs it. If its result line is missing when the Sunday packet or prep runs, that run does the check once itself.
+2. **What:** every factual sentence in `content/brief-N.md` (or `content/update-<date>.md`) is compared with the City records it cites: the agenda item, staff memo or report, and minutes. First collect the source text (the item page's quoted memo and fiscal fields in `content/items/`, then the Legistar records the brief links), then compare only against that text. A sentence passes only if the source states it, with the same scope, date, status and amount. A proposal can't read as an approval; nothing is computed.
+3. **Clean pass is silent.** No message, no PR comment, no line in the brief or the packet. The only trace is one line in that week's fact-check ledger in `research/`: `Claim check: pass (<date time PT>)`.
+4. **A claim the sources don't back:** Jay is told, in the task's end message and at the top of the Sunday packet: the sentence as written, the corrected sentence, and the source link with page. A correction the source makes clear is applied on the PR branch, like any fact-check fix; a judgment call is listed, not edited.
+5. **Couldn't run** (stalled, timed out, a source wouldn't load, the step was skipped): the brief still moves on. The check never blocks the merge or the publish, and never adds "Needs check" text to the brief. Jay gets one line: "Claim check didn't run for <brief>: <reason>." in the end message or the Sunday packet.
 
 Decisions (Jay, Dec 5, 2026: "continue. i approve all threads."):
 1. Facebook: approving the Publish site `production` deployment is Jay's yes for the website, Substack, X **and the Facebook Page**, for that publish. Jay still posts and schedules on Facebook himself.
