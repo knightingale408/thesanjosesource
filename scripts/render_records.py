@@ -825,9 +825,13 @@ def render_meeting_index(meetings: list[dict], *, head_extras: str) -> str:
         "publisher": {"@id": f"{SITE_BASE}/#organization"},
     }
     meetings_title = search_document_title("San José City Council meetings")
+    # Search title test (Dec 18, 2026): only the browser <title> changes, naming agendas
+    # to match the searches this page shows up for. Heading, share titles and
+    # description stay as they were so the change can be measured on its own.
+    meetings_search_title = search_document_title("San José City Council meeting agendas")
     return shell(
         depth=1,
-        title=meetings_title,
+        title=meetings_search_title,
         description=description,
         canonical_path="/meetings/",
         heading="San José City Council meetings",
