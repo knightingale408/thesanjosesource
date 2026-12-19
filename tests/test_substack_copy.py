@@ -83,3 +83,24 @@ def test_x_post_fits_and_links_www():
         post = substack_copy.x_post(substack_copy.load(number))
         assert substack_copy.x_length(post) <= 280
         assert post.endswith(f"https://thesanjosesource.com/brief/{number}/")
+
+
+def test_update_by_date_uses_update_url(tmp_path, monkeypatch):
+    brief = substack_copy.load("2026-12-14")
+    assert brief.kind == "update"
+    assert substack_copy.brief_url(brief) == "https://thesanjosesource.com/update/2026-12-14/"
+    assert "/update/2026-12-14/" in substack_copy.x_post(brief)
+    page = substack_copy.render_page(brief, include_corrections=False, prefix=True)
+    assert "This update is also on the web" in page
+    assert "Brief #" not in page
+    assert substack_copy.out_name(brief) == "update-2026-12-14.html"
+
+
+def test_brief_number_as_string_still_loads():
+    assert substack_copy.load("7").number == 7
+
+
+def test_stale_wording_in_dek_stops(tmp_path, monkeypatch, capsys):
+    brief = substack_copy.load("2026-12-21")
+    brief.dek = "Comments due 5 p.m. Monday."
+    assert substack_copy.header_hits(brief)
